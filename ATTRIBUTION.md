@@ -83,6 +83,13 @@ Generated-in-code art is original and has no file to list: the UI icon set (`cra
 | `crates/smime/testdata/noattr.eml` | MailCraft contributors | as `detached.eml`, `-noattr` (no signed attributes) | MIT OR Apache-2.0 | Test vector (#30) |
 | `crates/smime/testdata/pss.eml` | MailCraft contributors | as `detached.eml`, `-md sha384 -keyopt rsa_padding_mode:pss` | MIT OR Apache-2.0 | Test vector (#30) |
 | `crates/smime/testdata/nocerts.eml` | MailCraft contributors | as `detached.eml`, `-nocerts` | MIT OR Apache-2.0 | Test vector (#30): no certificate in the message |
+| `crates/keylock/testdata/rfc9980-a3-sk.asc` | IETF OpenPGP working group (S. Kousidis, J. Roth, F. Strenzke, A. Wussler) | RFC 9980 Appendix A.3.1, the sample ML-DSA-65+Ed25519 transferable secret key | BSD-3-Clause (IETF Trust Legal Provisions, Code Components) | Test vector (#2336); a published sample key, never used for anything else |
+| `crates/keylock/testdata/rfc9980-a3-pk.asc` | IETF OpenPGP working group | RFC 9980 Appendix A.3.2, its transferable public key | BSD-3-Clause (IETF Trust Legal Provisions, Code Components) | Test vector (#2336) |
+| `crates/keylock/testdata/rfc9980-a3-message.asc` | IETF OpenPGP working group | RFC 9980 Appendix A.3.3, an encrypted and signed message | BSD-3-Clause (IETF Trust Legal Provisions, Code Components) | Test vector (#2336) |
+| `crates/keylock/testdata/rfc9980-a3-signature.asc` | IETF OpenPGP working group | RFC 9980 Appendix A.3.4, a detached signature | BSD-3-Clause (IETF Trust Legal Provisions, Code Components) | Test vector (#2336) |
+| `crates/keylock/testdata/lock-v1.bin` | MailCraft contributors | made by `public_lock_tests::write_fixtures` | MIT OR Apache-2.0 | Known-answer test (#2336): a public-key Key Lock of format version 1 |
+| `crates/keylock/testdata/lock-v1-recipient.key` | MailCraft contributors | made by `public_lock_tests::write_fixtures` | MIT OR Apache-2.0 | Known-answer test (#2336): the throwaway test key the lock is to; it protects nothing |
+| `crates/keylock/testdata/lock-v1-signer.pub` | MailCraft contributors | made by `public_lock_tests::write_fixtures` | MIT OR Apache-2.0 | Known-answer test (#2336): the public key that signed the lock |
 | `fuzz/seeds/autoconfig/document.xml` | MailCraft contributors | an autoconfig document of our own, for an invented domain | MIT OR Apache-2.0 | Fuzz seed (#1112) |
 | `fuzz/seeds/smime/detached` | MailCraft contributors | the CMS of a detached signature as `detached.eml`'s, in DER | MIT OR Apache-2.0 | Fuzz seed (#30) |
 | `fuzz/seeds/smime/opaque-ber` | MailCraft contributors | the CMS of `opaque-ber.eml` | MIT OR Apache-2.0 | Fuzz seed (#30) |

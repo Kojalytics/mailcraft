@@ -1,0 +1,55 @@
+// SPDX-FileCopyrightText: MailCraft contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//! This crate's half of the Sequoia interoperability check (#2336; `interop/sequoia` is the
+//! other, run by `.github/workflows/keylock-interop.yml`). They can't be one program: rPGP 0.21 and
+//! Sequoia 2 need different generations of the ML-KEM crate. So they meet in a directory:
+//!
+//! - `interop make <dir>` writes a `p1` key (`key.pub`, `key.sec`), a message to it
+//!   (`to-sequoia.msg`), a public-key lock to it (`lock.bin`) of the key in `locked.pub`, signed by
+//!   the key in `signer.pub`;
+//! - Sequoia reads them all and writes `from-sequoia.msg`, a message to `key.pub`;
+//! - `interop check <dir>` checks that message by its headers and decrypts it.
+
+use std::path::Path;
+
+use mailcraft_keylock::public_lock::{self, PublicKind};
+use mailcraft_keylock::{check_message_headers, check_secret_key, decrypt, encrypt, make_key};
+use rand::SeedableRng;
+
+const CREATED: u32 = 1_796_083_200;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let args: Vec<String> = std::env::args().collect();
+    let (Some(step), Some(dir)) = (args.get(1), args.get(2)) else {
+        return Err("usage: interop make|check <dir>".into());
+    };
+    let dir = Path::new(dir);
+    let mut rng = rand::rngs::StdRng::from_entropy();
+    match step.as_str() {
+        "make" => {
+            std::fs::create_dir_all(dir)?;
+            let key = make_key(&mut rng, CREATED)?;
+            let signer = make_key(&mut rng, CREATED)?;
+            let locked = make_key(&mut rng, CREATED)?;
+            std::fs::write(dir.join("key.pub"), key.public().to_bytes()?)?;
+            std::fs::write(dir.join("key.sec"), key.to_bytes()?)?;
+            std::fs::write(dir.join("signer.pub"), signer.public().to_bytes()?)?;
+            std::fs::write(dir.join("locked.pub"), locked.public().to_bytes()?)?;
+            std::fs::write(dir.join("to-sequoia.msg"), encrypt(&mut rng, &[key.public()], b"from keylock")?)?;
+            let lock = public_lock::seal(&mut rng, PublicKind::Device, "kit@example.org", 1, &locked, key.public(), &signer, CREATED)?;
+            std::fs::write(dir.join("lock.bin"), lock)?;
+            println!("keylock made a p1 key {}, a message and a lock", key.public().fingerprint());
+        }
+        "check" => {
+            let key = check_secret_key(&std::fs::read(dir.join("key.sec"))?, None, &mut rng)?;
+            let message = std::fs::read(dir.join("from-sequoia.msg"))?;
+            check_message_headers(&message, &[key.public().encryption_fingerprint()])?;
+            if decrypt(&key, &message, 1024)? != b"from Sequoia" {
+                return Err("keylock decrypted something else".into());
+            }
+            println!("keylock checks Sequoia's message by its headers and decrypts it");
+        }
+        _ => return Err("usage: interop make|check <dir>".into()),
+    }
+    Ok(())
+}
