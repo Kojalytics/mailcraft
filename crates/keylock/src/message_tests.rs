@@ -26,7 +26,7 @@ fn round_trip_and_header_check() {
     let (key, message, _, _) = one();
     let sub = key.public().encryption_fingerprint();
     assert_eq!(check_message_headers(&message, &[sub]), Ok(()));
-    assert_eq!(decrypt(&key, &message, 1024).unwrap(), b"Hello, p1");
+    assert_eq!(decrypt(&key, &message, 1024).unwrap().as_slice(), b"Hello, p1");
     let packets = split(&message);
     assert_eq!(packets.len(), 2);
     assert_eq!(packets[1].0, tag::SEIPD);
@@ -42,7 +42,7 @@ fn to_two_generations() {
     let subs = [a.public().encryption_fingerprint(), b.public().encryption_fingerprint()];
     assert_eq!(check_message_headers(&message, &subs), Ok(()));
     assert_eq!(check_message_headers(&message, &subs[..1]), Err(MessageRefusal::UnknownRecipient));
-    assert_eq!(decrypt(&b, &message, 64).unwrap(), b"both");
+    assert_eq!(decrypt(&b, &message, 64).unwrap().as_slice(), b"both");
 }
 
 #[test]
@@ -111,6 +111,12 @@ fn every_refusal_in_the_header_check() {
     let mut gcm = message[..range.end].to_vec();
     gcm.extend_from_slice(&packet(tag::SEIPD, &[2, 9, 3, 6]));
     assert_eq!(check(&gcm), Err(MessageRefusal::Cipher));
+    let mut chunk = message[..range.end].to_vec();
+    chunk.extend_from_slice(&packet(tag::SEIPD, &[2, 9, 2, 17]));
+    assert_eq!(check(&chunk), Err(MessageRefusal::ChunkSize));
+    let mut short = message[..range.end].to_vec();
+    short.extend_from_slice(&packet(tag::SEIPD, &[2, 9, 2]));
+    assert!(matches!(check(&short), Err(MessageRefusal::Framing(_))));
 
     assert_eq!(check(&message[range.end..]), Err(MessageRefusal::NoSessionKey));
     assert_eq!(check(&message[..range.end]), Err(MessageRefusal::NoData));

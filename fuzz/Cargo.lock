@@ -1912,6 +1912,7 @@ dependencies = [
  "argon2",
  "ed25519-dalek",
  "hkdf",
+ "hmac 0.12.1",
  "ml-dsa 0.1.2",
  "pgp",
  "rand_core 0.6.4",
@@ -2193,6 +2194,7 @@ dependencies = [
  "module-lattice",
  "shake",
  "signature 3.0.0",
+ "zeroize",
 ]
 
 [[package]]
@@ -2217,6 +2219,7 @@ dependencies = [
  "ctutils",
  "hybrid-array 0.4.15",
  "num-traits",
+ "zeroize",
 ]
 
 [[package]]
@@ -3547,6 +3550,9 @@ name = "sponge-cursor"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
+dependencies = [
+ "zeroize",
+]
 
 [[package]]
 name = "stable_deref_trait"

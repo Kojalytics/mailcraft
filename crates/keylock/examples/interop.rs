@@ -32,7 +32,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let signer = make_key(&mut rng, CREATED)?;
             let locked = make_key(&mut rng, CREATED)?;
             std::fs::write(dir.join("key.pub"), key.public().to_bytes()?)?;
-            std::fs::write(dir.join("key.sec"), key.to_bytes()?)?;
+            std::fs::write(dir.join("key.sec"), key.to_bytes()?.as_slice())?;
             std::fs::write(dir.join("signer.pub"), signer.public().to_bytes()?)?;
             std::fs::write(dir.join("locked.pub"), locked.public().to_bytes()?)?;
             std::fs::write(dir.join("to-sequoia.msg"), encrypt(&mut rng, &[key.public()], b"from keylock")?)?;
@@ -44,7 +44,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let key = check_secret_key(&std::fs::read(dir.join("key.sec"))?, None, &mut rng)?;
             let message = std::fs::read(dir.join("from-sequoia.msg"))?;
             check_message_headers(&message, &[key.public().encryption_fingerprint()])?;
-            if decrypt(&key, &message, 1024)? != b"from Sequoia" {
+            if decrypt(&key, &message, 1024)?.as_slice() != b"from Sequoia" {
                 return Err("keylock decrypted something else".into());
             }
             println!("keylock checks Sequoia's message by its headers and decrypts it");

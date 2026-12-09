@@ -10,12 +10,13 @@ use pgp::crypto::aead::{AeadAlgorithm, ChunkSize};
 use pgp::crypto::sym::SymmetricKeyAlgorithm;
 use pgp::types::Password;
 use rand_core::{CryptoRng, RngCore};
+use zeroize::Zeroizing;
 
 use crate::error::{Error, MessageRefusal};
 use crate::key::{PublicKey, SecretKey};
 use crate::packets::{Reader, tag};
 use crate::profile::ids;
-use crate::{Fingerprint, guard};
+use crate::{Fingerprint, MAX_KEY_BYTES, guard};
 
 /// Encrypts `plaintext` to every key in `recipients`, as binary OpenPGP (no armour): v6 PKESKs and
 /// SEIPD v2, AES-256-OCB, the plaintext in one literal data packet, uncompressed.
@@ -24,6 +25,8 @@ pub fn encrypt<R: RngCore + CryptoRng>(rng: &mut R, recipients: &[&PublicKey], p
     if recipients.is_empty() {
         return Err(Error::Write("no recipients".into()));
     }
+    // lean: rPGP takes the plaintext as owned bytes and its copy isn't wiped; a locked key's copy
+    // lives only as long as this call. Upgrade path: a builder that borrows, if rPGP adds one.
     let mut builder = MessageBuilder::from_bytes("", plaintext.to_vec()).seipd_v2(
         &mut *rng,
         SymmetricKeyAlgorithm::AES256,
@@ -46,22 +49,25 @@ pub fn check_message_headers(bytes: &[u8], subkeys: &[Fingerprint]) -> Result<()
     scan(bytes, Some(subkeys)).map(|_| ())
 }
 
-/// Decrypts a message to `key`, giving the literal data, at most `max_len` bytes. The message must
-/// pass the same header check first, except that its other PKESKs may name any v6 subkey (it may
-/// be to other mailboxes too); one of them must be to this key.
-pub fn decrypt(key: &SecretKey, bytes: &[u8], max_len: usize) -> Result<Vec<u8>, Error> {
+/// Decrypts a message to `key`, giving the literal data, at most `max_len` bytes, wiped when
+/// dropped. The message must pass the same header check first, except that its other PKESKs may
+/// name any v6 subkey (it may be to other mailboxes too); one of them must be to this key.
+pub fn decrypt(key: &SecretKey, bytes: &[u8], max_len: usize) -> Result<Zeroizing<Vec<u8>>, Error> {
     let ours = scan(bytes, None)?;
     if !ours.contains(&key.public().encryption_fingerprint()) {
         return Err(MessageRefusal::UnknownRecipient.into());
     }
-    let out = guard(|| -> Result<Vec<u8>, Error> {
+    let out = guard(|| -> Result<Zeroizing<Vec<u8>>, Error> {
         let message = Message::from_bytes(bytes).map_err(|_| Error::Decrypt)?;
         let mut message = message.decrypt(&Password::empty(), &key.key).map_err(|_| Error::Decrypt)?;
         if !message.is_literal() {
             return Err(Error::NotLiteral);
         }
         let cap = u64::try_from(max_len).unwrap_or(u64::MAX).saturating_add(1);
-        let mut out = Vec::new();
+        // Room for anything up to a key's size at once, so that reading a locked key never moves
+        // it and leaves an unwiped copy behind. lean: a longer message may still be moved as it
+        // grows, and rPGP's own buffers aren't wiped; only keys are held to this here.
+        let mut out = Zeroizing::new(Vec::with_capacity(max_len.min(MAX_KEY_BYTES).saturating_add(1)));
         (&mut message).take(cap).read_to_end(&mut out).map_err(|_| Error::Decrypt)?;
         if out.len() > max_len {
             return Err(Error::TooLarge);
@@ -73,7 +79,7 @@ pub fn decrypt(key: &SecretKey, bytes: &[u8], max_len: usize) -> Result<Vec<u8>,
 
 /// The header walk. With `subkeys`, every PKESK must name one of them; without, any v6 subkey.
 /// Gives the recipients named.
-fn scan(bytes: &[u8], subkeys: Option<&[Fingerprint]>) -> Result<Vec<Fingerprint>, MessageRefusal> {
+pub(crate) fn scan(bytes: &[u8], subkeys: Option<&[Fingerprint]>) -> Result<Vec<Fingerprint>, MessageRefusal> {
     let mut reader = Reader::new(bytes, |t| t == tag::SEIPD);
     let mut recipients = Vec::new();
     let mut data = false;
@@ -96,6 +102,12 @@ fn scan(bytes: &[u8], subkeys: Option<&[Fingerprint]>) -> Result<Vec<Fingerprint
                 }
                 if packet.content.get(1) != Some(&ids::AES256) || packet.content.get(2) != Some(&ids::OCB) {
                     return Err(MessageRefusal::Cipher);
+                }
+                // The chunk size octet: 2^(c+6) bytes, c at most 16 (RFC 9580 §5.13.2).
+                match packet.content.get(3) {
+                    Some(c) if *c <= 16 => {}
+                    Some(_) => return Err(MessageRefusal::ChunkSize),
+                    None => return Err(MessageRefusal::Framing("a short encrypted data packet")),
                 }
                 data = true;
             }

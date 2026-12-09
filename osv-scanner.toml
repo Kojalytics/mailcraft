@@ -15,11 +15,11 @@ reason = "Unmaintained notice, not a vulnerability: zvariant_derive was merged i
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2023-0071"
-reason = "rsa Marvin attack: a timing leak of a private key while it decrypts or signs; mailcraft-openpgp (rPGP 0.21) only verifies with public keys and opens mail through gpg-agent or the system key stores (part 6 runs no private-key operation in this process: the in-process path for an X25519-class key was left out). This ignore must be removed or justified again before MailCraft signs or decrypts with a key it holds (#30)"
+reason = "rsa Marvin attack: a timing leak of a private key while it decrypts or signs. rsa is reached only through rPGP 0.21, whose RSA code never runs on a key MailCraft holds: mailcraft-keylock's SecretKey is made only by make_key or check_secret_key, both of which hold it to ML-DSA-65+Ed25519 and ML-KEM-768+X25519, and mailcraft-openpgp only verifies. This ignore must be justified again before MailCraft signs or decrypts with any other kind of key it holds (#30, #2336; kept in step with deny.toml)"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0387"
-reason = "crypto-bigint 0.5 timing on secret integers; mailcraft-openpgp (rPGP 0.21) only verifies with public keys and opens mail through gpg-agent or the system key stores (part 6 runs no private-key operation in this process: the in-process path for an X25519-class key was left out). This ignore must be removed or justified again before MailCraft signs or decrypts with a key it holds (#30)"
+reason = "crypto-bigint 0.5 timing on secret integers. crypto-bigint 0.5 is reached only through cx448 and elliptic-curve, which never run on a key MailCraft holds: mailcraft-keylock's SecretKey is made only by make_key or check_secret_key, both of which hold it to ML-DSA-65+Ed25519 and ML-KEM-768+X25519, and mailcraft-openpgp only verifies. This ignore must be justified again before MailCraft signs or decrypts with any other kind of key it holds (#30, #2336; kept in step with deny.toml)"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2024-0370"
@@ -35,7 +35,7 @@ reason = "curve25519-dalek 4.1.3 is pinned by rPGP 0.21, the newest release; its
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2025-0144"
-reason = "ml-dsa 0.0.4 timing side-channel while signing, through rPGP 0.21.1's pqc feature in mailcraft-keylock (#2336): every signature is composite ML-DSA-65+Ed25519 (RFC 9980), so a forgery needs the unaffected Ed25519 half too; a device signs only when it makes a key or a Key Lock; the recovery verifier uses ml-dsa 0.1 directly. Drop when rPGP moves to ml-dsa 0.1 (kept in step with deny.toml)"
+reason = "ml-dsa 0.0.4 timing side-channel while signing, through rPGP 0.21.1's pqc feature in mailcraft-keylock (#2336). The composite signature is no defence (a leaked ML-DSA key plus a later break of Ed25519 is the post-quantum threat itself); what bounds it is that signing is local and rare (only when a device makes a key or a Key Lock, never on request from outside) and that no public-key Key Lock kind goes live until rPGP is on ml-dsa 0.1 or later. The recovery verifier uses ml-dsa 0.1 directly. Drop when rPGP moves to ml-dsa 0.1 (kept in step with deny.toml)"
 
 [[IgnoredVulns]]
 id = "GHSA-hcp2-x6j4-29j7"

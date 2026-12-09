@@ -32,16 +32,15 @@ ignore = [
     { id = "RUSTSEC-2026-0371", reason = "zbus_names merged into zbus 6; zbus 5 waits on accesskit/atspi and secret-service" },
     { id = "RUSTSEC-2026-0372", reason = "zvariant_derive merged into zbus 6; zbus 5 waits on accesskit/atspi and secret-service" },
     # 2026-11-09: rPGP 0.21 (`mailcraft-openpgp`, #30) brings rsa 0.9 and crypto-bigint 0.5. Both
-    # advisories are timing leaks of a *private* key while it signs or decrypts; MailCraft only
-    # checks Digital signatures with Public keys, where nothing secret is computed on. Look again
-    # before signing or decrypting with a key MailCraft holds itself (#30, later parts), and when
-    # rPGP moves to rsa 0.10 / crypto-bigint 0.7.
-    # 2026-12-09: `mailcraft-keylock` (#2336) does sign and decrypt with keys it holds, but only
-    # ML-DSA-65+Ed25519 and ML-KEM-768+X25519 keys (its key check refuses every other algorithm),
-    # whose code uses neither rsa nor crypto-bigint 0.5 (that is reached through cx448 and the
-    # P-curves' elliptic-curve only).
-    { id = "RUSTSEC-2023-0071", reason = "rsa Marvin attack: private-key timing; mailcraft-openpgp only verifies with public keys and opens mail through gpg-agent or the system key stores (part 6 runs no private-key operation in this process: the in-process path for an X25519-class key was left out); remove or justify again before MailCraft signs or decrypts with a key it holds (#30)" },
-    { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5 timing on secret integers; mailcraft-openpgp only verifies with public keys and opens mail through gpg-agent or the system key stores (part 6 runs no private-key operation in this process: the in-process path for an X25519-class key was left out); remove or justify again before MailCraft signs or decrypts with a key it holds (#30)" },
+    # advisories are timing leaks of a *private* key while it signs or decrypts.
+    # 2026-12-09: MailCraft now signs and decrypts with keys it holds (`mailcraft-keylock`, #2336),
+    # but rsa is reached only through rPGP and crypto-bigint 0.5 only through cx448 and
+    # elliptic-curve, and keylock never runs either: its `SecretKey` is made only by `make_key` or
+    # `check_secret_key`, both of which hold it to ML-DSA-65+Ed25519 and ML-KEM-768+X25519.
+    # `mailcraft-openpgp` still only verifies. Look again before anything signs or decrypts with
+    # another kind of key it holds, and when rPGP moves to rsa 0.10 / crypto-bigint 0.7.
+    { id = "RUSTSEC-2023-0071", reason = "rsa Marvin attack: private-key timing; rsa is reached only through rPGP, whose RSA code never runs on a key MailCraft holds: mailcraft-keylock's SecretKey is made only by make_key or check_secret_key, both p1 algorithms only, and mailcraft-openpgp only verifies; justify again before MailCraft signs or decrypts with any other kind of key it holds (#30, #2336)" },
+    { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5 timing on secret integers; reached only through cx448 and elliptic-curve, which never run on a key MailCraft holds: mailcraft-keylock's SecretKey is made only by make_key or check_secret_key, both p1 algorithms only, and mailcraft-openpgp only verifies; justify again before MailCraft signs or decrypts with any other kind of key it holds (#30, #2336)" },
     # 2026-11-29: curve25519-dalek 4.1.3 (through rPGP's ed25519-dalek) miscomputes only on its
     # AVX-512 backend, which 4.x selects only when compiled with nightly; MailCraft's builds use
     # stable and set no target-cpu, so that backend is never in them. The fix is 5.1; look again
@@ -57,13 +56,14 @@ ignore = [
     # path to proc-macro-error, are never compiled in any MailCraft build.
     # 2026-12-09: rPGP 0.21.1's `pqc` feature (`mailcraft-keylock`, #2336) brings ml-dsa 0.0.4, which
     # has a timing side-channel while it signs (RUSTSEC-2025-0144) and accepts some malleable
-    # signatures (GHSA-5x2r-hc65-25f9). A keylock signature is composite, ML-DSA-65 *and* Ed25519
-    # (RFC 9980): a forgery needs both halves, and Ed25519 is not affected. A device signs with its
-    # key only when the key is made and when it makes a Key Lock, never on request from outside,
-    # so there are few signings to time. The key check refuses any key that isn't the profile by
-    # version and algorithm before it verifies anything, and the recovery verifier calls ml-dsa 0.1
-    # directly, without rPGP. Drop when rPGP moves to ml-dsa 0.1, which `keylock` takes at once.
-    { id = "RUSTSEC-2025-0144", reason = "ml-dsa 0.0.4 signing timing, through rPGP's pqc in mailcraft-keylock: composite ML-DSA-65+Ed25519 signatures (Ed25519 unaffected), made only when a key or a Key Lock is made; the recovery verifier uses ml-dsa 0.1 directly; drop when rPGP moves to ml-dsa 0.1 (#2336)" },
+    # signatures (GHSA-5x2r-hc65-25f9). The composite signature is no answer to the first: an
+    # ML-DSA key leaked now, with Ed25519 broken later, is the very threat the post-quantum half is
+    # for. What bounds it: signing is local and rare (a device signs only when it makes a key and
+    # when it makes a Key Lock, never on request from outside, so there are few signings to time),
+    # and no public-key Key Lock kind goes live until rPGP is on ml-dsa 0.1 or later. The recovery
+    # verifier calls ml-dsa 0.1 directly, without rPGP. Drop when rPGP moves to ml-dsa 0.1, which
+    # `keylock` takes at once.
+    { id = "RUSTSEC-2025-0144", reason = "ml-dsa 0.0.4 signing timing, through rPGP's pqc in mailcraft-keylock: signing is local and rare (only when a key or a Key Lock is made, never on request from outside) and no public-key Key Lock kind goes live until rPGP is on ml-dsa 0.1; the recovery verifier uses ml-dsa 0.1 directly; drop when rPGP moves to ml-dsa 0.1 (#2336)" },
     { id = "RUSTSEC-2024-0370", reason = "proc-macro-error unmaintained; reached only through glib-macros and gtk3-macros, the GTK 3 side of `drag`, which is used on Windows only: in Cargo.lock, never built or run; revisit when `drag` supports winit on Linux or drops GTK" },
 ]
 

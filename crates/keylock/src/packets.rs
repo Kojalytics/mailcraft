@@ -61,7 +61,7 @@ impl<'a> Reader<'a> {
 
     fn byte(&mut self) -> Result<u8, &'static str> {
         let b = *self.buf.get(self.pos).ok_or("a packet header runs past the end")?;
-        self.pos += 1;
+        self.pos = self.pos.saturating_add(1);
         Ok(b)
     }
 

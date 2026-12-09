@@ -11,12 +11,16 @@
 //!    or mended goes unnoticed;
 //! 3. no revocation, no expiry, the key flags, then the self-signatures and the subkey binding
 //!    verify;
-//! 4. the fingerprint the caller expects, and a trial encryption to the subkey (for a secret key,
-//!    decrypted again with it, which proves the secret half belongs to the public one).
+//! 4. the fingerprint the caller expects, and a trial encryption to the subkey. For a secret key,
+//!    the trial message is decrypted again with it and a trial signature by the primary key is
+//!    verified against the public key: rPGP doesn't check that a composite key's secret halves
+//!    belong to its public ones, so these two prove it.
+//!
+//! Everything after step 1 runs inside one `guard`, so a panic in rPGP on any of it is a refusal.
 
 use pgp::composed::{
-    Deserializable, EncryptionCaps, KeyType, SecretKeyParamsBuilder, SignedKeyDetails, SignedPublicKey, SignedSecretKey, SignedSecretSubKey,
-    SubkeyParamsBuilder,
+    Deserializable, DetachedSignature, EncryptionCaps, KeyType, SecretKeyParamsBuilder, SignedKeyDetails, SignedPublicKey, SignedSecretKey,
+    SignedSecretSubKey, SubkeyParamsBuilder, SubpacketConfig,
 };
 use pgp::crypto::aead::AeadAlgorithm;
 use pgp::crypto::hash::HashAlgorithm;
@@ -26,6 +30,7 @@ use pgp::packet::{KeyFlags, Signature, SignatureConfig, SignatureType, Subpacket
 use pgp::ser::Serialize;
 use pgp::types::{KeyDetails, KeyVersion, Password, Timestamp};
 use rand_core::{CryptoRng, RngCore};
+use zeroize::Zeroizing;
 
 use crate::error::{Error, KeyRefusal};
 use crate::packets::{self, Reader, tag};
@@ -95,8 +100,8 @@ impl SecretKey {
     /// The transferable secret key, unarmoured and unprotected (RFC 9580 §10.2): the primary and
     /// subkey secret-key packets, the direct-key signature and the subkey binding. This is what a
     /// Key Lock holds; it never leaves the device any other way.
-    pub fn to_bytes(&self) -> Result<Vec<u8>, Error> {
-        self.key.to_bytes().map_err(|e| Error::Write(e.to_string()))
+    pub fn to_bytes(&self) -> Result<Zeroizing<Vec<u8>>, Error> {
+        self.key.to_bytes().map(Zeroizing::new).map_err(|e| Error::Write(e.to_string()))
     }
 }
 
@@ -227,40 +232,60 @@ pub(crate) fn build<R: RngCore + CryptoRng>(rng: &mut R, created: u32, shape: &S
 /// a `p1` key doesn't have is. `rng` is for the trial encryption.
 pub fn check_public_key<R: RngCore + CryptoRng>(bytes: &[u8], expected: Option<&Fingerprint>, rng: &mut R) -> Result<PublicKey, KeyRefusal> {
     prescan(bytes, Kind::Public)?;
-    let key = guard(|| SignedPublicKey::from_bytes(bytes)).ok_or(KeyRefusal::Unreadable)?.map_err(|_| KeyRefusal::Unreadable)?;
-    same_bytes(&key, bytes)?;
-    let subkey = key.public_subkeys.first().ok_or(KeyRefusal::SubkeyCount)?;
-    check_details(&key.details, &subkey.signatures)?;
-    guard(|| key.verify_bindings()).ok_or(KeyRefusal::BadSignature)?.map_err(|_| KeyRefusal::BadSignature)?;
-    let public = PublicKey::from_signed(key)?;
-    if expected.is_some_and(|e| *e != public.fingerprint) {
-        return Err(KeyRefusal::WrongFingerprint);
-    }
-    crate::message::encrypt(rng, &[&public], b"p1 trial").map_err(|_| KeyRefusal::TrialEncryption)?;
-    Ok(public)
+    guard(|| {
+        let key = SignedPublicKey::from_bytes(bytes).map_err(|_| KeyRefusal::Unreadable)?;
+        same_bytes(&key, bytes)?;
+        let subkey = key.public_subkeys.first().ok_or(KeyRefusal::SubkeyCount)?;
+        check_details(&key.details, &subkey.signatures)?;
+        key.verify_bindings().map_err(|_| KeyRefusal::BadSignature)?;
+        let public = PublicKey::from_signed(key)?;
+        if expected.is_some_and(|e| *e != public.fingerprint) {
+            return Err(KeyRefusal::WrongFingerprint);
+        }
+        crate::message::encrypt(rng, &[&public], TRIAL).map_err(|_| KeyRefusal::TrialEncryption)?;
+        Ok(public)
+    })
+    .ok_or(KeyRefusal::Unreadable)?
 }
 
 /// Checks that `bytes` is exactly an unprotected `p1` secret key with no User ID, as a Key Lock
-/// holds one, and, when `expected` is given, that it has that fingerprint. The secret half is
-/// proven by a trial encryption to the subkey and decryption with it.
+/// holds one, and, when `expected` is given, that it has that fingerprint. The secret halves are
+/// proven by a trial encryption to the subkey and decryption with it, and a trial signature by
+/// the primary key verified against the public key.
 pub fn check_secret_key<R: RngCore + CryptoRng>(bytes: &[u8], expected: Option<&Fingerprint>, rng: &mut R) -> Result<SecretKey, KeyRefusal> {
     prescan(bytes, Kind::Secret)?;
-    let key = guard(|| SignedSecretKey::from_bytes(bytes)).ok_or(KeyRefusal::Unreadable)?.map_err(|_| KeyRefusal::Unreadable)?;
-    same_bytes(&key, bytes)?;
-    let subkey = key.secret_subkeys.first().ok_or(KeyRefusal::SubkeyCount)?;
-    check_details(&key.details, &subkey.signatures)?;
-    guard(|| key.verify_bindings()).ok_or(KeyRefusal::BadSignature)?.map_err(|_| KeyRefusal::BadSignature)?;
-    let public = PublicKey::from_signed(key.to_public_key())?;
-    if expected.is_some_and(|e| *e != public.fingerprint) {
-        return Err(KeyRefusal::WrongFingerprint);
-    }
-    let secret = SecretKey { key, public };
-    let trial = crate::message::encrypt(rng, &[secret.public()], b"p1 trial").map_err(|_| KeyRefusal::TrialEncryption)?;
-    match crate::message::decrypt(&secret, &trial, 64) {
-        Ok(plain) if plain == b"p1 trial" => Ok(secret),
-        _ => Err(KeyRefusal::TrialEncryption),
-    }
+    guard(|| {
+        let key = SignedSecretKey::from_bytes(bytes).map_err(|_| KeyRefusal::Unreadable)?;
+        same_bytes(&key, bytes)?;
+        let subkey = key.secret_subkeys.first().ok_or(KeyRefusal::SubkeyCount)?;
+        check_details(&key.details, &subkey.signatures)?;
+        key.verify_bindings().map_err(|_| KeyRefusal::BadSignature)?;
+        let public = PublicKey::from_signed(key.to_public_key())?;
+        if expected.is_some_and(|e| *e != public.fingerprint) {
+            return Err(KeyRefusal::WrongFingerprint);
+        }
+        let secret = SecretKey { key, public };
+        let trial = crate::message::encrypt(rng, &[secret.public()], TRIAL).map_err(|_| KeyRefusal::TrialEncryption)?;
+        match crate::message::decrypt(&secret, &trial, TRIAL.len()) {
+            Ok(plain) if plain.as_slice() == TRIAL => {}
+            _ => return Err(KeyRefusal::TrialEncryption),
+        }
+        let primary = &secret.key.primary_key;
+        let refused = |_| KeyRefusal::TrialSignature;
+        let hashed = vec![
+            Subpacket::regular(SubpacketData::SignatureCreationTime(primary.created_at())).map_err(refused)?,
+            Subpacket::regular(SubpacketData::IssuerFingerprint(primary.fingerprint())).map_err(refused)?,
+        ];
+        let config = SubpacketConfig::UserDefined { hashed, unhashed: vec![] };
+        let signature = DetachedSignature::sign_binary_data_with_subpackets(&mut *rng, primary, &Password::empty(), SIGNATURE_HASH, TRIAL, config)
+            .map_err(refused)?;
+        signature.verify(&secret.public.key.primary_key, TRIAL).map_err(|_| KeyRefusal::TrialSignature)?;
+        Ok(secret)
+    })
+    .ok_or(KeyRefusal::Unreadable)?
 }
+
+const TRIAL: &[u8] = b"p1 trial";
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Kind {
@@ -283,7 +308,7 @@ fn prescan(bytes: &[u8], kind: Kind) -> Result<(), KeyRefusal> {
     let mut packets = 0usize;
     while let Some(packet) = reader.next_packet() {
         let packet = packet.map_err(KeyRefusal::Framing)?;
-        packets += 1;
+        packets = packets.saturating_add(1);
         if packets > 64 {
             return Err(KeyRefusal::UnexpectedPacket);
         }
@@ -300,7 +325,7 @@ fn prescan(bytes: &[u8], kind: Kind) -> Result<(), KeyRefusal> {
         }
         match packet.tag {
             t if t == subkey_tag => {
-                subkeys += 1;
+                subkeys = subkeys.saturating_add(1);
                 if subkeys > 1 {
                     return Err(KeyRefusal::SubkeyCount);
                 }
@@ -339,8 +364,8 @@ fn key_packet(body: &[u8], kind: Kind, algorithm: u8, wrong: KeyRefusal) -> Resu
     }
     if kind == Kind::Secret {
         // version 1, created 4, algorithm 1, then a four-octet length of the public key material.
-        let len = body.get(6..10).ok_or(KeyRefusal::Framing("a short key packet"))?;
-        let len = u32::from_be_bytes([len[0], len[1], len[2], len[3]]);
+        let len = body.get(6..10).and_then(|l| <[u8; 4]>::try_from(l).ok()).ok_or(KeyRefusal::Framing("a short key packet"))?;
+        let len = u32::from_be_bytes(len);
         let at = usize::try_from(len).ok().and_then(|l| l.checked_add(10)).ok_or(KeyRefusal::Framing("a key length overflows"))?;
         match body.get(at) {
             Some(0) => {}

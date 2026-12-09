@@ -27,7 +27,7 @@ use pgp::types::{KeyDetails, Password, Timestamp};
 use rand_core::{CryptoRng, RngCore};
 use sha2::{Digest, Sha512};
 
-use crate::error::Error;
+use crate::error::{Error, KeyRefusal};
 use crate::key::{PublicKey, SIGNATURE_HASH, SecretKey, check_secret_key};
 use crate::packets::{self, Reader, tag};
 use crate::profile::{Profile, ids};
@@ -93,6 +93,9 @@ pub struct Expected<'a> {
     pub mailbox: &'a str,
     /// `None` takes any generation (the lock says which).
     pub generation: Option<u32>,
+    /// The fingerprint of the key the lock must hold (the generation's primary key, as the caller
+    /// knows it): a lock that holds any other key is refused, even if properly signed.
+    pub locked: Fingerprint,
 }
 
 /// An opened lock: the locked key, its generation, and who signed the lock.
@@ -117,7 +120,7 @@ pub fn seal<R: RngCore + CryptoRng>(
 ) -> Result<Vec<u8>, Error> {
     check_address(mailbox)?;
     let fields = Fields { profile: Profile::CURRENT, kind, mailbox: mailbox.to_owned(), generation, recipient: recipient.fingerprint() };
-    let plain = zeroize::Zeroizing::new(locked.to_bytes()?);
+    let plain = locked.to_bytes()?;
     let message = crate::message::encrypt(rng, &[recipient], &plain)?;
     let head = fields_bytes(&fields);
     let bound = bound_bytes(&head, &message);
@@ -157,8 +160,9 @@ pub fn inspect(lock: &[u8]) -> Result<Fields, Error> {
 
 /// Opens a lock: checks it is what `expected` says and is to `recipient`, verifies its signature
 /// against the key `signer` gives for the issuer's fingerprint (`None` if that signer is not
-/// accepted, e.g. not on the roster), and only then decrypts the locked key and checks it is a
-/// `p1` secret key.
+/// accepted, e.g. not on the roster), and only then reads the message (exactly one PKESK, to the
+/// recipient's subkey), decrypts the locked key and checks it is the `p1` secret key
+/// `expected.locked` names.
 pub fn open<R: RngCore + CryptoRng>(
     lock: &[u8],
     expected: Expected<'_>,
@@ -200,9 +204,16 @@ pub fn open<R: RngCore + CryptoRng>(
     let bound = bound_bytes(parts.head, parts.message);
     guard(|| signature.verify(&signer_key.key.primary_key, &bound)).ok_or(Error::LockSignature)?.map_err(|_| Error::LockSignature)?;
 
-    // Verified: now the message may be read.
-    let plain = zeroize::Zeroizing::new(crate::message::decrypt(recipient, parts.message, MAX_KEY_BYTES)?);
-    let key = check_secret_key(&plain, None, rng)?;
+    // Verified: now the message may be read. It is to the recipient alone.
+    let named = crate::message::scan(parts.message, Some(&[recipient.public().encryption_fingerprint()]))?;
+    if named.len() != 1 {
+        return Err(Error::LockFormat("a message to more than the recipient"));
+    }
+    let plain = crate::message::decrypt(recipient, parts.message, MAX_KEY_BYTES)?;
+    let key = check_secret_key(&plain, Some(&expected.locked), rng).map_err(|e| match e {
+        KeyRefusal::WrongFingerprint => Error::LockMismatch,
+        e => Error::Key(e),
+    })?;
     Ok(Opened { key, generation: f.generation, signer: issuer })
 }
 

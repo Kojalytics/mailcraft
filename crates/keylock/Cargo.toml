@@ -21,7 +21,9 @@ argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
 aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc"] }
 # The recovery verifier's two halves, called directly (not through rPGP): FIPS 204 ML-DSA-65 at
 # 0.1 or later, and Ed25519.
-ml-dsa = { version = "0.1.2", default-features = false }
+ml-dsa = { version = "0.1.2", default-features = false, features = ["zeroize"] }
+# The fixed set of dummy recovery verifiers is picked by HMAC-SHA-512 (already under `hkdf`).
+hmac = "0.12"
 ed25519-dalek = { workspace = true }
 zeroize = { version = "1", default-features = false, features = ["alloc"] }
 

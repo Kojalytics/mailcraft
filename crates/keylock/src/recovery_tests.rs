@@ -4,7 +4,7 @@
 use sha2::{Digest, Sha512};
 
 use crate::Error;
-use crate::recovery::{SIGNATURE_LEN, VERIFIER_LEN, Verifier, derive, dummy_verifier};
+use crate::recovery::{DummyVerifiers, MAX_DUMMIES, SIGNATURE_LEN, VERIFIER_LEN, Verifier, derive};
 
 const SEED: [u8; 32] = [0x42; 32];
 const CHALLENGE: &[u8] = b"MailCraft recovery: kit@example.org at mail.example.org, 2026-12-01T00:00:00Z, nonce 0123456789abcdef";
@@ -76,16 +76,23 @@ fn a_changed_challenge_is_refused() {
 }
 
 #[test]
-fn the_dummy_is_stable_per_address_and_shaped_like_a_real_one() {
+fn the_dummies_are_fixed_stable_per_address_and_shaped_like_a_real_one() {
     let secret = [9u8; 32];
-    let a = dummy_verifier(&secret, "nobody@example.org").unwrap();
-    let b = dummy_verifier(&secret, "nobody@example.org").unwrap();
-    let c = dummy_verifier(&secret, "someone-else@example.org").unwrap();
-    assert_eq!(a.to_bytes(), b.to_bytes());
-    assert_ne!(a.to_bytes(), c.to_bytes());
-    assert_eq!(a.to_bytes().len(), VERIFIER_LEN);
-    assert_eq!(a.verify(CHALLENGE, &derive(&SEED).unwrap().sign(CHALLENGE).unwrap()), Err(Error::VerifierSignature));
-    assert_eq!(dummy_verifier(&[9u8; 16], "x").unwrap_err(), Error::VerifierFormat);
+    let set = DummyVerifiers::new(&secret, 8).unwrap();
+    let again = DummyVerifiers::new(&secret, 8).unwrap();
+    assert_eq!(set.pick("nobody@example.org"), again.pick("nobody@example.org"));
+    assert_eq!(set.pick("nobody@example.org"), set.pick("nobody@example.org"));
+    // Spread over the set: 64 addresses land on more than one of 8.
+    let picked: std::collections::HashSet<Vec<u8>> = (0..64).map(|i| set.pick(&format!("n{i}@example.org")).to_vec()).collect();
+    assert!(picked.len() > 1 && picked.len() <= 8, "{}", picked.len());
+    let one = Verifier::from_bytes(set.pick("nobody@example.org")).unwrap();
+    assert_eq!(set.pick("nobody@example.org").len(), VERIFIER_LEN);
+    assert_eq!(one.verify(CHALLENGE, &derive(&SEED).unwrap().sign(CHALLENGE).unwrap()), Err(Error::VerifierSignature));
+    // Another server secret, another set.
+    assert_ne!(DummyVerifiers::new(&[10u8; 32], 1).unwrap().pick("x"), DummyVerifiers::new(&secret, 1).unwrap().pick("x"));
+    assert_eq!(DummyVerifiers::new(&[9u8; 16], 8).unwrap_err(), Error::VerifierFormat);
+    assert_eq!(DummyVerifiers::new(&secret, 0).unwrap_err(), Error::VerifierFormat);
+    assert_eq!(DummyVerifiers::new(&secret, MAX_DUMMIES + 1).unwrap_err(), Error::VerifierFormat);
 }
 
 #[test]

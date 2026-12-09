@@ -13,12 +13,15 @@
 //!   SEIPD v2 with AES-256-OCB. The header check says whether a message is exactly that, to given
 //!   subkeys, without decrypting it.
 //! - **Symmetric Key Lock, format v1** ([`symmetric`]): Argon2id and AES-256-GCM, with the
-//!   format version, the lock kind and the address in the associated data.
+//!   format version, the key's profile, the lock kind and the address in the associated data;
+//!   opening checks the key it holds is the one expected.
 //! - **Public-key Key Lock, format v1** ([`public_lock`]): an OpenPGP message to the recipient's
 //!   subkey and a detached signature by the locking key over the bound fields; opening verifies
-//!   the signature, against a signer the caller accepts, before anything is decrypted.
+//!   the signature, against a signer the caller accepts, before anything is decrypted, and checks
+//!   the key it holds is the one expected.
 //! - **Recovery verifier** ([`recovery`]): ML-DSA-65 (FIPS 204) and Ed25519 key pairs derived by
-//!   HKDF-SHA-512 from a seed; both signatures must verify.
+//!   HKDF-SHA-512 from a seed; both signatures must verify. A fixed set of stand-ins answers for
+//!   addresses without one.
 //!
 //! The OpenPGP cryptography is rPGP's (`pgp`, MIT OR Apache-2.0, with its `pqc` feature). rPGP
 //! 0.21.1 verifies the ML-DSA half of a composite signature with `ml-dsa` 0.0.4, which accepts some
@@ -28,8 +31,10 @@
 //! the recovery verifier calls `ml-dsa` 0.1 directly. Take rPGP's release that moves to `ml-dsa`
 //! 0.1 as soon as it is out.
 //!
-//! Everything from outside is hostile: nothing here panics on any bytes (a panic inside rPGP is
-//! caught and becomes a refusal), sizes are capped and work is linear in the input.
+//! Everything from outside is hostile: nothing here panics on any bytes, sizes are capped and work
+//! is linear in the input. A panic inside rPGP is caught and becomes a refusal where panics
+//! unwind; where they abort (the browser build, wasm32) catching does nothing and such a panic
+//! ends the program, so there the fuzzing of the native build is the only defence.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
 mod error;

@@ -47,6 +47,8 @@ pub enum KeyRefusal {
     WrongFingerprint,
     #[error("a trial encryption to the subkey failed")]
     TrialEncryption,
+    #[error("a trial signature by the primary key failed")]
+    TrialSignature,
 }
 
 /// Why a message is not a v6 PKESK and SEIPD v2 message to the expected subkeys.
@@ -73,6 +75,8 @@ pub enum MessageRefusal {
     NotSeipdV2,
     #[error("the encrypted data is not AES-256 with OCB")]
     Cipher,
+    #[error("the encrypted data's chunk size is over 4 MiB (RFC 9580 §5.13.2)")]
+    ChunkSize,
     #[error("the message has a packet other than session keys and one encrypted data packet")]
     UnexpectedPacket,
     #[error("the message has something after its encrypted data packet")]
@@ -101,7 +105,7 @@ pub enum Error {
     LockVersion(u8),
     #[error("the lock's profile is not one this version knows")]
     LockProfile,
-    #[error("the lock is for another kind, mailbox, generation or recipient")]
+    #[error("the lock is for another kind, mailbox, generation, recipient or key")]
     LockMismatch,
     #[error("the lock's signer is not accepted")]
     LockSigner,
