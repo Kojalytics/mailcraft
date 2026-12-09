@@ -5,6 +5,8 @@
 
 use std::io::Read;
 
+use bytes::Bytes;
+
 use pgp::composed::{Message, MessageBuilder};
 use pgp::crypto::aead::{AeadAlgorithm, ChunkSize};
 use pgp::crypto::sym::SymmetricKeyAlgorithm;
@@ -20,19 +22,20 @@ use crate::{Fingerprint, MAX_KEY_BYTES, guard};
 
 /// Encrypts `plaintext` to every key in `recipients`, as binary OpenPGP (no armour): v6 PKESKs and
 /// SEIPD v2, AES-256-OCB, the plaintext in one literal data packet, uncompressed.
-pub fn encrypt<R: RngCore + CryptoRng>(rng: &mut R, recipients: &[&PublicKey], plaintext: &[u8]) -> Result<Vec<u8>, Error> {
+///
+/// rPGP reads the plaintext from the [`Bytes`] as it is given, without a copy of it. A `Vec`
+/// turned into `Bytes` is freed unwiped; for a secret, hand in `Bytes::from_owner` of a
+/// `Zeroizing` buffer, which is wiped when the last reference is dropped.
+pub fn encrypt<R: RngCore + CryptoRng>(rng: &mut R, recipients: &[&PublicKey], plaintext: impl Into<Bytes>) -> Result<Vec<u8>, Error> {
     let w = |e: pgp::errors::Error| Error::Write(e.to_string());
     if recipients.is_empty() {
         return Err(Error::Write("no recipients".into()));
     }
-    // lean: rPGP takes the plaintext as owned bytes and its copy isn't wiped; a locked key's copy
-    // lives only as long as this call. Upgrade path: a builder that borrows, if rPGP adds one.
-    let mut builder = MessageBuilder::from_bytes("", plaintext.to_vec()).seipd_v2(
-        &mut *rng,
-        SymmetricKeyAlgorithm::AES256,
-        AeadAlgorithm::Ocb,
-        ChunkSize::default(),
-    );
+    // lean: what remains unwiped is inside rPGP: the chunks of plaintext it reads into its own
+    // buffers to encrypt them. Upgrade path: rPGP wiping those, or a builder that takes a
+    // `Zeroizing` buffer, if it adds one.
+    let mut builder =
+        MessageBuilder::from_bytes("", plaintext.into()).seipd_v2(&mut *rng, SymmetricKeyAlgorithm::AES256, AeadAlgorithm::Ocb, ChunkSize::default());
     for key in recipients {
         let subkey = key.key.public_subkeys.first().ok_or_else(|| Error::Write("no subkey".into()))?;
         builder.encrypt_to_key(&mut *rng, subkey).map_err(w)?;

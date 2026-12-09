@@ -12,15 +12,15 @@
 //! 3. no revocation, no expiry, the key flags, then the self-signatures and the subkey binding
 //!    verify;
 //! 4. the fingerprint the caller expects, and a trial encryption to the subkey. For a secret key,
-//!    the trial message is decrypted again with it and a trial signature by the primary key is
-//!    verified against the public key: rPGP doesn't check that a composite key's secret halves
-//!    belong to its public ones, so these two prove it.
+//!    the trial message is decrypted again with it, and the primary key's public halves are
+//!    derived again from its secret seeds and compared: rPGP doesn't check that a composite key's
+//!    secret halves belong to its public ones, so these two prove it. No signature is made.
 //!
 //! Everything after step 1 runs inside one `guard`, so a panic in rPGP on any of it is a refusal.
 
 use pgp::composed::{
-    Deserializable, DetachedSignature, EncryptionCaps, KeyType, SecretKeyParamsBuilder, SignedKeyDetails, SignedPublicKey, SignedSecretKey,
-    SignedSecretSubKey, SubkeyParamsBuilder, SubpacketConfig,
+    Deserializable, EncryptionCaps, KeyType, SecretKeyParamsBuilder, SignedKeyDetails, SignedPublicKey, SignedSecretKey, SignedSecretSubKey,
+    SubkeyParamsBuilder,
 };
 use pgp::crypto::aead::AeadAlgorithm;
 use pgp::crypto::hash::HashAlgorithm;
@@ -28,7 +28,7 @@ use pgp::crypto::sym::SymmetricKeyAlgorithm;
 use pgp::packet::PacketTrait;
 use pgp::packet::{KeyFlags, Signature, SignatureConfig, SignatureType, Subpacket, SubpacketData};
 use pgp::ser::Serialize;
-use pgp::types::{KeyDetails, KeyVersion, Password, Timestamp};
+use pgp::types::{KeyDetails, KeyVersion, Password, PlainSecretParams, PublicParams, SecretParams, Timestamp};
 use rand_core::{CryptoRng, RngCore};
 use zeroize::Zeroizing;
 
@@ -250,8 +250,8 @@ pub fn check_public_key<R: RngCore + CryptoRng>(bytes: &[u8], expected: Option<&
 
 /// Checks that `bytes` is exactly an unprotected `p1` secret key with no User ID, as a Key Lock
 /// holds one, and, when `expected` is given, that it has that fingerprint. The secret halves are
-/// proven by a trial encryption to the subkey and decryption with it, and a trial signature by
-/// the primary key verified against the public key.
+/// proven by a trial encryption to the subkey and decryption with it, and by deriving the primary
+/// key's public halves from its secret seeds again.
 pub fn check_secret_key<R: RngCore + CryptoRng>(bytes: &[u8], expected: Option<&Fingerprint>, rng: &mut R) -> Result<SecretKey, KeyRefusal> {
     prescan(bytes, Kind::Secret)?;
     guard(|| {
@@ -270,22 +270,31 @@ pub fn check_secret_key<R: RngCore + CryptoRng>(bytes: &[u8], expected: Option<&
             Ok(plain) if plain.as_slice() == TRIAL => {}
             _ => return Err(KeyRefusal::TrialEncryption),
         }
-        let primary = &secret.key.primary_key;
-        let refused = |_| KeyRefusal::TrialSignature;
-        let hashed = vec![
-            Subpacket::regular(SubpacketData::SignatureCreationTime(primary.created_at())).map_err(refused)?,
-            Subpacket::regular(SubpacketData::IssuerFingerprint(primary.fingerprint())).map_err(refused)?,
-        ];
-        let config = SubpacketConfig::UserDefined { hashed, unhashed: vec![] };
-        let signature = DetachedSignature::sign_binary_data_with_subpackets(&mut *rng, primary, &Password::empty(), SIGNATURE_HASH, TRIAL, config)
-            .map_err(refused)?;
-        signature.verify(&secret.public.key.primary_key, TRIAL).map_err(|_| KeyRefusal::TrialSignature)?;
+        if !primary_secret_matches(&secret.key) {
+            return Err(KeyRefusal::PrimaryMismatch);
+        }
         Ok(secret)
     })
     .ok_or(KeyRefusal::Unreadable)?
 }
 
 const TRIAL: &[u8] = b"p1 trial";
+
+/// Whether the primary key's secret seeds give its public key: the Ed25519 public key from its
+/// secret key (RFC 8032) and the ML-DSA-65 public key from its seed ξ (FIPS 204
+/// ML-DSA.KeyGen_internal) by the `ml-dsa` 0.1 crate. No signature is made, so nothing runs on the
+/// secret through rPGP's `ml-dsa` 0.0.4, whose signing leaks timing.
+fn primary_secret_matches(key: &SignedSecretKey) -> bool {
+    let (SecretParams::Plain(PlainSecretParams::MlDsa65Ed25519(secret)), PublicParams::MlDsa65Ed25519(public)) =
+        (key.primary_key.secret_params(), key.primary_key.public_params())
+    else {
+        return false;
+    };
+    let (ed, ml) = secret.as_bytes();
+    let ed_public = ed25519_dalek::SigningKey::from_bytes(ed).verifying_key();
+    let ml_public = ml_dsa::SigningKey::<ml_dsa::MlDsa65>::from_seed(&(*ml).into()).expanded_key().verifying_key().encode();
+    ed_public.as_bytes() == public.ed25519.as_bytes() && ml_public.as_slice() == public.ml_dsa.encode().as_slice()
+}
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Kind {

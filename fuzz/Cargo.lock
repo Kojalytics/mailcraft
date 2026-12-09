@@ -1906,10 +1906,11 @@ dependencies = [
 
 [[package]]
 name = "mailcraft-keylock"
-version = "0.16.0"
+version = "0.17.0"
 dependencies = [
  "aes-gcm 0.10.3",
  "argon2",
+ "bytes",
  "ed25519-dalek",
  "hkdf",
  "hmac 0.12.1",

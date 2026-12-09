@@ -35,7 +35,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             std::fs::write(dir.join("key.sec"), key.to_bytes()?.as_slice())?;
             std::fs::write(dir.join("signer.pub"), signer.public().to_bytes()?)?;
             std::fs::write(dir.join("locked.pub"), locked.public().to_bytes()?)?;
-            std::fs::write(dir.join("to-sequoia.msg"), encrypt(&mut rng, &[key.public()], b"from keylock")?)?;
+            std::fs::write(dir.join("to-sequoia.msg"), encrypt(&mut rng, &[key.public()], &b"from keylock"[..])?)?;
             let lock = public_lock::seal(&mut rng, PublicKind::Device, "kit@example.org", 1, &locked, key.public(), &signer, CREATED)?;
             std::fs::write(dir.join("lock.bin"), lock)?;
             println!("keylock made a p1 key {}, a message and a lock", key.public().fingerprint());

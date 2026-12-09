@@ -120,8 +120,8 @@ pub fn seal<R: RngCore + CryptoRng>(
 ) -> Result<Vec<u8>, Error> {
     check_address(mailbox)?;
     let fields = Fields { profile: Profile::CURRENT, kind, mailbox: mailbox.to_owned(), generation, recipient: recipient.fingerprint() };
-    let plain = locked.to_bytes()?;
-    let message = crate::message::encrypt(rng, &[recipient], &plain)?;
+    let plain = bytes::Bytes::from_owner(locked.to_bytes()?);
+    let message = crate::message::encrypt(rng, &[recipient], plain)?;
     let head = fields_bytes(&fields);
     let bound = bound_bytes(&head, &message);
     let w = |e: pgp::errors::Error| Error::Write(e.to_string());

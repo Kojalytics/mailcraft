@@ -47,8 +47,8 @@ pub enum KeyRefusal {
     WrongFingerprint,
     #[error("a trial encryption to the subkey failed")]
     TrialEncryption,
-    #[error("a trial signature by the primary key failed")]
-    TrialSignature,
+    #[error("the primary key's secret halves don't give its public key")]
+    PrimaryMismatch,
 }
 
 /// Why a message is not a v6 PKESK and SEIPD v2 message to the expected subkeys.

@@ -9,7 +9,7 @@ use crate::{Error, Fingerprint, MessageRefusal, check_message_headers, decrypt, 
 fn one() -> (crate::SecretKey, Vec<u8>, std::ops::Range<usize>, Vec<u8>) {
     let mut r = rng(100);
     let key = make_key(&mut r, CREATED).unwrap();
-    let message = encrypt(&mut r, &[key.public()], b"Hello, p1").unwrap();
+    let message = encrypt(&mut r, &[key.public()], &b"Hello, p1"[..]).unwrap();
     let (t, body, range) = split(&message)[0].clone();
     assert_eq!(t, tag::PKESK);
     (key, message, range, body)
@@ -38,7 +38,7 @@ fn to_two_generations() {
     let mut r = rng(101);
     let a = make_key(&mut r, CREATED).unwrap();
     let b = make_key(&mut r, CREATED).unwrap();
-    let message = encrypt(&mut r, &[a.public(), b.public()], b"both").unwrap();
+    let message = encrypt(&mut r, &[a.public(), b.public()], &b"both"[..]).unwrap();
     let subs = [a.public().encryption_fingerprint(), b.public().encryption_fingerprint()];
     assert_eq!(check_message_headers(&message, &subs), Ok(()));
     assert_eq!(check_message_headers(&message, &subs[..1]), Err(MessageRefusal::UnknownRecipient));
@@ -147,7 +147,7 @@ fn partial_lengths_only_in_the_data_packet() {
     // The data packet in partial lengths (parts of 1024 and 512 bytes, then the rest), as a
     // streaming writer makes it: the check walks the parts, and rPGP still decrypts it.
     let mut r = rng(103);
-    let big = encrypt(&mut r, &[key.public()], &vec![7u8; 3_000]).unwrap();
+    let big = encrypt(&mut r, &[key.public()], vec![7u8; 3_000]).unwrap();
     let packets = split(&big);
     let (pkesk, data) = (&packets[0], &packets[1].1);
     let mut streamed = big[pkesk.2.clone()].to_vec();

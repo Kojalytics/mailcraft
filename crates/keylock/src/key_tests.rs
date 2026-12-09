@@ -202,16 +202,18 @@ fn another_key_s_secret_subkey_is_found_out() {
 #[test]
 fn another_key_s_secret_primary_is_found_out() {
     // The same with the primary key: its secret half (Ed25519's 32 bytes and ML-DSA's 32-byte
-    // seed, at the packet's end) is another key's. Only the trial signature finds it.
+    // seed, at the packet's end) is another key's. Deriving the public key again finds it.
     let a = make_key(&mut rng(43), CREATED).unwrap();
     let b = make_key(&mut rng(44), CREATED).unwrap();
     let a_bytes = a.to_bytes().unwrap();
     let b_bytes = b.to_bytes().unwrap();
     let (a_primary, b_primary) = (split(&a_bytes)[0].2.clone(), split(&b_bytes)[0].2.clone());
-    let n = 64;
-    let mut mixed = a_bytes.to_vec();
-    mixed[a_primary.end - n..a_primary.end].copy_from_slice(&b_bytes[b_primary.end - n..b_primary.end]);
-    assert_eq!(check_secret_key(&mixed, None, &mut rng(45)).unwrap_err(), KeyRefusal::TrialSignature);
+    // Both halves, then each alone: Ed25519's (64..32 bytes from the end), ML-DSA's (the last 32).
+    for (from, to) in [(64, 0), (64, 32), (32, 0)] {
+        let mut mixed = a_bytes.to_vec();
+        mixed[a_primary.end - from..a_primary.end - to].copy_from_slice(&b_bytes[b_primary.end - from..b_primary.end - to]);
+        assert_eq!(check_secret_key(&mixed, None, &mut rng(45)).unwrap_err(), KeyRefusal::PrimaryMismatch, "{from}..{to}");
+    }
 }
 
 #[test]

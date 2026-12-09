@@ -78,8 +78,10 @@ pub fn derive(seed: &[u8]) -> Result<VerifierKey, Error> {
 /// whether an address exists. The set is made once, when the server starts ([`DummyVerifiers::new`]);
 /// [`DummyVerifiers::pick`] gives an address the same one every time, by HMAC-SHA-512, and makes
 /// no key. The caller must make the unknown address's path otherwise the same as a known one's:
-/// the same lookups, then [`Verifier::from_bytes`] and [`Verifier::verify`] on the bytes picked, as
-/// on the bytes stored.
+/// the address normalised the same way (case and the rest) before both the lookup and `pick`, the
+/// same lookups, then [`Verifier::from_bytes`] and [`Verifier::verify`] on the bytes picked, as on
+/// the bytes stored. It may call `pick` on every request, known address or not, so that the HMAC
+/// costs the same either way.
 pub struct DummyVerifiers {
     pick_key: Zeroizing<[u8; 64]>,
     set: Vec<Vec<u8>>,

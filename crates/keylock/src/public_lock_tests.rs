@@ -132,11 +132,11 @@ fn a_message_to_more_than_the_recipient_is_refused() {
     let lock = sealed(&t, 331);
     let head = &lock[..head_len(MAILBOX)];
     let plain = t.locked.to_bytes().unwrap();
-    let message = crate::encrypt(&mut rng(332), &[t.recipient.public(), t.signer.public()], &plain).unwrap();
+    let message = crate::encrypt(&mut rng(332), &[t.recipient.public(), t.signer.public()], plain.to_vec()).unwrap();
     let two = signed(&t, head, &message);
     let r = &mut rng(333);
     assert_eq!(open(&two, expected(&t, 3), &t.recipient, roster(&t.signer), r).unwrap_err(), Error::Message(MessageRefusal::UnknownRecipient));
-    let message = crate::encrypt(&mut rng(334), &[t.recipient.public(), t.recipient.public()], &plain).unwrap();
+    let message = crate::encrypt(&mut rng(334), &[t.recipient.public(), t.recipient.public()], plain.to_vec()).unwrap();
     let twice = signed(&t, head, &message);
     assert_eq!(
         open(&twice, expected(&t, 3), &t.recipient, roster(&t.signer), r).unwrap_err(),
@@ -278,7 +278,7 @@ fn write_fuzz_seeds() {
     std::fs::write(dir.join("recipient.key"), recipient).unwrap();
     std::fs::write(dir.join("signer.pub"), include_bytes!("../testdata/lock-v1-signer.pub")).unwrap();
     let recipient = check_secret_key(recipient, None, &mut rng(340)).unwrap();
-    std::fs::write(dir.join("message.bin"), crate::encrypt(&mut rng(341), &[recipient.public()], b"seed").unwrap()).unwrap();
+    std::fs::write(dir.join("message.bin"), crate::encrypt(&mut rng(341), &[recipient.public()], &b"seed"[..]).unwrap()).unwrap();
     let symmetric = crate::symmetric::seal(
         &mut rng(342),
         crate::symmetric::SymmetricKind::Password,

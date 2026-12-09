@@ -63,6 +63,7 @@ mod tests;
 #[cfg(test)]
 mod vector_tests;
 
+pub use bytes::Bytes;
 pub use error::{Error, KeyRefusal, MessageRefusal};
 pub use key::{PublicKey, SecretKey, check_public_key, check_secret_key, make_key};
 pub use message::{check_message_headers, decrypt, encrypt};
