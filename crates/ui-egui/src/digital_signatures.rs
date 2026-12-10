@@ -294,7 +294,7 @@ impl SigningPin {
             self.pin = was;
         }
         ui.label(
-            egui::RichText::new(tl!("It is held in memory until MailCraft closes, and never saved. Send Again sends a message that waits for it; an Encrypted message is opened again at once."))
+            egui::RichText::new(tl!("It is held in memory until Koja Mail closes, and never saved. Send Again sends a message that waits for it; an Encrypted message is opened again at once."))
                 .color(t.text_dim)
                 .size(11.0),
         );

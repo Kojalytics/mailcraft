@@ -275,7 +275,7 @@ impl OAuth {
             return Ok(());
         }
         if client.is_empty() {
-            return invalid("enter the client id registered for MailCraft at your identity provider".into());
+            return invalid("enter the client id registered for Koja Mail at your identity provider".into());
         }
         for (what, value) in
             [("identity provider (issuer)", &self.issuer), ("sign-in", &self.authorize), ("token", &self.token), ("revocation", &self.revoke)]

@@ -1,16 +1,19 @@
-MailCraft
+Koja Mail
+Copyright (c) 2026 Kojalytics (modifications).
+Based on MailCraft by the MailCraft contributors (UCS Labs):
+
 Copyright (c) 2026 the MailCraft contributors.
 Licensed under the MIT License or the Apache License, Version 2.0, at your option
 (LICENSE-MIT, LICENSE-APACHE).
 
-MailCraft is a clean-room mail, calendar, contacts and tasks program. It is not affiliated with,
+Koja Mail is a clean-room mail, calendar, contacts and tasks program. It is not affiliated with,
 endorsed by or derived from Microsoft Outlook or any other mail product. Product names mentioned
 in the documentation (to say what a feature corresponds to) are trademarks of their owners.
 
-Portions adapted from WordCraft
+Portions adapted from Koja Write
 
-MailCraft follows the architecture and conventions of WordCraft
-(https://github.com/storytold/wordcraft), and these parts started from WordCraft's source, which is
+Koja Mail follows the architecture and conventions of Koja Write
+(https://github.com/Kojalytics/wordcraft), and these parts started from Koja Write's source, which is
 Copyright (c) 2026 ArtCraft Team and the WordCraft contributors and licensed under the MIT License
 or the Apache License, Version 2.0:
 
@@ -25,7 +28,7 @@ or the Apache License, Version 2.0:
 - the front end's design-token scheme, type rungs and ribbon widget shapes (crates/ui-egui/src/
   theme.rs, widgets.rs), and the headless screenshot example.
 
-The ArtCraft name, wordmark and logos are trademarks of the ArtCraft Team. They are not open
+The Kojalytics name, wordmark and logos are trademarks of the ArtCraft Team. They are not open
 source, are not included in this repository and are not covered by the license above.
 
 Third-party material
@@ -78,7 +81,7 @@ US English spelling dictionary
 
 SCOWL en_US Hunspell dictionary, version 2026.02.25, source
 https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25. The files are shipped unmodified
-in assets/dictionaries/en_US/ and read by MailCraft's own checker (no Hunspell engine).
+in assets/dictionaries/en_US/ and read by Koja Mail's own checker (no Hunspell engine).
 
 COPYRIGHT, SOURCES, and CREDITS:
 
@@ -157,3 +160,9 @@ Affix file Copyright:
   LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
   OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
   SUCH DAMAGE.
+
+Changes by Kojalytics: renamed the app to Koja Mail, removed the UCS Labs name and marks, turned off
+the update check and problem reports to UCS Labs' servers (updates come from the Kojalytics
+Launcher), pointed links at kojalytics.com and added the Kojalytics license check. Kojalytics is not
+affiliated with, sponsored or endorsed by UCS Labs or UCS Care Group Limited. The Kojalytics name and
+logo are trademarks of Kojalytics and are not covered by the license above.

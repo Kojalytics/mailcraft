@@ -80,7 +80,7 @@ fn the_first_look_learns_the_list_may_be_changed_and_a_change_goes_after_a_quiet
     answers.lock().unwrap().push_back(covered(owner, &["Red category", "Made in Outlook"]));
     // Checking, before the job has said.
     let (line, _) = app.categories_read_only_line(owner).unwrap();
-    assert!(line.contains("Checking whether MailCraft may change them"), "{line}");
+    assert!(line.contains("Checking whether Koja Mail may change them"), "{line}");
     assert!(app.categories_tick_at(0.0));
     // One at a time.
     assert!(!app.categories_tick_at(1.0));
@@ -686,7 +686,7 @@ fn offline_before_the_first_look_the_categories_window_says_it_waits_to_check_no
     let (mut app, owner, ..) = window();
     app.session.prefs.offline = true;
     let (line, allow) = app.categories_read_only_line(owner).unwrap();
-    assert!(line.contains("until MailCraft can check") && !line.contains("No permission"), "{line}");
+    assert!(line.contains("until Koja Mail can check") && !line.contains("No permission"), "{line}");
     assert!(!allow, "nothing to allow yet");
 }
 

@@ -275,7 +275,7 @@ fn left_there(wanted: &HashSet<String>, there: &[String], here: &[String], found
 /// may change them there is not known yet (offline, or not looked at yet) or it may not.
 pub fn categories_read_only_text(address: &str) -> String {
     format!(
-        "the categories of {address} come from its server, and are read-only here until MailCraft may change them there (File › Info says whether it may)"
+        "the categories of {address} come from its server, and are read-only here until Koja Mail may change them there (File › Info says whether it may)"
     )
 }
 
@@ -1864,12 +1864,12 @@ pub const IMPORTED: &str = "Imported";
 /// ([`Mailbox::stays_out_of`]): a move goes up as a move between two of the server's mailboxes, and
 /// there is none for it to go to. The next run would bring the message back where it was.
 pub const ONLY_SERVER_FOLDERS: &str =
-    "MailCraft moves a JMAP account's mail only between the folders its server has: the next Send/Receive would bring it back";
+    "Koja Mail moves a JMAP account's mail only between the folders its server has: the next Send/Receive would bring it back";
 
 /// Why a folder holding what a JMAP account's server has isn't deleted, nor Deleted Items emptied
 /// of one ([`Mailbox::folder_stays_on_server`]): the server isn't told of folders yet, and the
 /// next run would bring it back.
-pub const FOLDERS_NOT_DELETED_YET: &str = "MailCraft doesn't delete a JMAP account's folders yet: the next Send/Receive would bring them back";
+pub const FOLDERS_NOT_DELETED_YET: &str = "Koja Mail doesn't delete a JMAP account's folders yet: the next Send/Receive would bring them back";
 
 /// What a message moved into an IMAP or a JMAP account's Outbox says of why it isn't sent
 /// ([`Message::held`]): only mail queued with Send leaves through the Outbox (#607, #1074).
@@ -1908,7 +1908,7 @@ fn hold_if_put_in_outbox(m: &mut Message, into_outbox: bool) {
 /// Why a JMAP account's folders keep their names and places ([`Mailbox::folder_stays_on_server`]):
 /// a rename or a move reaches the server only once the engine sends changes, and until then it
 /// would stay on this computer alone.
-pub const FOLDERS_STAY_YET: &str = "MailCraft doesn't rename or move a JMAP account's folders yet: its server wouldn't be told";
+pub const FOLDERS_STAY_YET: &str = "Koja Mail doesn't rename or move a JMAP account's folders yet: its server wouldn't be told";
 
 fn not_found(what: &'static str, id: Id) -> ModelError {
     ModelError::NotFound(what, id)
@@ -2294,7 +2294,7 @@ impl Mailbox {
             return Err(invalid("a shared mailbox can't open another one: name the account it is opened through"));
         }
         if o.goa.is_some() {
-            return Err(invalid("shared mailboxes require a separate Microsoft sign-in in MailCraft"));
+            return Err(invalid("shared mailboxes require a separate Microsoft sign-in in Koja Mail"));
         }
         if o.kind != AccountKind::Microsoft {
             return Err(invalid("shared mailboxes open under an account that is kept in step through Microsoft Graph"));

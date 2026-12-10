@@ -369,7 +369,7 @@ impl AccountSetup {
         }
         let question = fmt(
             tl!(
-                "These settings will no longer be {provider}'s: MailCraft will treat this account as one with your own identity provider, starting from the values above, and you'll sign in again."
+                "These settings will no longer be {provider}'s: Koja Mail will treat this account as one with your own identity provider, starting from the values above, and you'll sign in again."
             ),
             &[("provider", provider.label())],
         );
@@ -471,7 +471,7 @@ impl AccountSetup {
         field(ui, pass, "authorizeUrl", tl!("Sign-in address"), &mut oauth.authorize, "https://…/auth", 2048);
         field(ui, pass, "tokenUrl", tl!("Token address"), &mut oauth.token, "https://…/token", 2048);
         field(ui, pass, "revokeUrl", tl!("Revocation address (optional)"), &mut oauth.revoke, "https://…/revoke", 2048);
-        field(ui, pass, "clientId", tl!("Client ID"), &mut self.client_id, tl!("The one registered for MailCraft"), 200);
+        field(ui, pass, "clientId", tl!("Client ID"), &mut self.client_id, tl!("The one registered for Koja Mail"), 200);
         caption(ui, tl!("Client secret (optional)"), &t);
         let hint = if has_secret && !self.own.forget_secret && !kept_for_others {
             tl!("Kept: type a new one to replace it")

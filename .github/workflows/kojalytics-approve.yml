@@ -1,0 +1,76 @@
+name: Kojalytics approve the Windows release
+
+# The owner's answer to a question from kojalytics-ask.yml: a reply "Ja" to GitHub's email (or a
+# comment "Ja" on the issue) signs the Windows build of that release and publishes it
+# (kojalytics-publish.yml). Only the account owner's answer counts; anything else does nothing.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: kojalytics-approve
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    if: >-
+      !github.event.issue.pull_request &&
+      contains(github.event.issue.labels.*.name, 'windows-freigabe') &&
+      github.event.comment.user.login == github.repository_owner &&
+      github.event.comment.author_association == 'OWNER'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.check.outputs.tag }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANSWER: ${{ github.event.comment.body }}
+          QUESTION: ${{ github.event.issue.body }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          # The first line with text, without the quoted email that follows a reply.
+          first=$(tr -d '\r' <<<"$ANSWER" | grep -m1 -vE '^[[:space:]]*$' || true)
+          if ! grep -qiE '^[[:space:]]*(ja|yes|ok|okay|freigeben)([^[:alpha:]]|$)' <<<"$first"; then
+            echo "not an approval: $first"; exit 0
+          fi
+          [ "$(gh issue view "$ISSUE" -R "$GITHUB_REPOSITORY" --json state -q .state)" = OPEN ] || { echo "issue already closed"; exit 0; }
+          tag=$(printf '%s' "$QUESTION" | grep -oE 'koja-tag: v[0-9][0-9A-Za-z.+-]*' | head -1 | cut -d' ' -f2)
+          [ -n "$tag" ] || { echo "::error::no koja-tag in issue #$ISSUE"; exit 1; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body "Danke, die Windows-Version wird jetzt signiert und veröffentlicht: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+  publish:
+    needs: approve
+    if: needs.approve.outputs.tag != ''
+    uses: ./.github/workflows/kojalytics-publish.yml
+    with:
+      tag: ${{ needs.approve.outputs.tag }}
+    secrets: inherit
+
+  report:
+    needs: [approve, publish]
+    if: always() && needs.approve.outputs.tag != ''
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          TAG: ${{ needs.approve.outputs.tag }}
+          RESULT: ${{ needs.publish.result }}
+          APP_NAME: ${{ vars.KOJA_APP_NAME }}
+        run: |
+          set -euo pipefail
+          if [ "$RESULT" = success ]; then
+            gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY" --reason completed \
+              --comment "Erledigt: $APP_NAME ${TAG#v} ist jetzt auch für Windows veröffentlicht."
+          else
+            gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" \
+              --body "Das hat nicht geklappt, für Windows wurde nichts veröffentlicht. Lauf: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi

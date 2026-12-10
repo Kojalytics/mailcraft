@@ -134,7 +134,7 @@ pub fn start() {
         if let Some(el) = document.get_element_by_id(LOADING_ID) {
             match result {
                 Ok(()) => el.remove(),
-                Err(e) => el.set_inner_html(&format!("<p>MailCraft failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
+                Err(e) => el.set_inner_html(&format!("<p>Koja Mail failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
             }
         }
     });
@@ -334,7 +334,7 @@ fn services(inbox: Inbox, ctx: egui::Context) -> Services {
             let pick = picks.get().wrapping_add(1);
             picks.set(pick);
             let dialog = match purpose {
-                "mailbox" => rfd::AsyncFileDialog::new().add_filter("MailCraft mailbox", MAILBOX_EXTS),
+                "mailbox" => rfd::AsyncFileDialog::new().add_filter("Koja Mail mailbox", MAILBOX_EXTS),
                 "import" => rfd::AsyncFileDialog::new().add_filter("Mail, calendar and contact files", IMPORT_EXTS),
                 // Anything can be attached.
                 _ => rfd::AsyncFileDialog::new(),
@@ -556,7 +556,7 @@ fn leave_guard(window: &web_sys::Window) {
         if UNSAVED.try_with(std::cell::Cell::get).unwrap_or(false) {
             event.prevent_default();
             // (Older browsers ask only for a text that isn't empty; none shows it.)
-            event.set_return_value("MailCraft has changes that aren't kept.");
+            event.set_return_value("Koja Mail has changes that aren't kept.");
         }
     });
     window.set_onbeforeunload(Some(guard.as_ref().unchecked_ref()));

@@ -850,7 +850,7 @@ impl<S: Read + Write> Imap<S> {
     /// (NO or BAD) still leaves the owner signed in: what the command says is a courtesy, never
     /// what the session rests on. A server that hasn't said what it can do yet — after STARTTLS,
     /// whose [`resume`] clears the list — is asked for its capabilities first. Only the program's
-    /// name goes out, `("name" "MailCraft")`: no version, and nothing of the owner or the sign-in.
+    /// name goes out, `("name" "Koja Mail")`: no version, and nothing of the owner or the sign-in.
     fn identify(&mut self) -> Result<(), ProtoError> {
         // A server that hasn't said what it can do (after STARTTLS, whose `resume` clears them, or
         // one whose greeting had no `CAPABILITY` code) is asked first: RFC 3501 §6.2.1 has the
@@ -861,7 +861,7 @@ impl<S: Read + Write> Imap<S> {
         if !self.offers("ID") {
             return Ok(());
         }
-        let id = "(\"name\" \"MailCraft\")";
+        let id = "(\"name\" \"Koja Mail\")";
         let _ = self.exchange(Command::new("ID").arg(id), &mut ignore)?;
         Ok(())
     }
@@ -1599,7 +1599,7 @@ impl<S: Read + Write> Imap<S> {
             };
             let size = usize::try_from(claimed).ok().filter(|n| literal_bytes.saturating_add(*n) <= MAX_LITERAL).ok_or_else(|| {
                 ProtoError::Protocol(said!(
-                    "the server sent {claimed} bytes in one piece, more than the {mb} MB MailCraft accepts",
+                    "the server sent {claimed} bytes in one piece, more than the {mb} MB Koja Mail accepts",
                     claimed,
                     mb = MAX_LITERAL >> 20
                 ))

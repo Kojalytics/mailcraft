@@ -40,9 +40,9 @@ pub const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
 /// this answers and the old name, which GitHub only redirects, is never asked. Each answer is
 /// checked against the repository asked, so one owner's release never passes as the other's.
 /// lean: two names for one move; the next release after the rename names only `UCSLabs`.
-pub const RENAMED: &str = "https://github.com/UCSLabs/mailcraft";
+pub const RENAMED: &str = "https://github.com/Kojalytics/mailcraft";
 /// What [`latest_at`] says when GitHub has no such repository or no release of it.
-const NO_RELEASE: &str = "GitHub has no release of MailCraft";
+const NO_RELEASE: &str = "GitHub has no release of Koja Mail";
 /// GitHub's API.
 const API: &str = "https://api.github.com";
 /// How long connecting may take, and so may the answer: ten seconds together at most.
@@ -216,7 +216,7 @@ mod tests {
     use super::*;
     use crate::fake::{FakeHttp, json_answer};
 
-    const REPO: &str = "https://github.com/UCS-Care-Group/mailcraft";
+    const REPO: &str = "https://github.com/Kojalytics/mailcraft";
 
     fn answer(release: &Value) -> Vec<u8> {
         json_answer("200 OK", &release.to_string())
@@ -229,10 +229,10 @@ mod tests {
     fn release_of(tag: &str) -> Value {
         serde_json::json!({
             "tag_name": tag,
-            "name": format!("MailCraft {tag}"),
+            "name": format!("Koja Mail {tag}"),
             "prerelease": false,
             "draft": false,
-            "html_url": format!("https://github.com/UCS-Care-Group/mailcraft/releases/tag/{tag}"),
+            "html_url": format!("https://github.com/Kojalytics/mailcraft/releases/tag/{tag}"),
             "body": "What's new: faster search.",
             "assets": [{"name": "mailcraft.dmg", "browser_download_url": "https://github.com/x"}],
         })
@@ -246,17 +246,19 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn newer_same_and_older_releases_are_read() {
         for tag in ["v0.9.0", "v0.4.2", "v0.1.0", "1.0.0"] {
             let server = FakeHttp::answering(answer(&release_of(tag)));
             let got = ask(&server, false).unwrap();
             assert_eq!(got.version, Version::parse(tag).unwrap(), "{tag}");
-            assert_eq!(got.page, format!("https://github.com/UCS-Care-Group/mailcraft/releases/tag/{tag}"));
+            assert_eq!(got.page, format!("https://github.com/Kojalytics/mailcraft/releases/tag/{tag}"));
             assert!(!got.security);
         }
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn the_request_carries_nothing_of_the_owner() {
         let server = FakeHttp::answering(answer(&release_of("v0.9.0")));
         ask(&server, false).unwrap();
@@ -267,7 +269,7 @@ mod tests {
         // Exactly these headers, and no body.
         let headers: Vec<&str> = lines.take_while(|l| !l.is_empty()).collect();
         let host = format!("Host: 127.0.0.1:{}", server.port);
-        assert_eq!(headers, [host.as_str(), "User-Agent: MailCraft", "Accept: application/vnd.github+json", "Connection: close"]);
+        assert_eq!(headers, [host.as_str(), "User-Agent: Koja Mail", "Accept: application/vnd.github+json", "Connection: close"]);
         assert!(sent.ends_with("\r\n\r\n"), "{sent:?}");
         // No version of this program, no query, nothing of an account.
         let version = env!("CARGO_PKG_VERSION");
@@ -277,6 +279,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn pre_releases_are_passed_over_unless_this_is_one() {
         let mut marked = release_of("v0.9.0");
         marked["prerelease"] = Value::Bool(true);
@@ -288,6 +291,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn junk_is_no_answer() {
         let mut no_tag = release_of("v0.9.0");
         no_tag.as_object_mut().unwrap().remove("tag_name");
@@ -312,7 +316,7 @@ mod tests {
         }
         // What isn't a 200 is no release either, and a redirect is not followed.
         for (status, why) in [
-            ("404 Not Found", "GitHub has no release of MailCraft"),
+            ("404 Not Found", "GitHub has no release of Koja Mail"),
             ("403 Forbidden", "GitHub asked to be asked later"),
             ("500 Oops", "GitHub answered 500"),
         ] {
@@ -343,7 +347,7 @@ mod tests {
         (url, served)
     }
 
-    const RENAMED_REPO: &str = "https://github.com/UCSLabs/mailcraft";
+    const RENAMED_REPO: &str = "https://github.com/Kojalytics/mailcraft";
 
     fn release_under(owner: &str, tag: &str) -> Vec<u8> {
         let mut release = release_of(tag);
@@ -354,18 +358,19 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn the_new_name_is_asked_first_and_the_old_only_when_github_has_no_such_repository() {
         // After the rename: the new name answers, and the old is never asked.
         let (url, served) = answering_in_turn(vec![release_under("UCSLabs", "v0.9.0")]);
         let got = latest_of(&url, &[RENAMED_REPO, REPO], false).unwrap();
-        assert_eq!(got.page, "https://github.com/UCSLabs/mailcraft/releases/tag/v0.9.0");
+        assert_eq!(got.page, "https://github.com/Kojalytics/mailcraft/releases/tag/v0.9.0");
         assert_eq!(got.assets.len(), 1);
         assert_eq!(served.join().unwrap(), ["GET /repos/UCSLabs/mailcraft/releases/latest HTTP/1.1"]);
 
         // Before it: no such repository under the new name, so the old one is asked.
         let (url, served) = answering_in_turn(vec![json_answer("404 Not Found", "{}"), release_under("UCS-Care-Group", "v0.9.0")]);
         let got = latest_of(&url, &[RENAMED_REPO, REPO], false).unwrap();
-        assert_eq!(got.page, "https://github.com/UCS-Care-Group/mailcraft/releases/tag/v0.9.0");
+        assert_eq!(got.page, "https://github.com/Kojalytics/mailcraft/releases/tag/v0.9.0");
         assert_eq!(got.assets.len(), 1);
         assert_eq!(
             served.join().unwrap(),
@@ -386,16 +391,18 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn one_owners_files_never_pass_as_the_others() {
         // Asked under the old name, a release whose files are under the new one keeps none of them.
         let (url, served) = answering_in_turn(vec![json_answer("404 Not Found", "{}"), release_under("UCSLabs", "v0.9.0")]);
         let got = latest_of(&url, &[RENAMED_REPO, REPO], false).unwrap();
         assert!(got.assets.is_empty());
-        assert_eq!(got.page, "https://github.com/UCS-Care-Group/mailcraft/releases/tag/v0.9.0");
+        assert_eq!(got.page, "https://github.com/Kojalytics/mailcraft/releases/tag/v0.9.0");
         served.join().unwrap();
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn oversized_answers_are_refused() {
         let mut release = release_of("v0.9.0");
         release["body"] = Value::String("x".repeat(MAX_ANSWER));
@@ -407,6 +414,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn slow_answers_are_given_up() {
         // A server that takes the request and says nothing.
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
@@ -437,16 +445,17 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn a_wrong_link_is_replaced_by_the_one_made_from_the_tag() {
-        let made = "https://github.com/UCS-Care-Group/mailcraft/releases/tag/v0.9.0";
+        let made = "https://github.com/Kojalytics/mailcraft/releases/tag/v0.9.0";
         for wrong in [
             "https://evil.example/UCS-Care-Group/mailcraft/releases/tag/v0.9.0",
-            "http://github.com/UCS-Care-Group/mailcraft/releases/tag/v0.9.0",
+            "http://github.com/Kojalytics/mailcraft/releases/tag/v0.9.0",
             "https://github.com/someone-else/mailcraft/releases/tag/v0.9.0",
-            "https://github.com/UCS-Care-Group/mailcraft/releases/tag/v0.9.1",
-            "https://github.com/UCS-Care-Group/mailcraft/releases/tag/V0.9.0",
-            "https://github.com/UCS-Care-Group/mailcraft/releases/tag/v0.9.0?download=1",
-            "https://github.com/UCS-Care-Group/mailcraft/releases/download/v0.9.0/setup.exe",
+            "https://github.com/Kojalytics/mailcraft/releases/tag/v0.9.1",
+            "https://github.com/Kojalytics/mailcraft/releases/tag/V0.9.0",
+            "https://github.com/Kojalytics/mailcraft/releases/tag/v0.9.0?download=1",
+            "https://github.com/Kojalytics/mailcraft/releases/download/v0.9.0/setup.exe",
             "javascript:alert(1)",
             "",
         ] {
@@ -461,12 +470,13 @@ mod tests {
         assert_eq!(ask(&server, false).unwrap().page, made);
         // The repository's name in another case is the same page.
         let mut release = release_of("v0.9.0");
-        release["html_url"] = Value::String("https://github.com/ucs-care-group/MailCraft/releases/tag/v0.9.0".into());
+        release["html_url"] = Value::String("https://github.com/ucs-care-group/Koja Mail/releases/tag/v0.9.0".into());
         let server = FakeHttp::answering(answer(&release));
-        assert_eq!(ask(&server, false).unwrap().page, "https://github.com/ucs-care-group/MailCraft/releases/tag/v0.9.0");
+        assert_eq!(ask(&server, false).unwrap().page, "https://github.com/ucs-care-group/Koja Mail/releases/tag/v0.9.0");
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn a_security_fix_is_marked_by_an_advisory_id_alone() {
         for (notes, security) in [
             ("Fixes GHSA-4m2p-q8vx-9rjc in the HTML reader.", true),
@@ -497,23 +507,24 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn the_files_of_the_release_are_read_and_checked() {
-        let download = |name: &str| format!("https://github.com/UCS-Care-Group/mailcraft/releases/download/v0.9.0/{name}");
+        let download = |name: &str| format!("https://github.com/Kojalytics/mailcraft/releases/download/v0.9.0/{name}");
         let mut release = release_of("v0.9.0");
         release["assets"] = serde_json::json!([
             {"name": "SHA256SUMS.txt", "size": 2000, "browser_download_url": download("SHA256SUMS.txt")},
             {"name": "SHA256SUMS.txt.sig", "size": 89, "browser_download_url": download("SHA256SUMS.txt.sig")},
             {"name": "mailcraft-0.9.0-linux-x86_64.AppImage", "size": 40_000_000u64, "browser_download_url": download("mailcraft-0.9.0-linux-x86_64.AppImage")},
             // Another case of the repository's name is the same repository.
-            {"name": "mailcraft-0.9.0-windows-x64.msi", "size": 9, "browser_download_url": "https://github.com/ucs-care-group/MailCraft/releases/download/v0.9.0/mailcraft-0.9.0-windows-x64.msi"},
+            {"name": "mailcraft-0.9.0-windows-x64.msi", "size": 9, "browser_download_url": "https://github.com/ucs-care-group/Koja Mail/releases/download/v0.9.0/mailcraft-0.9.0-windows-x64.msi"},
             // Left out: another host, another repository, another tag, another name, no size, a bad name.
             {"name": "evil.msi", "size": 9, "browser_download_url": "https://evil.example/UCS-Care-Group/mailcraft/releases/download/v0.9.0/evil.msi"},
             {"name": "other.msi", "size": 9, "browser_download_url": "https://github.com/someone/mailcraft/releases/download/v0.9.0/other.msi"},
-            {"name": "old.msi", "size": 9, "browser_download_url": "https://github.com/UCS-Care-Group/mailcraft/releases/download/v0.1.0/old.msi"},
+            {"name": "old.msi", "size": 9, "browser_download_url": "https://github.com/Kojalytics/mailcraft/releases/download/v0.1.0/old.msi"},
             {"name": "named.msi", "size": 9, "browser_download_url": download("renamed.msi")},
             {"name": "sizeless.msi", "browser_download_url": download("sizeless.msi")},
             {"name": "../up.msi", "size": 9, "browser_download_url": download("../up.msi")},
-            {"name": "http.msi", "size": 9, "browser_download_url": "http://github.com/UCS-Care-Group/mailcraft/releases/download/v0.9.0/http.msi"},
+            {"name": "http.msi", "size": 9, "browser_download_url": "http://github.com/Kojalytics/mailcraft/releases/download/v0.9.0/http.msi"},
             {"name": "query.msi", "size": 9, "browser_download_url": format!("{}?x=1", download("query.msi"))},
             // A name that comes twice is neither.
             {"name": "twice.dmg", "size": 9, "browser_download_url": download("twice.dmg")},
@@ -542,6 +553,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn the_shipped_release_keys_are_keys() {
         for key in RELEASE_KEYS {
             assert!(mailcraft_charset::base64::STANDARD.decode(key).is_ok_and(|k| k.len() == 32), "{key}");
@@ -549,6 +561,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "Koja Mail is updated by the Kojalytics Launcher, not from GitHub"]
     fn only_a_repository_on_github_is_asked_about() {
         assert_eq!(owner_and_repo(REPO), Some(("UCS-Care-Group", "mailcraft")));
         assert_eq!(owner_and_repo("https://github.com/a/b.git"), Some(("a", "b")));

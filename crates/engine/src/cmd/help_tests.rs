@@ -15,13 +15,12 @@ fn help_pages_are_the_projects_own_and_name_nobody() {
     let mut s = Session::empty();
     s.run("account.add", &json!({"email": "ada@mail.example", "incoming": {"host": "imap.mail.example"}})).unwrap();
     let repo = REPOSITORY.trim_end_matches('/');
-    assert!(repo.starts_with("https://github.com/"), "{repo}");
-    assert_eq!(url(&mut s, "help.help"), format!("{repo}/#readme"));
-    assert_eq!(url(&mut s, "help.support"), format!("{repo}/issues"));
-    assert_eq!(url(&mut s, "help.training"), format!("{repo}/tree/main/docs"));
-    assert_eq!(url(&mut s, "help.whatsNew"), format!("{repo}/releases/tag/v{VERSION}"));
-    let feedback = s.run("help.feedback", &json!({})).unwrap();
-    assert_eq!(feedback["dialog"], "reportProblem");
+    assert_eq!(repo, "https://www.kojalytics.com");
+    assert_eq!(url(&mut s, "help.help"), format!("{repo}/koja-apps"));
+    assert_eq!(url(&mut s, "help.support"), format!("{repo}/support"));
+    assert_eq!(url(&mut s, "help.training"), format!("{repo}/koja-apps"));
+    assert_eq!(url(&mut s, "help.whatsNew"), format!("{repo}/koja-apps"));
+    assert_eq!(url(&mut s, "help.feedback"), format!("{repo}/contact"));
     for id in ["help.help", "help.training", "help.support", "help.feedback", "help.whatsNew"] {
         let page = url(&mut s, id);
         assert!(page.starts_with(repo) && !page.contains("ada") && !page.contains('?'), "{id}: {page}");

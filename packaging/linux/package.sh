@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and package MailCraft for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
+# Build and package Koja Mail for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
 #
 #   $DIST/mailcraft-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
 #   $DIST/mailcraft-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
@@ -18,7 +18,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=io.github.billsecond.mailcraft
+APP_ID=com.kojalytics.mailcraft
 
 SKIP_BUILD=0
 FORMATS="appimage deb rpm tar"
@@ -38,10 +38,10 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export MAILCRAFT_MAINTAINER="${MAILCRAFT_MAINTAINER:-MailCraft maintainers <systems@ucscaregroup.co.uk>}"
+export MAILCRAFT_MAINTAINER="${MAILCRAFT_MAINTAINER:-Koja Mail maintainers <systems@ucscaregroup.co.uk>}"
 BASENAME="mailcraft-$VERSION-linux-$ARCH"
 
-echo "==> MailCraft $VERSION for Linux $ARCH ($FORMATS)"
+echo "==> Koja Mail $VERSION for Linux $ARCH ($FORMATS)"
 
 if [[ $SKIP_BUILD == 0 ]]; then
   if [[ -n "${CROSS_TARGET:-}" ]]; then
@@ -100,7 +100,7 @@ fi
 
 # ---- AppImage -----------------------------------------------------------------------------------
 if has appimage; then
-  APPDIR="$WORK/MailCraft.AppDir"
+  APPDIR="$WORK/Koja Mail.AppDir"
   cp -R "$STAGE" "$APPDIR"
   mv "$APPDIR/usr/share/doc" "$WORK/doc-unused"
   # The rest of the docs stay out of the AppImage. The dictionary copyright has to travel with

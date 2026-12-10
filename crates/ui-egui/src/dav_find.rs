@@ -83,7 +83,7 @@ pub(crate) fn said(failure: DavFindFailure) -> &'static str {
         DavFindFailure::Unreadable => tl!("The server's answer couldn't be read, or led somewhere that isn't followed. Type the server's address."),
         DavFindFailure::ServerRefused => tl!("The server or the organisation wouldn't give its calendars or contacts. Ask your administrator."),
         DavFindFailure::NoHome => tl!("The server didn't say where your calendars or contacts are. Type the server's address."),
-        DavFindFailure::SignInNotSupported => tl!("The server wants a way of signing in that MailCraft can't do yet."),
+        DavFindFailure::SignInNotSupported => tl!("The server wants a way of signing in that Koja Mail can't do yet."),
         DavFindFailure::Declined => tl!("You didn't agree to send the password to the server the search led to. Type the server's address."),
         DavFindFailure::SignInRefused => tl!("The server didn't accept the user name and password. Nothing else was tried."),
         DavFindFailure::TooLong => tl!("The search went on too long without an end. Type the server's address."),

@@ -104,14 +104,14 @@ pub fn show(ctx: &egui::Context, d: &mut DavPasswordAsk, app: &mut MailApp, t: &
             crate::text_menu::hold(&resp);
         }
         let said = if remember {
-            tl!("Once the server has taken it, MailCraft keeps it in your system's credential store, as File › Options lets it.")
+            tl!("Once the server has taken it, Koja Mail keeps it in your system's credential store, as File › Options lets it.")
         } else {
-            tl!("MailCraft keeps it in memory until you close the app. It is never written to disk.")
+            tl!("Koja Mail keeps it in memory until you close the app. It is never written to disk.")
         };
         ui.label(egui::RichText::new(said).color(t.text_dim).size(11.0));
         if d.waiting {
             ui.label(
-                egui::RichText::new(tl!("MailCraft is still removing the old password for this server. Try OK again in a moment.")).color(t.red),
+                egui::RichText::new(tl!("Koja Mail is still removing the old password for this server. Try OK again in a moment.")).color(t.red),
             );
         }
         let ready = d.fields.iter().any(|(_, password, _)| !password.is_empty());

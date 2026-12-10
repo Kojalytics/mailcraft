@@ -26,13 +26,13 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("folder.move", "Move Folder", "Folder › Actions", move_folder).params(r#"{"parent": number | null, "id"?: number}"#).selection(can_move),
         CommandSpec::new("folder.delete", "Delete Folder", "Folder › Actions", delete).params(FOLDER).selection(can_delete),
         CommandSpec::new("folder.favorite", "Add to Favorites", "Folder › Favorites", favorite).params(
-            r#"{"value"?: bool (default: toggle), "id"?: number} — refused for a folder of an account whose Favorites come from its server (Outlook's list, which is changed in Outlook; `view.favorites` says which accounts those are). A shared mailbox's folders are favourites kept in MailCraft, whatever the account it is opened through has: nothing is written to any server for them"#,
+            r#"{"value"?: bool (default: toggle), "id"?: number} — refused for a folder of an account whose Favorites come from its server (Outlook's list, which is changed in Outlook; `view.favorites` says which accounts those are). A shared mailbox's folders are favourites kept in Koja Mail, whatever the account it is opened through has: nothing is written to any server for them"#,
         ),
         CommandSpec::new("folder.reorder", "Move Folder Up or Down", "Folder Pane", reorder).params(
             r#"{"id": number, "before"?: number | null} — puts the folder in another place among the folders that share its parent, as dragging it there in the folder pane does (#1514): right before the folder `before` names, which has the same parent, or last among them without one. Inbox, Drafts, Sent Items and Deleted Items lead an account's top level and stay there: they aren't moved, nor named as `before`. The order is kept in the mailbox, never sent to a server, and followed by the folder pane and folder.list; a folder put under another parent goes last there, and one added since comes after those placed, by name. Answers {"moved": bool, "order": [id] (the folders beside it, it among them, as the pane lists them)}"#,
         ),
         CommandSpec::new("folder.reorderFavorite", "Move Favorite Up or Down", "Folder Pane", reorder_favorite).params(
-            r#"{"id": number, "before"?: number | null} — puts a favourite kept in MailCraft in another place under Favorites, as dragging it there does (#1514): right before the favourite `before` names, or last without one. Refused for the Favorites of an account whose Favorites come from its server (Outlook's list, in Outlook's order, changed in Outlook; `view.favorites` says which accounts those are), as `id` or as `before`. The order is kept in the mailbox, never sent to a server; a folder taken off Favorites and put back goes last. Answers {"moved": bool, "favorites": [id] (what the pane lists under Favorites, in its order)}"#,
+            r#"{"id": number, "before"?: number | null} — puts a favourite kept in Koja Mail in another place under Favorites, as dragging it there does (#1514): right before the favourite `before` names, or last without one. Refused for the Favorites of an account whose Favorites come from its server (Outlook's list, in Outlook's order, changed in Outlook; `view.favorites` says which accounts those are), as `id` or as `before`. The order is kept in the mailbox, never sent to a server; a folder taken off Favorites and put back goes last. Answers {"moved": bool, "favorites": [id] (what the pane lists under Favorites, in its order)}"#,
         ),
         CommandSpec::new("view.favorites", "Favorites from Outlook", "File › Options", favorites_command).pure().params(
             r#"{"own"?: bool} — "own": true shows the Favorites that are marked here even for an account whose server has a list of its own, false the server's list where there is one (default: as it is). Answers what the folder pane lists under Favorites, in its order: {"own": bool, "favorites": [{"id", "name", "account", "path"}], "accounts": [{"account": number, "from": "server" | "mailbox", "listed": number}]}"#,
@@ -190,7 +190,7 @@ const FOLDER: &str = r#"{"id"?: number} (default: the folder in view). An `id` t
 
 /// Why `folder.favorite` refuses for an account whose Favorites are its server's.
 pub const FROM_OUTLOOK: &str =
-    "This account's Favorites come from Outlook and are changed there (File › Options can show the ones kept in MailCraft instead)";
+    "This account's Favorites come from Outlook and are changed there (File › Options can show the ones kept in Koja Mail instead)";
 
 /// (Not refused here while every account's folder of a kind is in view, #625: `folder.empty` that
 /// names its folder empties it then too, and one that names none is refused by [`target`].)

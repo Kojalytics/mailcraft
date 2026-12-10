@@ -1390,7 +1390,7 @@ mod tests {
         assert_eq!((said["answerable"].as_bool(), said["canSend"].as_bool()), (Some(true), Some(false)));
         let events = s.mailbox.events.len();
         let why = refused(&mut s, "calendar.respond", json!({"message": request, "response": "accept", "send": true}));
-        assert!(why.contains("was added by a newer version of MailCraft, which sends its mail"), "{why}");
+        assert!(why.contains("was added by a newer version of Koja Mail, which sends its mail"), "{why}");
         assert_eq!((s.mailbox.events.len(), outbox(&s, account).len()), (events, 0));
         let answered = run(&mut s, "calendar.respond", json!({"message": request, "response": "accept"}));
         assert!(answered["event"].is_u64(), "{answered}");

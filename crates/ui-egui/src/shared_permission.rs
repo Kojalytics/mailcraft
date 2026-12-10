@@ -61,7 +61,7 @@ impl MailApp {
             }
         }
         if self.opened_waiting_for(owner) {
-            self.opened_not_allowed(owner, tl!("MailCraft isn't allowed to read other people's calendars yet.").to_string());
+            self.opened_not_allowed(owner, tl!("Koja Mail isn't allowed to read other people's calendars yet.").to_string());
         }
     }
 
@@ -164,7 +164,7 @@ impl MailApp {
     /// them waited.
     pub(crate) fn shared_sync_not_given(&mut self, owner: Id, read: Option<Id>) -> Option<String> {
         let waited = read.is_some() || !self.shared_of(owner).is_empty() || self.opened_waiting_for(owner);
-        let said = tl!("Your organisation doesn't let MailCraft read shared mailboxes and the calendars shared with you").to_string();
+        let said = tl!("Your organisation doesn't let Koja Mail read shared mailboxes and the calendars shared with you").to_string();
         self.shared_sync_refused(owner, &said, "organisation");
         waited.then_some(said)
     }

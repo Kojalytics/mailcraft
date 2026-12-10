@@ -131,7 +131,7 @@ fn the_organisation_s_no_is_said() {
     });
     app.execute("account.setAutomaticReplies", json!({"account": owner, "status": "disabled"})).unwrap();
     app.poll_auto_replies();
-    assert!(said(&app).contains("your organisation doesn't let MailCraft change them"), "{}", said(&app));
+    assert!(said(&app).contains("your organisation doesn't let Koja Mail change them"), "{}", said(&app));
 }
 
 #[test]

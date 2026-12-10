@@ -185,7 +185,7 @@ fn a_mailbox_file_has_every_line_in_headers_as_before_and_is_split_when_read() {
     m.split_headers();
     mb.messages.insert(1, Arc::new(m.clone()));
     let json = serde_json::to_string(&mb).unwrap();
-    assert!(!json.contains("headerBlock"), "a MailCraft from before reads every line: {json}");
+    assert!(!json.contains("headerBlock"), "a Koja Mail from before reads every line: {json}");
     assert!(json.contains("X-Microsoft-Antispam-Message-Info"));
     let back: Mailbox = serde_json::from_str(&json).unwrap();
     let read = back.messages.get(&1).unwrap();

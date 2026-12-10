@@ -385,13 +385,13 @@ fn an_own_providers_refusal_offers_nothing_of_microsofts_approval() {
         ("your identity provider refused the sign-in", "Signing in didn't work"),
         (crate::approval::SIGN_IN_DECLINED, "Your identity provider's page came back without signing you in"),
         (crate::approval::SIGN_IN_TIMED_OUT, "Nothing came back from your identity provider's sign-in page"),
-        (crate::approval::NO_BROWSER, "MailCraft couldn't open your browser"),
+        (crate::approval::NO_BROWSER, "Koja Mail couldn't open your browser"),
     ] {
         let mut h = own_sign_in_ending(how);
         assert_eq!(page(&h), Some(Page::SignIn), "{how}");
         assert!(wizard(&h).unwrap().ended.is_some(), "{how}");
         assert!(says(&h, title), "{how}");
-        assert!(!says(&h, "Microsoft") && !says(&h, "admin approval") && !says(&h, "approve MailCraft"), "{how}");
+        assert!(!says(&h, "Microsoft") && !says(&h, "admin approval") && !says(&h, "approve Koja Mail"), "{how}");
         assert!(h.query_by_role_and_label(Role::Button, "Mail only").is_none(), "{how}");
         assert!(h.query_by_role_and_label(Role::Button, "Try again").is_some(), "{how}");
         assert!(h.state_mut().execute("ui.copyAdminMessage", json!({})).is_err(), "{how}");

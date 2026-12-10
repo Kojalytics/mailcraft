@@ -115,7 +115,7 @@ impl Import {
             crate::icons::paint(ui.painter(), r.shrink(10.0), "mail", t.accent_text, t.accent_text);
             ui.vertical(|ui| {
                 ui.label(RichText::new(tl!("Choose your account")).font(semibold(22.0)).color(t.text));
-                ui.label(RichText::new(tl!("Bring mail from your GNOME accounts into MailCraft.")).color(t.text_dim));
+                ui.label(RichText::new(tl!("Bring mail from your GNOME accounts into Koja Mail.")).color(t.text_dim));
             });
         });
         ui.add_space(12.0);
@@ -189,8 +189,8 @@ impl Import {
                 if option_card(
                     separate_setup,
                     &t,
-                    tl!("Managed by MailCraft"),
-                    tl!("Sign in again to create a separate account in MailCraft."),
+                    tl!("Managed by Koja Mail"),
+                    tl!("Sign in again to create a separate account in Koja Mail."),
                     tl!("Set up separately"),
                     separate,
                     false,
@@ -201,7 +201,7 @@ impl Import {
                 }
             });
             if has_selected && !linkable {
-                ui.label(RichText::new(tl!("This account needs separate setup in this version of MailCraft.")).size(12.0).color(t.text_dim));
+                ui.label(RichText::new(tl!("This account needs separate setup in this version of Koja Mail.")).size(12.0).color(t.text_dim));
             }
         }
         if let Some(error) = &self.link_error {

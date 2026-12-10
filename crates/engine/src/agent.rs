@@ -2467,7 +2467,7 @@ pub(crate) fn sign_in_said(was_account: Option<&mailcraft_model::Account>, new: 
                 };
                 if client_changed {
                     if built_in {
-                        text.push_str(" as MailCraft's own client");
+                        text.push_str(" as Koja Mail's own client");
                     } else {
                         text.push_str(&format!(" as the client \u{201c}{}\u{201d}", clip(&client, 80)));
                     }
@@ -3632,7 +3632,7 @@ fn what_it_does(s: &Session, id: &str, params: &Value) -> String {
                 };
                 match s.mailbox.account(r.account).filter(|_| !here) {
                     Some(a) => {
-                        format!("{made}, kept on the server of {} where it runs whether MailCraft is open or not{beside}", quoted(&plain(&a.email)))
+                        format!("{made}, kept on the server of {} where it runs whether Koja Mail is open or not{beside}", quoted(&plain(&a.email)))
                     }
                     None => format!("{made}{beside}"),
                 }
@@ -3723,7 +3723,7 @@ fn what_it_does(s: &Session, id: &str, params: &Value) -> String {
             let to = account.map(|a| quoted(&plain(&a.email))).unwrap_or_else(|| "a Microsoft account".to_string());
             match r {
                 Some(r) => format!(
-                    "keep the rule {} on the server of {to}, where it runs whether MailCraft is open or not: {}{}",
+                    "keep the rule {} on the server of {to}, where it runs whether Koja Mail is open or not: {}{}",
                     quoted(&r.name),
                     rule_words(s, r),
                     beside
@@ -3740,11 +3740,11 @@ fn what_it_does(s: &Session, id: &str, params: &Value) -> String {
                     let renamed = if r.name == was.name { String::new() } else { format!(", renaming it {}", quoted(&r.name)) };
                     let to_server = r.keep == mailcraft_model::Keep::Server;
                     let place = match (was.on_server(), was.keep == mailcraft_model::Keep::Server, to_server) {
-                        (true, _, true) => format!(" on the server of {server}, where it runs whether MailCraft is open or not"),
+                        (true, _, true) => format!(" on the server of {server}, where it runs whether Koja Mail is open or not"),
                         (true, _, false) => format!(", deleting it from the server of {server} and keeping it on this computer"),
-                        (false, true, true) => format!(", which goes to the server of {server} to run there whether MailCraft is open or not"),
+                        (false, true, true) => format!(", which goes to the server of {server} to run there whether Koja Mail is open or not"),
                         (false, true, false) => format!(", keeping it on this computer instead of sending it to the server of {server}"),
-                        (false, false, true) => format!(", moving it to the server of {server}, where it runs whether MailCraft is open or not"),
+                        (false, false, true) => format!(", moving it to the server of {server}, where it runs whether Koja Mail is open or not"),
                         (false, false, false) => whose(s, r.account),
                     };
                     let off = if r.enabled { "" } else { " (switched off)" };
@@ -3979,7 +3979,7 @@ fn what_it_does(s: &Session, id: &str, params: &Value) -> String {
                     Some(true) if !account.outgoing_without_sign_in => {
                         text.push_str("; the outgoing server needs no sign-in (the password is never sent to it)");
                     }
-                    Some(false) if account.outgoing_without_sign_in => text.push_str("; MailCraft signs in to the outgoing server again"),
+                    Some(false) if account.outgoing_without_sign_in => text.push_str("; Koja Mail signs in to the outgoing server again"),
                     _ => {}
                 }
                 if let Some(new) = &new {
@@ -4015,7 +4015,7 @@ fn what_it_does(s: &Session, id: &str, params: &Value) -> String {
                 "the tasks and automatic replies"
             };
             format!(
-                "open Microsoft's page in the browser to ask for permission to keep {what} of {} in step with Outlook: MailCraft may then change its To Do lists and its mailbox settings, read and send mail from the shared mailboxes and read the calendars shared with it, and change shared mail and calendars where the owner has write access",
+                "open Microsoft's page in the browser to ask for permission to keep {what} of {} in step with Outlook: Koja Mail may then change its To Do lists and its mailbox settings, read and send mail from the shared mailboxes and read the calendars shared with it, and change shared mail and calendars where the owner has write access",
                 clip(account.email.trim(), 80)
             )
         }
@@ -4172,7 +4172,7 @@ fn rule_words(s: &Session, r: &mailcraft_model::Rule) -> String {
         then.push("show a desktop alert".to_string());
     }
     if let Some(server) = r.server.as_ref().filter(|s| !s.unknown.is_empty()) {
-        then.push(format!("and more that MailCraft can't show ({})", some(&server.unknown, 6)));
+        then.push(format!("and more that Koja Mail can't show ({})", some(&server.unknown, 6)));
     }
     let then = then.join(", ");
     if except.is_empty() { format!("when {when}: {then}") } else { format!("when {when}, except if {except}: {then}") }
@@ -4183,7 +4183,7 @@ fn rule_text(s: &Session, params: &Value) -> String {
         Ok(r) if r.keep == mailcraft_model::Keep::Server => {
             let on = s.mailbox.account(r.account).map(|a| quoted(&plain(&a.email))).unwrap_or_default();
             format!(
-                "create the rule {}, kept on the server of {on} where it runs whether MailCraft is open or not: {}",
+                "create the rule {}, kept on the server of {on} where it runs whether Koja Mail is open or not: {}",
                 quoted(&r.name),
                 rule_words(s, &r)
             )

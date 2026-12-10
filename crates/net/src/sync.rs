@@ -177,7 +177,7 @@ pub(crate) fn sync_within(request: &SyncRequest, limits: Limits) -> SyncResult {
 pub(crate) fn sync_as(request: &SyncRequest, limits: Limits, host: Host, cancel: &AtomicBool, emit: &mut dyn FnMut(SyncResult)) {
     if request.account.goa.is_some() {
         let mut result = blank(request);
-        result.problem(said!("This account is managed by GNOME Online Accounts. Use a GOA-capable MailCraft desktop on Linux."));
+        result.problem(said!("This account is managed by GNOME Online Accounts. Use a GOA-capable Koja Mail desktop on Linux."));
         emit(result);
         return;
     }
@@ -1672,7 +1672,7 @@ fn too_large(header: Fetched, size: u64, largest: u64) -> Message {
     message.original = None;
     message.body = Body {
         text: format!(
-            "{NOT_DOWNLOADED_NOTE} it is {} on the server, and MailCraft takes messages of up to {}.\n\n\
+            "{NOT_DOWNLOADED_NOTE} it is {} on the server, and Koja Mail takes messages of up to {}.\n\n\
              What is here comes from its header alone: who sent it, when, and what it is about. The message itself, \
              with anything attached to it, is still on the server. Read it there with another mail program or on the web.\n",
             megabytes(size),
@@ -2835,7 +2835,7 @@ mod tests {
         );
         assert_eq!((m.read, m.flag, m.date, m.received), (true, FlagStatus::Flagged, 1_057_049_557, 1_057_053_157));
         assert!(
-            m.body.text.starts_with("This message is too large to download: it is 61 MB on the server, and MailCraft takes messages of up to 25 MB.")
+            m.body.text.starts_with("This message is too large to download: it is 61 MB on the server, and Koja Mail takes messages of up to 25 MB.")
         );
         assert!(m.body.html.is_none() && m.attachments.is_empty());
         // Its mark says how large it is, once: a sender can't plant another.

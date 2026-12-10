@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Repackage a MailCraft Linux tarball as a single-file Flatpak bundle:
+# Repackage a Koja Mail Linux tarball as a single-file Flatpak bundle:
 #
 #   $DIST/mailcraft-<version>-linux-<arch>.flatpak
 #
@@ -11,12 +11,12 @@
 # `appstreamcli compose`; the freedesktop runtime and SDK named in the manifest are
 # installed per-user from Flathub. Unless --no-test, the bundle is then installed per-user and
 # `mailcraft-cli --version` is run inside the sandbox as a smoke test.
-# Manifest: packaging/linux/flatpak/io.github.billsecond.mailcraft.bundle.yml.
+# Manifest: packaging/linux/flatpak/com.kojalytics.mailcraft.bundle.yml.
 set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=io.github.billsecond.mailcraft
+APP_ID=com.kojalytics.mailcraft
 FLATHUB=https://dl.flathub.org/repo/flathub.flatpakrepo
 
 TEST=1
@@ -43,7 +43,7 @@ for tool in flatpak flatpak-builder; do
   command -v "$tool" >/dev/null || { echo "error: $tool not found (apt install flatpak flatpak-builder librsvg2-common)" >&2; exit 1; }
 done
 
-echo "==> MailCraft $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
+echo "==> Koja Mail $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
 
 WORK="$CARGO_TARGET_DIR/flatpak-bundle"
 rm -rf "$WORK"

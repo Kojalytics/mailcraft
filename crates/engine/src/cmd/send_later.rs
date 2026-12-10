@@ -55,7 +55,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .params(r#"{"at": number | null} — the message being written is not sent before this time (seconds since 1970, in the future and within a year); null takes the delay off. Kept with its draft. Answers {"sendAt": number | null}"#)
             .when_writing(needs_compose),
         CommandSpec::new("compose.sendLater", "Send Later", "Message", send_later)
-            .params(r#"{"at": number} — Send, but not before that time (seconds since 1970, in the future and within a year): the message waits in the Outbox, can be changed or cancelled there, and goes at its time if MailCraft is running, else at the next run after it. Answers as Send does, with "sendAt""#)
+            .params(r#"{"at": number} — Send, but not before that time (seconds since 1970, in the future and within a year): the message waits in the Outbox, can be changed or cancelled there, and goes at its time if Koja Mail is running, else at the next run after it. Answers as Send does, with "sendAt""#)
             .when_writing(needs_compose),
         CommandSpec::new("mail.setSendTime", "Change Send Time", "Mail", set_time)
             .params(r#"{"id": number, "at": number | null} — a message waiting in the Outbox goes not before `at` (seconds since 1970, in the future and within a year); null lets it go at the next run. One that is being sent, held, or that the server delivered is refused. Answers {"id", "sendAt"}"#),

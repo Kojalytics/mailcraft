@@ -47,7 +47,7 @@ const MAX_EXPORT: usize = 32 * 1024 * 1024;
 /// How long `gpg --export` may take.
 const EXPORT_TIMEOUT: Duration = Duration::from_secs(30);
 /// What gpg-agent's pinentry says when it asks for a passphrase or a PIN to sign.
-pub(crate) const PINENTRY_TEXT: &str = "MailCraft is adding a Digital signature to a message you are sending.";
+pub(crate) const PINENTRY_TEXT: &str = "Koja Mail is adding a Digital signature to a message you are sending.";
 
 /// Why a message wasn't made as it is to go: it couldn't be Digitally signed, or it couldn't be
 /// Encrypted ([`crate::encrypting`]). Held in the Outbox with that said.
@@ -448,7 +448,7 @@ fn smime(host: &Host, entity: &[u8], key: &SigningKey, now: i64) -> Result<(Vec<
     let signature = mailcraft_smime::sign(&request, |digest| sign_digest(host, found, scheme, algorithm, digest)).map_err(|e| match e {
         mailcraft_smime::SignError::Holder(KeyHolderError::PinNeeded(token)) => {
             let name = if token.label.is_empty() { token.serial } else { token.label };
-            format!("the smartcard {name} needs its PIN: type it when MailCraft asks, then Send Again")
+            format!("the smartcard {name} needs its PIN: type it when Koja Mail asks, then Send Again")
         }
         other => other.to_string(),
     })?;

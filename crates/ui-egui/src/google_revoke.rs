@@ -209,7 +209,7 @@ fn signer(removed: &Account, email: &str) -> Account {
 }
 
 fn google_not_revoked_text() -> String {
-    tl!("The account is removed, but its sign-in could not be revoked at Google. In your Google Account, remove MailCraft under Third-party connections.")
+    tl!("The account is removed, but its sign-in could not be revoked at Google. In your Google Account, remove Koja Mail under Third-party connections.")
         .to_string()
 }
 

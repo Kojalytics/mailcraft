@@ -421,7 +421,7 @@ fn a_change_sends_only_its_fields_and_the_addresses_keep_their_names() {
     assert_eq!(body["emailAddresses"][0], json!({"address": "ADA@example.org", "name": "Ada (work)"}));
     assert_eq!(body["emailAddresses"][1]["address"], json!("ada.l@example.org"));
     let s = state.lock().unwrap();
-    assert_eq!(s.contacts[0].body["imAddresses"], json!(["ada@im.example.org"]), "what MailCraft doesn't show stays");
+    assert_eq!(s.contacts[0].body["imAddresses"], json!(["ada@im.example.org"]), "what Koja Mail doesn't show stays");
     assert_eq!(s.contacts[0].body["displayName"], json!("Ada"));
 }
 

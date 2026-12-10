@@ -33,7 +33,7 @@ use crate::key_holders::{KeyHolderError, KeyKind, RsaPadding};
 use crate::signing::{self, Held, Host};
 
 /// What gpg-agent's pinentry says when it asks for a passphrase or a PIN to open a message.
-const PINENTRY_TEXT: &str = "MailCraft is opening an Encrypted message you received.";
+const PINENTRY_TEXT: &str = "Koja Mail is opening an Encrypted message you received.";
 /// How many of a message's recipients are asked of the agent.
 const MAX_AGENT_TRIES: usize = 8;
 

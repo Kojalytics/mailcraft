@@ -473,7 +473,7 @@ impl MailApp {
     fn start_job(&self, request: EwsResolveRequest, query: &str) -> Result<Pending, (String, Option<Blocked>)> {
         let account = request.account;
         let Some(resolve) = &self.services.ews_resolve else {
-            return Err((tl!("This version of MailCraft can't search an address list").to_string(), None));
+            return Err((tl!("This version of Koja Mail can't search an address list").to_string(), None));
         };
         let Some(secret) = self.ews_secret(account) else {
             return Err((tl!("The account's password is needed first: press Send/Receive and type it").to_string(), Some(Blocked::Password)));
@@ -895,7 +895,7 @@ fn card(app: &mut MailApp, ui: &mut Ui) {
             let place = widgets::place_name(&app.session.mailbox, account);
             let from = if app.address_book.as_ref().is_some_and(|b| b.local.is_some()) {
                 crate::i18n::fmt(
-                    tl!("From the organisation's address book of {account}, held in memory while MailCraft runs and never saved: Add to Contacts keeps a copy on this computer."),
+                    tl!("From the organisation's address book of {account}, held in memory while Koja Mail runs and never saved: Add to Contacts keeps a copy on this computer."),
                     &[("account", &place)],
                 )
             } else {

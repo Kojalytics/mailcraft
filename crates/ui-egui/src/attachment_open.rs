@@ -94,14 +94,14 @@ pub(crate) fn draft_question(app: &MailApp, p: &Value) -> Option<crate::dialogs:
 /// program that says what kind of file it is (`gio`, `kmimetypefinder`) is installed: the host
 /// opens a file only once the desktop has said it is the kind its name says.
 pub fn no_kind_teller_text() -> String {
-    tl!("To open an attachment, MailCraft first asks the desktop what kind of file it is, and neither gio (from GLib) nor kmimetypefinder (from KDE) is installed. Install one of them, or save the attachment with Save As.").to_string()
+    tl!("To open an attachment, Koja Mail first asks the desktop what kind of file it is, and neither gio (from GLib) nor kmimetypefinder (from KDE) is installed. Install one of them, or save the attachment with Save As.").to_string()
 }
 
 /// What the owner is told when an attachment of a kind whose name has several types (a `.png`
 /// can be two kinds of picture) isn't opened from the Flatpak sandbox: the computer outside types
 /// it again, and may tell them apart by what is in the file.
 pub fn sandbox_kind_text() -> String {
-    tl!("This copy of MailCraft runs in a Flatpak sandbox, where it can't make sure that a file of this kind opens with the right program. Save it with Save As and open it yourself.").to_string()
+    tl!("This copy of Koja Mail runs in a Flatpak sandbox, where it can't make sure that a file of this kind opens with the right program. Save it with Save As and open it yourself.").to_string()
 }
 
 /// `mail.openAttachment` from the window, the control channel or a test.
@@ -136,7 +136,7 @@ fn checked_file(name: &str, p: &Value, draft: bool) -> Result<String, String> {
     if verdict == Verdict::Blocked {
         return Err(if draft {
             let shown: String = opening::file_name(name).chars().take(60).collect();
-            crate::i18n::fmt(tl!("MailCraft can't open {name} because of its file type."), &[("name", &shown)])
+            crate::i18n::fmt(tl!("Koja Mail can't open {name} because of its file type."), &[("name", &shown)])
         } else {
             opening::blocked_message(name)
         });

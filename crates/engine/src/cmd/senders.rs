@@ -67,7 +67,7 @@ fn set(s: &mut Session, v: &Value) -> CmdResult {
     if !typed.is_empty() && !a.takes_sender_addresses() {
         return Err(match a.kind {
             AccountKind::Microsoft | AccountKind::Exchange => {
-                failed!("a Microsoft or Exchange account sends from other addresses only as its server allows, which MailCraft doesn't ask for yet")
+                failed!("a Microsoft or Exchange account sends from other addresses only as its server allows, which Koja Mail doesn't ask for yet")
             }
             _ => failed!("only an IMAP account sends from other addresses"),
         });

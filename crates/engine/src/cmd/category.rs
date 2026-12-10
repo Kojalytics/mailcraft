@@ -26,7 +26,7 @@ pub fn specs() -> Vec<CommandSpec> {
             r#"{"name": string, "account": number} — a category of a Microsoft account's list that is kept on this computer only ("outlook": false in `category.list`) goes to its server with the next job, in the nearest of the server's colours"#,
         ),
         CommandSpec::new("category.list", "All Categories", "Home › Tags", list).pure().params(
-            r##"{"account"?: number} — answers {"categories": [{"name", "color", "outlook"}], "accounts": the accounts with a list of their own; for a Microsoft account's list also "readOnly": bool (MailCraft may not change its server's list) and "colors": ["#RRGGBB"] (the colours it takes)}"##,
+            r##"{"account"?: number} — answers {"categories": [{"name", "color", "outlook"}], "accounts": the accounts with a list of their own; for a Microsoft account's list also "readOnly": bool (Koja Mail may not change its server's list) and "colors": ["#RRGGBB"] (the colours it takes)}"##,
         ),
     ]
 }

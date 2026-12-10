@@ -248,7 +248,7 @@ fn local_of(mailbox: &Mailbox, account: Id, remote: &RemoteRule) -> (Vec<Action>
 /// What is said of a rule changed elsewhere, with a part MailCraft doesn't know, while it was
 /// changed here.
 fn changed_elsewhere(name: &str) -> String {
-    format!("The rule \"{name}\" was changed in Outlook or on the web in a way MailCraft can't show, so the change made to it here was let go of")
+    format!("The rule \"{name}\" was changed in Outlook or on the web in a way Koja Mail can't show, so the change made to it here was let go of")
 }
 
 /// What is said of a rule deleted on the server while it was switched or moved here.

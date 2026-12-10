@@ -10,7 +10,7 @@ fn cli() -> Command {
     Command::new(env!("CARGO_BIN_EXE_mailcraft-cli"))
 }
 
-const HELD: &str = "open in MailCraft or in another MCP server";
+const HELD: &str = "open in Koja Mail or in another MCP server";
 
 #[test]
 fn commands_that_save_over_a_held_mailbox_are_refused() {

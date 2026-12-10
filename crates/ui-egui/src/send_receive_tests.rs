@@ -112,10 +112,9 @@ fn help_answers_the_projects_pages_and_feedback_opens_report_a_problem() {
     let (mut a, _, _) = window();
     let help = a.run("help.help", json!({})).unwrap();
     assert!(help["url"].as_str().unwrap().starts_with(mailcraft_engine::cmd::help::REPOSITORY));
-    let news = a.run("help.whatsNew", json!({})).unwrap();
-    assert!(news["url"].as_str().unwrap().ends_with(&format!("/releases/tag/v{}", env!("CARGO_PKG_VERSION"))));
-    a.run("help.feedback", json!({})).unwrap();
-    assert!(matches!(a.dialog, Some(crate::dialogs::Dialog::ReportProblem(_))), "Report a Problem says what goes before anything does");
+    let feedback = a.run("help.feedback", json!({})).unwrap();
+    assert!(feedback["url"].as_str().unwrap().starts_with(mailcraft_engine::cmd::help::REPOSITORY));
+    assert!(a.dialog.is_none(), "Feedback is a page of kojalytics.com");
 }
 
 #[test]

@@ -581,7 +581,7 @@ pub fn line(app: &mut MailApp, ui: &mut Ui, m: &Message, doc: &Doc, access: Acce
                 }
                 let label = crate::i18n::fmt(tl!("Always download pictures from {sender}"), &[("sender", &short(&from, 60))]);
                 let why = crate::i18n::fmt(
-                    tl!("Your mail server didn't confirm that this message came from {sender}, so MailCraft won't remember them: a sender's address can be faked."),
+                    tl!("Your mail server didn't confirm that this message came from {sender}, so Koja Mail won't remember them: a sender's address can be faked."),
                     &[("sender", &short(&from, 60))],
                 );
                 // Not registered with `app.hit`: there is nothing to click. Greyed, with a few
@@ -661,7 +661,7 @@ pub fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     let Some((count, bytes)) = app.services.picture_cache.as_ref().map(|kept| kept.usage()) else { return };
     let mut keep = app.ui.keep_pictures;
     let tip = tl!(
-        "With this off, nothing about pictures from the web is written to this computer's disk. They are held in memory only while MailCraft runs, and dropped when the window is hidden or you clear pictures. A picture is then downloaded again when it is next needed, so its server may see more openings. Pictures already kept stay until you clear them."
+        "With this off, nothing about pictures from the web is written to this computer's disk. They are held in memory only while Koja Mail runs, and dropped when the window is hidden or you clear pictures. A picture is then downloaded again when it is next needed, so its server may see more openings. Pictures already kept stay until you clear them."
     );
     if ui.checkbox(&mut keep, tl!("Keep downloaded pictures on this computer")).on_hover_text(tip).changed() {
         let _ = app.run("ui.keepPictures", json!({"value": keep}));

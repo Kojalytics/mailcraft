@@ -30,13 +30,13 @@ pub(super) fn tick(app: &mut MailApp, ctx: &egui::Context) {
 fn why(failure: &Failure) -> &'static str {
     match failure {
         Failure::NoKey => tl!("None of your keys on this computer is one this message was encrypted to."),
-        Failure::Unsupported => tl!("This message is encrypted in a way MailCraft can't open yet."),
+        Failure::Unsupported => tl!("This message is encrypted in a way Koja Mail can't open yet."),
         Failure::Unavailable => tl!("The place your keys are kept (GnuPG, the system's certificates or a smartcard) can't be reached."),
         Failure::PinNeeded(_) => tl!("Your smartcard needs its PIN to open this message."),
         Failure::Cancelled => tl!("You closed the question for your PIN or passphrase."),
         Failure::WrongPassphrase => tl!("The passphrase or PIN you typed was wrong."),
-        Failure::TooLarge => tl!("What it opens to is larger than MailCraft keeps open at once."),
-        Failure::Bzip2 => tl!("It is compressed with bzip2, which MailCraft can't open yet."),
+        Failure::TooLarge => tl!("What it opens to is larger than Koja Mail keeps open at once."),
+        Failure::Bzip2 => tl!("It is compressed with bzip2, which Koja Mail can't open yet."),
         Failure::Failed => tl!("It couldn't be opened: the key doesn't open it, or it was damaged."),
     }
 }
@@ -92,7 +92,7 @@ pub(super) fn bar(app: &mut MailApp, ui: &mut Ui, m: &Message, place: Place) {
             (tl!("Opened with your key. What it says is held in memory only and never saved.").to_string(), t.green, false, false)
         }
         Decryption::NoOriginal => (
-            tl!("It was downloaded before MailCraft kept the bytes it came as: Check Again downloads them.").to_string(),
+            tl!("It was downloaded before Koja Mail kept the bytes it came as: Check Again downloads them.").to_string(),
             t.text_dim,
             false,
             app.session.enabled("mail.checkAgain"),

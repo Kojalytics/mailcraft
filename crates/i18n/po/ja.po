@@ -1,9 +1,9 @@
-# MailCraft's interface in Japanese. Kept up to date by `cargo xtask i18n`; see docs/translating.md.
+# Koja Mail's interface in Japanese. Kept up to date by `cargo xtask i18n`; see docs/translating.md.
 # An entry marked fuzzy is a draft no native speaker has reviewed yet.
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: MailCraft\n"
+"Project-Id-Version: Koja Mail\n"
 "Last-Translator: kaz32C <53830324+okura1234@users.noreply.github.com>\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -431,14 +431,14 @@ msgstr "2 年"
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
-msgid "2. Open Google's App passwords page, sign in to the account you are adding, type a name such as MailCraft and press Create."
-msgstr "2. Google のアプリ パスワードのページを開き、追加するアカウントでサインインして、MailCraft などの名前を入力し、[作成] を押します。"
+msgid "2. Open Google's App passwords page, sign in to the account you are adding, type a name such as Koja Mail and press Create."
+msgstr "2. Google のアプリ パスワードのページを開き、追加するアカウントでサインインして、Koja Mail などの名前を入力し、[作成] を押します。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 #, fuzzy
-msgid "2. When they have approved MailCraft, come back here and sign in again."
-msgstr "2. 管理者が MailCraft を承認したら、ここに戻ってもう一度サインインしてください。"
+msgid "2. When they have approved Koja Mail, come back here and sign in again."
+msgstr "2. 管理者が Koja Mail を承認したら、ここに戻ってもう一度サインインしてください。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -647,8 +647,8 @@ msgstr "日付"
 #. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
-msgid "A desktop alert for the mail this rule acts on as it arrives, while MailCraft isn't the window in front, even when the one for new mail is off in File › Options"
-msgstr "このルールが適用されるメールが届いたとき、MailCraft が最前面のウィンドウでなくても表示されるデスクトップ通知。ファイル › オプションで新着メールの通知をオフにしていても表示されます"
+msgid "A desktop alert for the mail this rule acts on as it arrives, while Koja Mail isn't the window in front, even when the one for new mail is off in File › Options"
+msgstr "このルールが適用されるメールが届いたとき、Koja Mail が最前面のウィンドウでなくても表示されるデスクトップ通知。ファイル › オプションで新着メールの通知をオフにしていても表示されます"
 
 #. interface
 #: crates/ui-egui/src/spelling.rs
@@ -785,8 +785,8 @@ msgstr "公開鍵を持たない相手へのメッセージはそのまま送信
 #. interface
 #: crates/ui-egui/src/updates.rs
 #, fuzzy
-msgid "A new version is downloaded in the background, kept only when MailCraft's own release signature says it is ours, and installed when you restart to update or quit."
-msgstr "新しいバージョンはバックグラウンドでダウンロードされ、MailCraft 自身のリリース署名で正規のものと確認できた場合のみ保持されて、更新のために再起動または終了するときにインストールされます。"
+msgid "A new version is downloaded in the background, kept only when Koja Mail's own release signature says it is ours, and installed when you restart to update or quit."
+msgstr "新しいバージョンはバックグラウンドでダウンロードされ、Koja Mail 自身のリリース署名で正規のものと確認できた場合のみ保持されて、更新のために再起動または終了するときにインストールされます。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt
@@ -821,8 +821,8 @@ msgstr "A を上に"
 #. what a command says
 #: crates/engine/src/private_keys.rs
 #, fuzzy
-msgid "A part of this key is RSA (a subkey for encryption, perhaps), which MailCraft doesn't use by itself: keep the key in GnuPG, whose agent MailCraft signs with, and leave it out of here."
-msgstr "この鍵の一部は RSA (暗号化用のサブキーなど) で、MailCraft 単体では使用しません。鍵は GnuPG に保管してください。MailCraft は GnuPG のエージェントで署名します。ここには追加しないでください。"
+msgid "A part of this key is RSA (a subkey for encryption, perhaps), which Koja Mail doesn't use by itself: keep the key in GnuPG, whose agent Koja Mail signs with, and leave it out of here."
+msgstr "この鍵の一部は RSA (暗号化用のサブキーなど) で、Koja Mail 単体では使用しません。鍵は GnuPG に保管してください。Koja Mail は GnuPG のエージェントで署名します。ここには追加しないでください。"
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs
@@ -923,8 +923,8 @@ msgstr "サーバーが、予定表や連絡先があることを示さずにパ
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
 #, fuzzy
-msgid "A shared mailbox's automatic replies are set by whoever manages it; MailCraft sets only your own account's"
-msgstr "共有メールボックスの自動応答は管理者が設定します。MailCraft で設定できるのは自分のアカウントのものだけです"
+msgid "A shared mailbox's automatic replies are set by whoever manages it; Koja Mail sets only your own account's"
+msgstr "共有メールボックスの自動応答は管理者が設定します。Koja Mail で設定できるのは自分のアカウントのものだけです"
 
 #. interface
 #: crates/ui-egui/src/ribbon.rs
@@ -947,8 +947,8 @@ msgstr "共有メールボックス。{account}のサインインで読み取り
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 #, fuzzy
-msgid "A short note with the link to that page, to paste into mail or chat. MailCraft sends nothing itself."
-msgstr "そのページへのリンクを添えた短いメモ。メールやチャットに貼り付けて使います。MailCraft 自体は何も送信しません。"
+msgid "A short note with the link to that page, to paste into mail or chat. Koja Mail sends nothing itself."
+msgstr "そのページへのリンクを添えた短いメモ。メールやチャットに貼り付けて使います。Koja Mail 自体は何も送信しません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
@@ -997,16 +997,16 @@ msgstr "バージョン情報"
 #, fuzzy
 msgid ""
 "About\n"
-"MailCraft"
+"Koja Mail"
 msgstr ""
-"MailCraft の\n"
+"Koja Mail の\n"
 "バージョン情報"
 
 #. interface, name
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs
 #, fuzzy
-msgid "About MailCraft"
-msgstr "MailCraft のバージョン情報"
+msgid "About Koja Mail"
+msgstr "Koja Mail のバージョン情報"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -1413,8 +1413,8 @@ msgstr "予定表に追加"
 #. interface
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
-msgid "Added by a newer version of MailCraft: send and receive with it there"
-msgstr "新しいバージョンの MailCraft で追加されました。そちらで送受信してください"
+msgid "Added by a newer version of Koja Mail: send and receive with it there"
+msgstr "新しいバージョンの Koja Mail で追加されました。そちらで送受信してください"
 
 #. interface
 #: crates/ui-egui/src/address_book.rs
@@ -1710,14 +1710,14 @@ msgstr "タスクと Microsoft To Do の同期を許可"
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 #, fuzzy
-msgid "Allow MailCraft to keep this mailbox in step with Outlook on the page that opened in your browser…"
-msgstr "ブラウザーで開いたページで、このメールボックスを Outlook と同期することを MailCraft に許可…"
+msgid "Allow Koja Mail to keep this mailbox in step with Outlook on the page that opened in your browser…"
+msgstr "ブラウザーで開いたページで、このメールボックスを Outlook と同期することを Koja Mail に許可…"
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
 #, fuzzy
-msgid "Allow MailCraft to read shared mailboxes on the page that opened in your browser…"
-msgstr "ブラウザーで開いたページで、共有メールボックスの読み取りを MailCraft に許可…"
+msgid "Allow Koja Mail to read shared mailboxes on the page that opened in your browser…"
+msgstr "ブラウザーで開いたページで、共有メールボックスの読み取りを Koja Mail に許可…"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -1932,8 +1932,8 @@ msgstr "信頼された認証局までの途中にある認証局が、この証
 #. interface
 #: crates/ui-egui/src/dialogs.rs
 #, fuzzy
-msgid "An https:// or webcal:// address. Nothing is read until you press Subscribe. The calendar is listed under Other Calendars, read-only, and brought up to date from the web every hour and when you press Send/Receive; you can choose another time in File › Info. Its address is asked for over an encrypted connection, with nothing that says who you are. A private address holds a secret: it is kept like a password, in your system's credential store when you let MailCraft remember sign-ins, and otherwise until you quit."
-msgstr "https:// または webcal:// のアドレス。購読を押すまで何も読み込まれません。予定表は「その他の予定表」の下に読み取り専用で表示され、Web から 1 時間ごと、および送受信を押したときに更新されます。更新の間隔はファイル › 情報で変更できます。アドレスは、ユーザーを特定する情報を含めずに、暗号化された接続で要求されます。非公開のアドレスは秘密情報を含むため、MailCraft にサインインの記憶を許可している場合はシステムの資格情報ストアに、そうでない場合は終了するまで、パスワードと同様に保管されます。"
+msgid "An https:// or webcal:// address. Nothing is read until you press Subscribe. The calendar is listed under Other Calendars, read-only, and brought up to date from the web every hour and when you press Send/Receive; you can choose another time in File › Info. Its address is asked for over an encrypted connection, with nothing that says who you are. A private address holds a secret: it is kept like a password, in your system's credential store when you let Koja Mail remember sign-ins, and otherwise until you quit."
+msgstr "https:// または webcal:// のアドレス。購読を押すまで何も読み込まれません。予定表は「その他の予定表」の下に読み取り専用で表示され、Web から 1 時間ごと、および送受信を押したときに更新されます。更新の間隔はファイル › 情報で変更できます。アドレスは、ユーザーを特定する情報を含めずに、暗号化された接続で要求されます。非公開のアドレスは秘密情報を含むため、Koja Mail にサインインの記憶を許可している場合はシステムの資格情報ストアに、そうでない場合は終了するまで、パスワードと同様に保管されます。"
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -1982,8 +1982,8 @@ msgstr[0] "これと同様のリンクが他に {n} 件あります。"
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 #, fuzzy
-msgid "Android closed MailCraft while Microsoft's page was open, so that sign-in could not be finished. Nothing was added."
-msgstr "Microsoft のページが開いている間に Android が MailCraft を終了したため、そのサインインを完了できませんでした。何も追加されていません。"
+msgid "Android closed Koja Mail while Microsoft's page was open, so that sign-in could not be finished. Nothing was added."
+msgstr "Microsoft のページが開いている間に Android が Koja Mail を終了したため、そのサインインを完了できませんでした。何も追加されていません。"
 
 #. command label, interface
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs
@@ -1994,8 +1994,8 @@ msgstr "アニメーション"
 #. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
-msgid "Another MailCraft tab keeps the mailbox stored in this browser, or that isn't known yet: the other mailbox isn't saved here. Once this tab may, only Replace the Stored Mailbox writes it over the stored one, for good."
-msgstr "このブラウザーに保存されたメールボックスは別の MailCraft タブが管理しているか、まだ分かりません。もう一方のメールボックスはここに保存されません。このタブで可能になったときも、保存されたメールボックスを完全に上書きするのは「保存されたメールボックスを置き換え」だけです。"
+msgid "Another Koja Mail tab keeps the mailbox stored in this browser, or that isn't known yet: the other mailbox isn't saved here. Once this tab may, only Replace the Stored Mailbox writes it over the stored one, for good."
+msgstr "このブラウザーに保存されたメールボックスは別の Koja Mail タブが管理しているか、まだ分かりません。もう一方のメールボックスはここに保存されません。このタブで可能になったときも、保存されたメールボックスを完全に上書きするのは「保存されたメールボックスを置き換え」だけです。"
 
 #. interface
 #: crates/ui-egui/src/import_pst.rs
@@ -2054,8 +2054,8 @@ msgstr "その他のメール サーバー"
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
-msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If MailCraft can't reach the server, the switch waits until it can."
-msgstr "サーバーへの送信待ちのものが先に送信されます。送信トレイのメール、およびオフライン中に行ったフラグの設定と移動です。MailCraft がサーバーに接続できない場合、接続できるまで切り替えは待機します。"
+msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If Koja Mail can't reach the server, the switch waits until it can."
+msgstr "サーバーへの送信待ちのものが先に送信されます。送信トレイのメール、およびオフライン中に行ったフラグの設定と移動です。Koja Mail がサーバーに接続できない場合、接続できるまで切り替えは待機します。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
@@ -2454,8 +2454,8 @@ msgstr "アカウントのサーバーに、この会議の予定表の内容を
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
 #, fuzzy
-msgid "Ask the list to stop sending you its mail. MailCraft asks first and says how."
-msgstr "リストにメールの送信を停止するよう依頼します。MailCraft は先に確認し、方法を表示します。"
+msgid "Ask the list to stop sending you its mail. Koja Mail asks first and says how."
+msgstr "リストにメールの送信を停止するよう依頼します。Koja Mail は先に確認し、方法を表示します。"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -2765,8 +2765,8 @@ msgstr "{address}の自動応答を送信中です"
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
 #, fuzzy
-msgid "Automatic replies are kept on the mail server, and MailCraft can set them only for accounts that sign in with Microsoft and for Exchange server accounts so far: IMAP has no standard way to set them (Sieve vacation replies may come later)"
-msgstr "自動応答はメール サーバーに保存され、MailCraft で設定できるのは現時点では Microsoft でサインインするアカウントと Exchange サーバー アカウントのみです。IMAP には自動応答を設定する標準の方法がありません (Sieve の休暇応答は今後対応する可能性があります)"
+msgid "Automatic replies are kept on the mail server, and Koja Mail can set them only for accounts that sign in with Microsoft and for Exchange server accounts so far: IMAP has no standard way to set them (Sieve vacation replies may come later)"
+msgstr "自動応答はメール サーバーに保存され、Koja Mail で設定できるのは現時点では Microsoft でサインインするアカウントと Exchange サーバー アカウントのみです。IMAP には自動応答を設定する標準の方法がありません (Sieve の休暇応答は今後対応する可能性があります)"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -2789,14 +2789,14 @@ msgstr "自動応答は選択した期間に設定されています"
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
-msgid "Automatic replies: MailCraft may change them"
-msgstr "自動応答: MailCraft が変更できます"
+msgid "Automatic replies: Koja Mail may change them"
+msgstr "自動応答: Koja Mail が変更できます"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
-msgid "Automatic replies: MailCraft needs you to sign in again to read them"
-msgstr "自動応答: 読み取るには、MailCraft で再度サインインする必要があります"
+msgid "Automatic replies: Koja Mail needs you to sign in again to read them"
+msgstr "自動応答: 読み取るには、Koja Mail で再度サインインする必要があります"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -2867,8 +2867,8 @@ msgstr "自動応答: 読み取り中…"
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
-msgid "Automatic replies: your organisation doesn't let MailCraft change them"
-msgstr "自動応答: 組織が MailCraft による変更を許可していません"
+msgid "Automatic replies: your organisation doesn't let Koja Mail change them"
+msgstr "自動応答: 組織が Koja Mail による変更を許可していません"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -2879,8 +2879,8 @@ msgstr "自動セットアップ (Autodiscover)"
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 #, fuzzy
-msgid "Automatic setup can't sign in to this server. Type its address in Server settings and MailCraft will sign in with NTLM."
-msgstr "自動セットアップではこのサーバーにサインインできません。サーバー設定でサーバーのアドレスを入力すると、MailCraft は NTLM でサインインします。"
+msgid "Automatic setup can't sign in to this server. Type its address in Server settings and Koja Mail will sign in with NTLM."
+msgstr "自動セットアップではこのサーバーにサインインできません。サーバー設定でサーバーのアドレスを入力すると、Koja Mail は NTLM でサインインします。"
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs/share.rs
@@ -3065,8 +3065,8 @@ msgstr "取り込む"
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
 #, fuzzy
-msgid "Bring mail from your GNOME accounts into MailCraft."
-msgstr "GNOME アカウントから MailCraft にメールを取り込みます。"
+msgid "Bring mail from your GNOME accounts into Koja Mail."
+msgstr "GNOME アカウントから Koja Mail にメールを取り込みます。"
 
 #. interface
 #: crates/ui-egui/src/recent_attachments.rs
@@ -3447,8 +3447,8 @@ msgstr "{address}のサーバーの分類項目です。変更の許可を求め
 #. interface
 #: crates/ui-egui/src/category_sync.rs
 #, fuzzy
-msgid "Categories from {address}'s server. Checking whether MailCraft may change them…"
-msgstr "{address}のサーバーの分類項目です。MailCraft が変更できるかどうかを確認しています…"
+msgid "Categories from {address}'s server. Checking whether Koja Mail may change them…"
+msgstr "{address}のサーバーの分類項目です。Koja Mail が変更できるかどうかを確認しています…"
 
 #. interface
 #: crates/ui-egui/src/category_sync.rs
@@ -3471,8 +3471,8 @@ msgstr "{address}のサーバーの分類項目です。変更する許可があ
 #. interface
 #: crates/ui-egui/src/category_sync.rs
 #, fuzzy
-msgid "Categories from {address}'s server. Read-only here until MailCraft can check whether it may change them"
-msgstr "{address}のサーバーの分類項目です。MailCraft が変更できるかどうかを確認できるまで、ここでは読み取り専用です"
+msgid "Categories from {address}'s server. Read-only here until Koja Mail can check whether it may change them"
+msgstr "{address}のサーバーの分類項目です。Koja Mail が変更できるかどうかを確認できるまで、ここでは読み取り専用です"
 
 #. what a command says
 #: crates/engine/src/cmd/tasks/status.rs
@@ -3507,8 +3507,8 @@ msgstr "分類項目: Outlook と同期されています"
 #. interface
 #: crates/ui-egui/src/category_sync.rs
 #, fuzzy
-msgid "Categories: read-only here (MailCraft may not change them)"
-msgstr "分類項目: ここでは読み取り専用です (MailCraft は変更できません)"
+msgid "Categories: read-only here (Koja Mail may not change them)"
+msgstr "分類項目: ここでは読み取り専用です (Koja Mail は変更できません)"
 
 #. interface
 #: crates/ui-egui/src/category_sync.rs
@@ -3519,8 +3519,8 @@ msgstr "分類項目: ここでは読み取り専用です ({why})"
 #. interface
 #: crates/ui-egui/src/category_sync.rs
 #, fuzzy
-msgid "Categories: read-only here until MailCraft can check whether it may change them"
-msgstr "分類項目: MailCraft が変更できるかどうかを確認できるまで、ここでは読み取り専用です"
+msgid "Categories: read-only here until Koja Mail can check whether it may change them"
+msgstr "分類項目: Koja Mail が変更できるかどうかを確認できるまで、ここでは読み取り専用です"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingToolbar.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/RowActionsSheet.kt
@@ -3826,8 +3826,8 @@ msgstr "接続する前に、両方のサーバーを確認してください。
 #. interface
 #: crates/ui-egui/src/updates.rs
 #, fuzzy
-msgid "Check daily for new versions of MailCraft, and download and install them when you quit? Only GitHub is asked; nothing about you or your mail is sent."
-msgstr "MailCraft の新しいバージョンを毎日確認し、終了時にダウンロードしてインストールしますか? 問い合わせるのは GitHub のみで、ユーザーやメールに関する情報は送信されません。"
+msgid "Check daily for new versions of Koja Mail, and download and install them when you quit? Only GitHub is asked; nothing about you or your mail is sent."
+msgstr "Koja Mail の新しいバージョンを毎日確認し、終了時にダウンロードしてインストールしますか? 問い合わせるのは GitHub のみで、ユーザーやメールに関する情報は送信されません。"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
@@ -4210,8 +4210,8 @@ msgstr "ダイアログを閉じる"
 #. interface
 #: crates/ui-egui/src/updates.rs
 #, fuzzy
-msgid "Close MailCraft, install the new version and start it again. Otherwise it is installed when you quit."
-msgstr "MailCraft を閉じて新しいバージョンをインストールし、再起動してください。そうしない場合は、終了時にインストールされます。"
+msgid "Close Koja Mail, install the new version and start it again. Otherwise it is installed when you quit."
+msgstr "Koja Mail を閉じて新しいバージョンをインストールし、再起動してください。そうしない場合は、終了時にインストールされます。"
 
 #. command label
 #: crates/engine/src/cmd/compose.rs
@@ -4550,8 +4550,8 @@ msgstr "部数"
 #. name
 #: crates/engine/src/sync_driver/favorites.rs
 #, fuzzy
-msgid "Copies a short message with the address of Microsoft's page where an administrator of your organisation approves MailCraft, once for everybody. Nothing is sent: paste it into mail or chat yourself."
-msgstr "組織の管理者が MailCraft を全員分まとめて承認する Microsoft のページのアドレスを含む、短いメッセージをコピーします。何も送信されません。メールやチャットに自分で貼り付けてください。"
+msgid "Copies a short message with the address of Microsoft's page where an administrator of your organisation approves Koja Mail, once for everybody. Nothing is sent: paste it into mail or chat yourself."
+msgstr "組織の管理者が Koja Mail を全員分まとめて承認する Microsoft のページのアドレスを含む、短いメッセージをコピーします。何も送信されません。メールやチャットに自分で貼り付けてください。"
 
 #. command label, interface, name, ribbon
 #: crates/engine/src/cmd/format.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/view_source.rs
@@ -4656,8 +4656,8 @@ msgstr "選択したアイテムを次のフォルダーにコピー:"
 #. interface
 #: crates/ui-egui/src/chrome.rs
 #, fuzzy
-msgid "Copy the version, the platform and the end of MailCraft's own record, to paste into a problem report. No message, address, password or token is in it, and nothing is sent."
-msgstr "バージョン、プラットフォーム、MailCraft 自身の記録の末尾をコピーして、問題の報告に貼り付けられるようにします。メッセージ、アドレス、パスワード、トークンは含まれません。何も送信されません。"
+msgid "Copy the version, the platform and the end of Koja Mail's own record, to paste into a problem report. No message, address, password or token is in it, and nothing is sent."
+msgstr "バージョン、プラットフォーム、Koja Mail 自身の記録の末尾をコピーして、問題の報告に貼り付けられるようにします。メッセージ、アドレス、パスワード、トークンは含まれません。何も送信されません。"
 
 #. command label, interface
 #: crates/engine/src/cmd/mail.rs crates/ui-egui/src/ribbon.rs
@@ -4848,8 +4848,8 @@ msgstr "サーバー上の「{folder}」に「{subject}」を置けませんで�
 #. interface
 #: crates/ui-egui/src/open_shared.rs
 #, fuzzy
-msgid "Couldn't reach Microsoft to open the calendar of {address}. MailCraft keeps the address and tries again by itself."
-msgstr "Microsoft に接続できず、{address}の予定表を開けませんでした。MailCraft はアドレスを保持し、自動的に再試行します。"
+msgid "Couldn't reach Microsoft to open the calendar of {address}. Koja Mail keeps the address and tries again by itself."
+msgstr "Microsoft に接続できず、{address}の予定表を開けませんでした。Koja Mail はアドレスを保持し、自動的に再試行します。"
 
 #. why a mail server couldn't be used
 #: crates/net/src/push.rs crates/net/src/sync.rs
@@ -5463,8 +5463,8 @@ msgstr "デスクトップ通知"
 #. interface
 #: crates/ui-egui/src/alerts.rs
 #, fuzzy
-msgid "Desktop alerts are turned off for MailCraft in System Settings."
-msgstr "システム設定で、MailCraft のデスクトップ通知がオフになっています。"
+msgid "Desktop alerts are turned off for Koja Mail in System Settings."
+msgstr "システム設定で、Koja Mail のデスクトップ通知がオフになっています。"
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
@@ -5937,8 +5937,8 @@ msgstr "自動的にダウンロード済み"
 #. interface
 #: crates/ui-egui/src/dialogs.rs
 #, fuzzy
-msgid "Downloaded pictures and opened attachments can't be told apart by account: File › Info › Remove MailCraft's data from this computer clears them."
-msgstr "ダウンロードした画像と開いた添付ファイルは、アカウントごとに区別できません。ファイル › 情報 › このコンピューターから MailCraft のデータを削除 で消去できます。"
+msgid "Downloaded pictures and opened attachments can't be told apart by account: File › Info › Remove Koja Mail's data from this computer clears them."
+msgstr "ダウンロードした画像と開いた添付ファイルは、アカウントごとに区別できません。ファイル › 情報 › このコンピューターから Koja Mail のデータを削除 で消去できます。"
 
 #. interface
 #: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/files.rs
@@ -6598,8 +6598,8 @@ msgstr "その他はすべて通常どおり開きます。"
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
-msgid "Everything else is gone. MailCraft quits when you close this."
-msgstr "その他はすべてなくなりました。これを閉じると MailCraft は終了します。"
+msgid "Everything else is gone. Koja Mail quits when you close this."
+msgstr "その他はすべてなくなりました。これを閉じると Koja Mail は終了します。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -6988,8 +6988,8 @@ msgstr "指紋:"
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountDialogs.kt
 #, fuzzy
-msgid "Finish on Microsoft's page in your browser. MailCraft is waiting."
-msgstr "ブラウザーで Microsoft のページを開いて完了してください。MailCraft が待機しています。"
+msgid "Finish on Microsoft's page in your browser. Koja Mail is waiting."
+msgstr "ブラウザーで Microsoft のページを開いて完了してください。Koja Mail が待機しています。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposeHost.kt
@@ -7006,8 +7006,8 @@ msgstr "先にサインインを完了してください (ブラウザーが待�
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 #, fuzzy
-msgid "Finish signing in on Microsoft's page in your browser. MailCraft is waiting."
-msgstr "ブラウザーで Microsoft のページを開いてサインインを完了してください。MailCraft が待機しています。"
+msgid "Finish signing in on Microsoft's page in your browser. Koja Mail is waiting."
+msgstr "ブラウザーで Microsoft のページを開いてサインインを完了してください。Koja Mail が待機しています。"
 
 #. interface
 #: crates/ui-egui/src/credits.rs
@@ -7234,8 +7234,8 @@ msgstr "IMAP アカウント用です。Microsoft および Exchange サーバ�
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 #, fuzzy
-msgid "For a mail server your organisation runs itself. MailCraft looks for the server from your address, or you can type its address in Server settings. Nothing is sent until you press Connect."
-msgstr "組織が自前で運用しているメール サーバー用です。MailCraft はアドレスからサーバーを探します。サーバー設定にアドレスを直接入力することもできます。[接続] を押すまで何も送信されません。"
+msgid "For a mail server your organisation runs itself. Koja Mail looks for the server from your address, or you can type its address in Server settings. Nothing is sent until you press Connect."
+msgstr "組織が自前で運用しているメール サーバー用です。Koja Mail はアドレスからサーバーを探します。サーバー設定にアドレスを直接入力することもできます。[接続] を押すまで何も送信されません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -7252,8 +7252,8 @@ msgstr "別のプロバイダーのリレーなど、独自のユーザー名と
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
 #, fuzzy
-msgid "For an account that signs in with Microsoft: the folders you keep under Favorites in Outlook, in the same order. They are read from the server and never changed there. Without this, the favourites you mark in MailCraft are shown."
-msgstr "Microsoft でサインインするアカウント用です。Outlook の「お気に入り」に保持しているフォルダーを、同じ順序で表示します。サーバーから読み取るだけで、サーバー側は変更されません。これを使用しない場合は、MailCraft で設定したお気に入りが表示されます。"
+msgid "For an account that signs in with Microsoft: the folders you keep under Favorites in Outlook, in the same order. They are read from the server and never changed there. Without this, the favourites you mark in Koja Mail are shown."
+msgstr "Microsoft でサインインするアカウント用です。Outlook の「お気に入り」に保持しているフォルダーを、同じ順序で表示します。サーバーから読み取るだけで、サーバー側は変更されません。これを使用しない場合は、Koja Mail で設定したお気に入りが表示されます。"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
@@ -7504,8 +7504,8 @@ msgstr "組織外からです。"
 #. interface
 #: crates/ui-egui/src/address_book.rs
 #, fuzzy
-msgid "From the organisation's address book of {account}, held in memory while MailCraft runs and never saved: Add to Contacts keeps a copy on this computer."
-msgstr "{account}の組織のアドレス帳から取得したものです。MailCraft の実行中だけメモリに保持され、保存はされません。[連絡先に追加] を使うと、このコンピューターにコピーが残ります。"
+msgid "From the organisation's address book of {account}, held in memory while Koja Mail runs and never saved: Add to Contacts keeps a copy on this computer."
+msgstr "{account}の組織のアドレス帳から取得したものです。Koja Mail の実行中だけメモリに保持され、保存はされません。[連絡先に追加] を使うと、このコンピューターにコピーが残ります。"
 
 #. interface
 #: crates/ui-egui/src/address_book.rs
@@ -7688,14 +7688,14 @@ msgstr "GitHub のページに入る量には限りがあります。残りは�
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 #, fuzzy
-msgid "GitHub's page is open: attach the diagnostics file there, then submit. MailCraft sent nothing."
-msgstr "GitHub のページが開きました。診断情報のファイルを添付して送信してください。MailCraft は何も送信していません。"
+msgid "GitHub's page is open: attach the diagnostics file there, then submit. Koja Mail sent nothing."
+msgstr "GitHub のページが開きました。診断情報のファイルを添付して送信してください。Koja Mail は何も送信していません。"
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 #, fuzzy
-msgid "GitHub's page is open: check it, then submit. MailCraft sent nothing."
-msgstr "GitHub のページが開きました。内容を確認して送信してください。MailCraft は何も送信していません。"
+msgid "GitHub's page is open: check it, then submit. Koja Mail sent nothing."
+msgstr "GitHub のページが開きました。内容を確認して送信してください。Koja Mail は何も送信していません。"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -7868,8 +7868,8 @@ msgstr "暗号化されずに送信されます: {names} の公開鍵が 1 つ�
 #. interface
 #: crates/ui-egui/src/updates.rs
 #, fuzzy
-msgid "Going back to MailCraft {version} didn't happen: this version is still the one here."
-msgstr "MailCraft {version}には戻りませんでした。このバージョンがそのまま使われています。"
+msgid "Going back to Koja Mail {version} didn't happen: this version is still the one here."
+msgstr "Koja Mail {version}には戻りませんでした。このバージョンがそのまま使われています。"
 
 #. interface
 #: crates/ui-egui/src/ribbon.rs
@@ -7910,14 +7910,14 @@ msgstr "Google OAuth アクセス トークンは、Google の Gmail IMAP サー
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 #, fuzzy
-msgid "Google blocked access to MailCraft"
-msgstr "Google が MailCraft へのアクセスをブロックしました"
+msgid "Google blocked access to Koja Mail"
+msgstr "Google が Koja Mail へのアクセスをブロックしました"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 #, fuzzy
-msgid "Google did not authorize MailCraft. Your mailbox was not changed. You can retry or choose an app password."
-msgstr "Google が MailCraft を承認しませんでした。メールボックスは変更されていません。再試行するか、アプリ パスワードを選択できます。"
+msgid "Google did not authorize Koja Mail. Your mailbox was not changed. You can retry or choose an app password."
+msgstr "Google が Koja Mail を承認しませんでした。メールボックスは変更されていません。再試行するか、アプリ パスワードを選択できます。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -7934,8 +7934,8 @@ msgstr "Google が、変更されていないこのアカウントを確認で�
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 #, fuzzy
-msgid "Google did not return to MailCraft. If you saw Error 403 or Access blocked because the app is in testing, ask the developer to add you as a test user. If your organization blocked it, ask its Workspace administrator. Otherwise, retry. Mail and settings are unchanged."
-msgstr "Google から MailCraft に戻りませんでした。エラー 403 や、アプリがテスト中のためアクセスがブロックされたという表示が出た場合は、開発者にテスト ユーザーとして追加してもらってください。組織によってブロックされている場合は、Workspace の管理者にお問い合わせください。それ以外の場合は再試行してください。メールと設定は変更されていません。"
+msgid "Google did not return to Koja Mail. If you saw Error 403 or Access blocked because the app is in testing, ask the developer to add you as a test user. If your organization blocked it, ask its Workspace administrator. Otherwise, retry. Mail and settings are unchanged."
+msgstr "Google から Koja Mail に戻りませんでした。エラー 403 や、アプリがテスト中のためアクセスがブロックされたという表示が出た場合は、開発者にテスト ユーザーとして追加してもらってください。組織によってブロックされている場合は、Workspace の管理者にお問い合わせください。それ以外の場合は再試行してください。メールと設定は変更されていません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -7976,8 +7976,8 @@ msgstr "このビルドでは Google のサインインが構成されていま�
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
-msgid "Google sign-in is open only to invited testers while Google reviews MailCraft."
-msgstr "Google が MailCraft を審査している間、Google のサインインは招待されたテスターのみ利用できます。"
+msgid "Google sign-in is open only to invited testers while Google reviews Koja Mail."
+msgstr "Google が Koja Mail を審査している間、Google のサインインは招待されたテスターのみ利用できます。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -8111,7 +8111,7 @@ msgstr "保留中:"
 msgid ""
 "Hello,\n"
 "\n"
-"I would like to use MailCraft with my work account. MailCraft is an open-source mail and calendar program that runs on my own computer. Our organisation lets only an administrator approve a new program, so it needs your approval once, for the whole organisation. Microsoft's page for that is here:\n"
+"I would like to use Koja Mail with my work account. Koja Mail is an open-source mail and calendar program that runs on my own computer. Our organisation lets only an administrator approve a new program, so it needs your approval once, for the whole organisation. Microsoft's page for that is here:\n"
 "\n"
 "{link}\n"
 "\n"
@@ -8121,7 +8121,7 @@ msgid ""
 msgstr ""
 "お世話になっております。\n"
 "\n"
-"私の職場のアカウントで MailCraft を使用したいと考えています。MailCraft は、私自身のコンピューターで動作するオープンソースのメールおよび予定表プログラムです。当組織では、新しいプログラムの承認は管理者のみが行えるため、組織全体に対して一度だけ承認をお願いする必要があります。Microsoft の承認ページは次のとおりです。\n"
+"私の職場のアカウントで Koja Mail を使用したいと考えています。Koja Mail は、私自身のコンピューターで動作するオープンソースのメールおよび予定表プログラムです。当組織では、新しいプログラムの承認は管理者のみが行えるため、組織全体に対して一度だけ承認をお願いする必要があります。Microsoft の承認ページは次のとおりです。\n"
 "\n"
 "{link}\n"
 "\n"
@@ -8135,7 +8135,7 @@ msgstr ""
 msgid ""
 "Hello,\n"
 "\n"
-"I would like to use MailCraft with my work account. MailCraft is an open-source mail and calendar program that runs on my own phone. Our organisation lets only an administrator approve a new program, so it needs your approval once, for the whole organisation. Microsoft's page for that is here:\n"
+"I would like to use Koja Mail with my work account. Koja Mail is an open-source mail and calendar program that runs on my own phone. Our organisation lets only an administrator approve a new program, so it needs your approval once, for the whole organisation. Microsoft's page for that is here:\n"
 "\n"
 "{link}\n"
 "\n"
@@ -8145,7 +8145,7 @@ msgid ""
 msgstr ""
 "お世話になっております。\n"
 "\n"
-"私の職場のアカウントで MailCraft を使用したいと考えています。MailCraft は、私自身のスマートフォンで動作するオープンソースのメールおよび予定表プログラムです。当組織では、新しいプログラムの承認は管理者のみが行えるため、組織全体に対して一度だけ承認をお願いする必要があります。Microsoft の承認ページは次のとおりです。\n"
+"私の職場のアカウントで Koja Mail を使用したいと考えています。Koja Mail は、私自身のスマートフォンで動作するオープンソースのメールおよび予定表プログラムです。当組織では、新しいプログラムの承認は管理者のみが行えるため、組織全体に対して一度だけ承認をお願いする必要があります。Microsoft の承認ページは次のとおりです。\n"
 "\n"
 "{link}\n"
 "\n"
@@ -8186,8 +8186,8 @@ msgstr "詳細を非表示"
 #. interface
 #: crates/ui-egui/src/menubar.rs
 #, fuzzy
-msgid "Hide MailCraft"
-msgstr "MailCraft を非表示"
+msgid "Hide Koja Mail"
+msgstr "Koja Mail を非表示"
 
 #. command label, interface
 #: crates/engine/src/cmd/ews_mail.rs crates/ui-egui/src/nav.rs
@@ -8366,8 +8366,8 @@ msgstr "これらのアドレスを信頼する"
 #. command label
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
-msgid "I'm an Administrator: Approve MailCraft for My Organisation"
-msgstr "管理者です: 組織に対して MailCraft を承認"
+msgid "I'm an Administrator: Approve Koja Mail for My Organisation"
+msgstr "管理者です: 組織に対して Koja Mail を承認"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -8402,8 +8402,8 @@ msgstr "ID プロバイダー (発行者)"
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 #, fuzzy
-msgid "If Google says the app is in testing, ask the developer to add your email as a test user. If your organization blocks MailCraft, ask its Workspace administrator. Those pages may not return here: cancel, then retry when access is granted or use an app password if allowed."
-msgstr "Google からアプリがテスト中と表示された場合は、開発者にメール アドレスをテスト ユーザーとして追加してもらってください。組織が MailCraft をブロックしている場合は、Workspace の管理者にお問い合わせください。これらのページからここに戻らない場合があります。その場合はキャンセルし、アクセスが許可されてから再試行するか、許可されていればアプリ パスワードを使用してください。"
+msgid "If Google says the app is in testing, ask the developer to add your email as a test user. If your organization blocks Koja Mail, ask its Workspace administrator. Those pages may not return here: cancel, then retry when access is granted or use an app password if allowed."
+msgstr "Google からアプリがテスト中と表示された場合は、開発者にメール アドレスをテスト ユーザーとして追加してもらってください。組織が Koja Mail をブロックしている場合は、Workspace の管理者にお問い合わせください。これらのページからここに戻らない場合があります。その場合はキャンセルし、アクセスが許可されてから再試行するか、許可されていればアプリ パスワードを使用してください。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -8414,8 +8414,8 @@ msgstr "Google のページにこの設定は使用できないと表示され�
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 #, fuzzy
-msgid "If MailCraft is still in Google's testing mode, ask its developer to add this address to the Test users list. If your organization blocked access, ask your Google Workspace administrator. Your mailbox was not changed."
-msgstr "MailCraft がまだ Google のテスト モードの場合は、開発者にこのアドレスをテスト ユーザー リストに追加してもらってください。組織がアクセスをブロックしている場合は、Google Workspace の管理者にお問い合わせください。メールボックスは変更されていません。"
+msgid "If Koja Mail is still in Google's testing mode, ask its developer to add this address to the Test users list. If your organization blocked access, ask your Google Workspace administrator. Your mailbox was not changed."
+msgstr "Koja Mail がまだ Google のテスト モードの場合は、開発者にこのアドレスをテスト ユーザー リストに追加してもらってください。組織がアクセスをブロックしている場合は、Google Workspace の管理者にお問い合わせください。メールボックスは変更されていません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -8739,8 +8739,8 @@ msgstr "{what}をインポートしました。{count} 件で停止しました:
 #. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
-msgid "Imported: MailCraft keeps it in the system's credential store, still protected by its passphrase."
-msgstr "インポート済み: MailCraft がシステムの資格情報ストアに保管し、パスフレーズで引き続き保護されます。"
+msgid "Imported: Koja Mail keeps it in the system's credential store, still protected by its passphrase."
+msgstr "インポート済み: Koja Mail がシステムの資格情報ストアに保管し、パスフレーズで引き続き保護されます。"
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -9105,8 +9105,8 @@ msgstr "次回の送受信時に、アイテムを iCalendar ファイルとし�
 #. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
-msgid "It goes to the server once MailCraft may change the server's rules (File › Info › Ask again); until then it runs on this computer, while MailCraft is open."
-msgstr "MailCraft がサーバーのルールを変更できるようになると (ファイル › 情報 › アクセス許可を求める)、サーバーに送られます。それまでは、MailCraft を開いている間、このコンピューター上で実行されます。"
+msgid "It goes to the server once Koja Mail may change the server's rules (File › Info › Ask again); until then it runs on this computer, while Koja Mail is open."
+msgstr "Koja Mail がサーバーのルールを変更できるようになると (ファイル › 情報 › アクセス許可を求める)、サーバーに送られます。それまでは、Koja Mail を開いている間、このコンピューター上で実行されます。"
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
@@ -9123,14 +9123,14 @@ msgstr "更新トークンを発行しないため、サインインの有効期
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
-msgid "It is an identifier, not a secret. MailCraft keeps it in its settings (File › Options)."
-msgstr "これは識別子であり、秘密情報ではありません。MailCraft は設定 (ファイル › オプション) に保存します。"
+msgid "It is an identifier, not a secret. Koja Mail keeps it in its settings (File › Options)."
+msgstr "これは識別子であり、秘密情報ではありません。Koja Mail は設定 (ファイル › オプション) に保存します。"
 
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
 #, fuzzy
-msgid "It is compressed with bzip2, which MailCraft can't open yet."
-msgstr "bzip2 で圧縮されています。MailCraft はまだこれを開けません。"
+msgid "It is compressed with bzip2, which Koja Mail can't open yet."
+msgstr "bzip2 で圧縮されています。Koja Mail はまだこれを開けません。"
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -9141,8 +9141,8 @@ msgstr "このインポートの間だけメモリに保持し、書き込まれ
 #. interface
 #: crates/ui-egui/src/digital_signatures.rs
 #, fuzzy
-msgid "It is held in memory until MailCraft closes, and never saved. Send Again sends a message that waits for it; an Encrypted message is opened again at once."
-msgstr "MailCraft を閉じるまでメモリに保持され、保存されることはありません。再送信は、これを待っているメッセージを送信します。暗号化されたメッセージはすぐにもう一度開かれます。"
+msgid "It is held in memory until Koja Mail closes, and never saved. Send Again sends a message that waits for it; an Encrypted message is opened again at once."
+msgstr "Koja Mail を閉じるまでメモリに保持され、保存されることはありません。再送信は、これを待っているメッセージを送信します。暗号化されたメッセージはすぐにもう一度開かれます。"
 
 #. what a command says
 #: crates/engine/src/cmd/people_merge.rs
@@ -9189,8 +9189,8 @@ msgstr "メール サーバーからも削除され、元に戻すことはで�
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
-msgid "It is the same for an installed and a portable copy. MailCraft quits afterwards."
-msgstr "インストール版でもポータブル版でも同じです。完了後に MailCraft は終了します。"
+msgid "It is the same for an installed and a portable copy. Koja Mail quits afterwards."
+msgstr "インストール版でもポータブル版でも同じです。完了後に Koja Mail は終了します。"
 
 #. interface
 #: crates/ui-egui/src/digital_signatures.rs
@@ -9207,20 +9207,20 @@ msgstr "選択するまで開かれません。選択するか、開くを押し
 #. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
-msgid "It runs on this computer, while MailCraft is open."
-msgstr "MailCraft を開いている間、このコンピューター上で実行されます。"
+msgid "It runs on this computer, while Koja Mail is open."
+msgstr "Koja Mail を開いている間、このコンピューター上で実行されます。"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
-msgid "It runs there whether MailCraft is open or not, and shows in Outlook on the web and on your phone."
-msgstr "MailCraft を開いているかどうかにかかわらずサーバー上で実行され、Outlook on the web とスマートフォンにも表示されます。"
+msgid "It runs there whether Koja Mail is open or not, and shows in Outlook on the web and on your phone."
+msgstr "Koja Mail を開いているかどうかにかかわらずサーバー上で実行され、Outlook on the web とスマートフォンにも表示されます。"
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
-msgid "It uses an algorithm MailCraft doesn't know."
-msgstr "MailCraft が認識できないアルゴリズムを使用しています。"
+msgid "It uses an algorithm Koja Mail doesn't know."
+msgstr "Koja Mail が認識できないアルゴリズムを使用しています。"
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
@@ -9237,8 +9237,8 @@ msgstr "このアカウントで To Do が許可されるまで、このコン�
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
 #, fuzzy
-msgid "It was downloaded before MailCraft kept the bytes it came as: Check Again downloads them."
-msgstr "MailCraft が届いたときのバイトを保持するようになる前にダウンロードされました。再確認でダウンロードします。"
+msgid "It was downloaded before Koja Mail kept the bytes it came as: Check Again downloads them."
+msgstr "Koja Mail が届いたときのバイトを保持するようになる前にダウンロードされました。再確認でダウンロードします。"
 
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
@@ -9451,17 +9451,17 @@ msgstr "両方を保持"
 msgid "Keep Downloaded Pictures on This Computer"
 msgstr "ダウンロードした画像をこのコンピューターに保持する"
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Keep Koja Mail running for mail and reminders when you close its window. Click its icon beside the clock to show it again, or choose Quit from the icon's menu. If no system tray is available, closing exits Koja Mail."
+msgstr "ウィンドウを閉じても、メールとアラームのために Koja Mail を実行したままにします。再び表示するには、時計の横にあるアイコンをクリックします。終了するには、アイコンのメニューから [終了] を選択します。システム トレイが使用できない場合は、閉じると Koja Mail が終了します。"
+
 #. command label
 #: crates/engine/src/cmd/device_limits.rs
 #, fuzzy
 msgid "Keep Mail Within This Device's Limits"
 msgstr "このデバイスの制限内でメールを保持"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Keep MailCraft running for mail and reminders when you close its window. Click its icon beside the clock to show it again, or choose Quit from the icon's menu. If no system tray is available, closing exits MailCraft."
-msgstr "ウィンドウを閉じても、メールとアラームのために MailCraft を実行したままにします。再び表示するには、時計の横にあるアイコンをクリックします。終了するには、アイコンのメニューから [終了] を選択します。システム トレイが使用できない場合は、閉じると MailCraft が終了します。"
 
 #. command label
 #: crates/engine/src/cmd/rules.rs
@@ -9550,14 +9550,14 @@ msgstr "この連絡先の保存先"
 #. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
-msgid "Keep this rule on an account's server: choose which. It then runs there whether MailCraft is open or not, for that account's mail"
-msgstr "このルールをアカウントのサーバーに保持します。対象のアカウントを選択してください。MailCraft を開いているかどうかにかかわらず、そのアカウントのメールに対してサーバー上で実行されます"
+msgid "Keep this rule on an account's server: choose which. It then runs there whether Koja Mail is open or not, for that account's mail"
+msgstr "このルールをアカウントのサーバーに保持します。対象のアカウントを選択してください。Koja Mail を開いているかどうかにかかわらず、そのアカウントのメールに対してサーバー上で実行されます"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
-msgid "Keep this rule on the server of {address}: it then runs there whether MailCraft is open or not, for that account's mail"
-msgstr "このルールを{address}のサーバーに保持します。MailCraft を開いているかどうかにかかわらず、そのアカウントのメールに対してサーバー上で実行されます"
+msgid "Keep this rule on the server of {address}: it then runs there whether Koja Mail is open or not, for that account's mail"
+msgstr "このルールを{address}のサーバーに保持します。Koja Mail を開いているかどうかにかかわらず、そのアカウントのメールに対してサーバー上で実行されます"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
@@ -9574,8 +9574,8 @@ msgstr "今後はこのウィンドウのメールボックスを代わりにこ
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
-msgid "Keep waiting, and the switch goes ahead by itself once MailCraft can reach the server. Or switch without them, if the server can't be reached any more (for example, your organisation has turned IMAP off):"
-msgstr "待機を続けると、MailCraft がサーバーに接続できるようになった時点で自動的に切り替わります。サーバーに接続できなくなった場合 (たとえば、組織が IMAP を無効にした場合) は、それらを使わずに切り替えることもできます:"
+msgid "Keep waiting, and the switch goes ahead by itself once Koja Mail can reach the server. Or switch without them, if the server can't be reached any more (for example, your organisation has turned IMAP off):"
+msgstr "待機を続けると、Koja Mail がサーバーに接続できるようになった時点で自動的に切り替わります。サーバーに接続できなくなった場合 (たとえば、組織が IMAP を無効にした場合) は、それらを使わずに切り替えることもできます:"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
@@ -9616,8 +9616,8 @@ msgstr "保存先"
 #. interface
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
-msgid "Kept in the system's credential store, never in the mailbox or its settings. Without it you sign in again each time MailCraft starts."
-msgstr "システムの資格情報ストアに保管され、メールボックスや設定には保存されません。これがない場合は、MailCraft の起動のたびにサインインし直す必要があります。"
+msgid "Kept in the system's credential store, never in the mailbox or its settings. Without it you sign in again each time Koja Mail starts."
+msgstr "システムの資格情報ストアに保管され、メールボックスや設定には保存されません。これがない場合は、Koja Mail の起動のたびにサインインし直す必要があります。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -9684,6 +9684,349 @@ msgstr "作成した鍵:"
 #, fuzzy
 msgid "Keychain"
 msgstr "キーチェーン"
+
+#. interface
+#: crates/ui-egui/src/graph_switch.rs
+#, fuzzy
+msgid "Koja Mail can now keep {account} in step with Microsoft through Microsoft Graph, the way Outlook on the web does, instead of IMAP. Your folders, flags, categories and drafts then match what you see in Outlook, and your mail keeps coming even where your organisation has turned IMAP off."
+msgstr "Koja Mail は、IMAP の代わりに、Outlook on the web と同じように Microsoft Graph 経由で{account}を Microsoft と同期できるようになりました。フォルダー、フラグ、分類項目、下書きが Outlook での表示と一致し、組織が IMAP を無効にしている場合でもメールを受信できます。"
+
+#. name
+#: crates/engine/src/cmd/rules.rs
+#, fuzzy
+msgid "Koja Mail can't keep this account's rules on its server"
+msgstr "Koja Mail はこのアカウントのルールをサーバーに保持できません"
+
+#. interface
+#: crates/ui-egui/src/attachment_open.rs
+#, fuzzy
+msgid "Koja Mail can't open {name} because of its file type."
+msgstr "{name}は Koja Mail で開けない種類のファイルです。"
+
+#. interface
+#: crates/ui-egui/src/account_setup/exchange.rs
+#, fuzzy
+msgid "Koja Mail can't sign in to this server this way yet (it wants Kerberos). Ask your administrator whether it can take a user name and password over an encrypted connection."
+msgstr "Koja Mail は、この方法ではこのサーバーにまだサインインできません (Kerberos が必要です)。暗号化された接続でユーザー名とパスワードを使用できるか、管理者に確認してください。"
+
+#. android
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
+#, fuzzy
+msgid "Koja Mail carries the software below. The Rust libraries of its core are listed with their versions in the source repository."
+msgstr "Koja Mail には、以下のソフトウェアが含まれています。コアの Rust ライブラリとそのバージョンは、ソース リポジトリに記載されています。"
+
+#. android
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
+#, fuzzy
+msgid "Koja Mail couldn't open a browser for Microsoft's page."
+msgstr "Koja Mail は Microsoft のページを開くブラウザーを起動できませんでした。"
+
+#. android
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
+#, fuzzy
+msgid "Koja Mail couldn't open a browser for Microsoft's page. Install or enable a browser, then try again."
+msgstr "Koja Mail は Microsoft のページを開くブラウザーを起動できませんでした。ブラウザーをインストールまたは有効にしてから、もう一度お試しください。"
+
+#. interface
+#: crates/ui-egui/src/approval.rs
+#, fuzzy
+msgid "Koja Mail couldn't open your browser for Microsoft's approval page. Copy the message instead: the link in it opens the same page."
+msgstr "Koja Mail は Microsoft の承認ページを開くブラウザーを起動できませんでした。代わりにメッセージをコピーしてください。メッセージ内のリンクから同じページを開けます。"
+
+#. android
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
+#, fuzzy
+msgid "Koja Mail couldn't save your latest changes yet. It will try again; if the app closes first they may be lost."
+msgstr "Koja Mail は最新の変更をまだ保存できていません。再試行します。その前にアプリが閉じると、変更が失われる可能性があります。"
+
+#. android
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
+#, fuzzy
+msgid "Koja Mail couldn't set aside the saved mailbox it couldn't read, so changes aren't saved this time. Free up space and restart the app."
+msgstr "Koja Mail は、読み取れなかった保存済みのメールボックスを退避できなかったため、今回は変更が保存されません。空き容量を確保してアプリを再起動してください。"
+
+#. what a command says
+#: crates/model/src/mailbox.rs
+#, fuzzy
+msgid "Koja Mail doesn't delete a JMAP account's folders yet: the next Send/Receive would bring them back"
+msgstr "Koja Mail は、JMAP アカウントのフォルダーの削除にまだ対応していません。次回の送受信で元に戻ってしまいます"
+
+#. interface
+#: crates/ui-egui/src/dav_settings.rs
+#, fuzzy
+msgid "Koja Mail doesn't have the account's mail password yet: Send/Receive asks for it. Or tick the box above and type it here."
+msgstr "Koja Mail はまだアカウントのメール用パスワードを持っていません。送受信で入力を求められます。または、上のチェックボックスをオンにして、ここに入力してください。"
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+#, fuzzy
+msgid "Koja Mail doesn't know the settings for this address. The servers below are only a guess made from its domain: check them with your provider or administrator before you connect."
+msgstr "Koja Mail はこのアドレスの設定を把握していません。以下のサーバーはドメインからの推測にすぎません。接続する前に、プロバイダーまたは管理者に確認してください。"
+
+#. what a command says
+#: crates/model/src/mailbox.rs
+#, fuzzy
+msgid "Koja Mail doesn't rename or move a JMAP account's folders yet: its server wouldn't be told"
+msgstr "Koja Mail は、JMAP アカウントのフォルダーの名前変更や移動にまだ対応していません。サーバーに通知されません"
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+#, fuzzy
+msgid "Koja Mail doesn't support POP yet. Use your provider's IMAP server instead (usually imap.<your domain>, port 993)."
+msgstr "Koja Mail はまだ POP に対応していません。代わりにプロバイダーの IMAP サーバーを使用してください (通常は imap.<ドメイン名>、ポート 993)。"
+
+#. what a command says
+#: crates/engine/src/cmd/rules.rs
+#, fuzzy
+msgid "Koja Mail hasn't read this rule from the server yet: change it after the next Send/Receive"
+msgstr "Koja Mail はまだこのルールをサーバーから読み込んでいません: 次の送受信の後で変更してください"
+
+#. interface
+#: crates/ui-egui/src/dav_job.rs
+#, fuzzy
+msgid "Koja Mail holds as much from the calendar server of {account} as it can: some calendars or events were left out."
+msgstr "Koja Mail は {account}の予定表サーバーから保持できる分だけを保持しています。一部の予定表またはイベントは含まれていません。"
+
+#. interface
+#: crates/ui-egui/src/software.rs
+#, fuzzy
+msgid "Koja Mail is drawing without the graphics card, which uses a lot of processor time. Installing or updating the graphics driver usually fixes this."
+msgstr "Koja Mail はグラフィックス カードを使わずに描画しているため、プロセッサの負荷が高くなっています。グラフィックス ドライバーをインストールまたは更新すると、通常は解決します。"
+
+#. interface
+#: crates/ui-egui/src/ribbon.rs
+#, fuzzy
+msgid "Koja Mail is open source (MIT or Apache-2.0). Every button here runs a command that scripts and agents can run too: see Search Commands."
+msgstr "Koja Mail はオープンソース (MIT または Apache-2.0) です。ここにあるボタンはすべて、スクリプトやエージェントからも実行できるコマンドを実行します。コマンド検索をご覧ください。"
+
+#. android
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
+#, fuzzy
+msgid "Koja Mail is open source, under the MIT and Apache 2.0 licences."
+msgstr "Koja Mail はオープンソースで、MIT ライセンスと Apache 2.0 ライセンスの下で公開されています。"
+
+#. interface
+#: crates/ui-egui/src/dav_password_ask.rs
+#, fuzzy
+msgid "Koja Mail is still removing the old password for this server. Try OK again in a moment."
+msgstr "Koja Mail はこのサーバーの古いパスワードをまだ削除しています。しばらくしてからもう一度 OK を押してください。"
+
+#. interface
+#: crates/ui-egui/src/dav_settings.rs
+#, fuzzy
+msgid "Koja Mail is still removing the old password for this server. Try Save again in a moment."
+msgstr "Koja Mail はこのサーバーの古いパスワードをまだ削除しています。しばらくしてからもう一度 保存 を押してください。"
+
+#. interface
+#: crates/ui-egui/src/credits.rs
+#, fuzzy
+msgid "Koja Mail is tested on real mail, by people who use it every day and tell us what goes wrong. Thank you."
+msgstr "Koja Mail は、毎日使っている人たちが実際のメールでテストし、問題を知らせてくれています。ありがとうございます。"
+
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Koja Mail is up to date ({version})."
+msgstr "Koja Mail は最新の状態です ({version})。"
+
+#. interface
+#: crates/ui-egui/src/open_shared.rs crates/ui-egui/src/shared_permission.rs
+#, fuzzy
+msgid "Koja Mail isn't allowed to read other people's calendars yet."
+msgstr "Koja Mail は、他の人の予定表を読み取ることをまだ許可されていません。"
+
+#. interface
+#: crates/ui-egui/src/security.rs
+#, fuzzy
+msgid "Koja Mail keeps at most {n} keys imported here, and has that many: remove one you don't use, then import this one."
+msgstr "Koja Mail がここにインポートして保持できる鍵は最大 {n} 個で、すでにその数に達しています。使用していない鍵を削除してから、この鍵をインポートしてください。"
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_password_ask.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs
+#, fuzzy
+msgid "Koja Mail keeps it in memory until you close the app. It is never written to disk."
+msgstr "Koja Mail は、アプリを閉じるまでメモリに保持します。ディスクには書き込まれません。"
+
+#. interface
+#: crates/ui-egui/src/security.rs
+#, fuzzy
+msgid "Koja Mail keeps the file, still protected by its passphrase, in the system's credential store. Only an ECDSA certificate (P-256 or P-384) is kept this way: an RSA one belongs on a smartcard or token (PKCS#11)."
+msgstr "Koja Mail は、パスフレーズで保護されたままのファイルをシステムの資格情報ストアに保管します。この方法で保管できるのは ECDSA 証明書 (P-256 または P-384) のみです。RSA の証明書は、スマートカードまたはトークン (PKCS#11) に保管してください。"
+
+#. interface
+#: crates/ui-egui/src/forms.rs
+#, fuzzy
+msgid "Koja Mail keeps this account's rules on this computer: the rule runs while Koja Mail is open."
+msgstr "Koja Mail はこのアカウントのルールをこのコンピューターに保持します。ルールは Koja Mail を開いている間に実行されます。"
+
+#. what a command says
+#: crates/model/src/mailbox.rs crates/model/src/mailbox_bulk.rs
+#, fuzzy
+msgid "Koja Mail moves a JMAP account's mail only between the folders its server has: the next Send/Receive would bring it back"
+msgstr "Koja Mail は、JMAP アカウントのメールをサーバーにあるフォルダー間でのみ移動します。次回の送受信で元に戻ってしまいます"
+
+#. interface
+#: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
+msgid "Koja Mail needs you to sign in again to read your automatic replies: Microsoft's page opens in your browser. Mail and your calendar work as they are meanwhile."
+msgstr "自動応答を読み取るには、Koja Mail で再度サインインする必要があります。ブラウザーで Microsoft のページが開きます。その間も、メールと予定表は通常どおり使用できます。"
+
+#. interface
+#: crates/ui-egui/src/auto_replies.rs
+#, fuzzy
+msgid "Koja Mail needs your permission to change your automatic replies first: File › Info › Ask again."
+msgstr "先に、自動応答を変更する権限を Koja Mail に許可する必要があります: ファイル › 情報 › アクセス許可を求める。"
+
+#. interface
+#: crates/ui-egui/src/account_setup/help.rs
+#, fuzzy
+msgid "Koja Mail needs your system browser to sign in. You can also use a Google app password."
+msgstr "サインインには、システムのブラウザーが必要です。Google のアプリ パスワードを使用することもできます。"
+
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Koja Mail now installs its updates itself. Turn this off in File › About."
+msgstr "Koja Mail は更新プログラムを自動でインストールするようになりました。オフにするには、ファイル › バージョン情報 を開いてください。"
+
+#. name
+#: crates/engine/src/cmd/rules.rs
+#, fuzzy
+msgid "Koja Mail reaches this account's rules on the server once it switches to Microsoft Graph"
+msgstr "Microsoft Graph に切り替えると、Koja Mail はこのアカウントのサーバー上のルールにアクセスできるようになります"
+
+#. interface
+#: crates/ui-egui/src/security.rs
+#, fuzzy
+msgid "Koja Mail reads the key without its passphrase and keeps the file, still protected by it, in the system's credential store. The key must have a passphrase and sign with Ed25519 or ECDSA; Koja Mail asks for the passphrase when you sign."
+msgstr "Koja Mail はパスフレーズなしで鍵を読み取り、パスフレーズで保護されたままのファイルをシステムの資格情報ストアに保管します。鍵にはパスフレーズが必要で、Ed25519 または ECDSA で署名する必要があります。署名するときに、Koja Mail がパスフレーズを求めます。"
+
+#. interface
+#: crates/ui-egui/src/reading/unsubscribe.rs
+#, fuzzy
+msgid "Koja Mail sends {host} the address this list gave for unsubscribing, which may identify you to it, and nothing else: no cookies, no sign-in. Like any connection, it also shows your internet address."
+msgstr "Koja Mail は、このリストが配信停止用に示したアドレスのみを{host}に送信します。これにより、利用者が特定される可能性があります。Cookie やサインイン情報は送信しません。通常の接続と同様に、インターネット上のアドレスも相手に伝わります。"
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+#, fuzzy
+msgid "Koja Mail starts with an empty mailbox and leaves the file as it is."
+msgstr "Koja Mail は空のメールボックスで起動し、ファイルはそのまま残します。"
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+#, fuzzy
+msgid "Koja Mail stopped reading it before it was done."
+msgstr "Koja Mail は、完了前に読み取りを停止しました。"
+
+#. what a command says
+#: crates/engine/src/import_pst.rs
+#, fuzzy
+msgid "Koja Mail stopped reading the .pst file before it was done: what came in is kept"
+msgstr "Koja Mail は、完了前に .pst ファイルの読み取りを停止しました。取り込み済みのものは保持されます"
+
+#. interface
+#: crates/ui-egui/src/account_setup/exchange.rs
+#, fuzzy
+msgid "Koja Mail tries the usual places for your address."
+msgstr "Koja Mail は、アドレスに対して一般的な場所を試します。"
+
+#. interface
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Koja Mail was started with {n} thing that isn't a mail link or a file it opens: it was left alone"
+msgid_plural "Koja Mail was started with {n} things that aren't mail links or files it opens: they were left alone"
+msgstr[0] "メールのリンクでも、開けるファイルでもないものが{n} 個指定されて Koja Mail が起動しました。それらは無視されました"
+
+#. interface
+#: crates/ui-egui/src/server_sync.rs
+#, fuzzy
+msgid "Koja Mail wasn't allowed to keep this mailbox in step with Outlook: {error}"
+msgstr "Koja Mail は、このメールボックスを Outlook と同期することを許可されませんでした: {error}"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+#, fuzzy
+msgid "Koja Mail will have no account afterwards: File › Add Account sets one up again."
+msgstr "この後、Koja Mail にはアカウントがなくなります。ファイル › アカウントの追加 で再び設定できます。"
+
+#. interface
+#: crates/ui-egui/src/close_to_tray.rs
+#, fuzzy
+msgid "Koja Mail will keep running"
+msgstr "Koja Mail は引き続き実行されます"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+#, fuzzy
+msgid "Koja Mail will make one appointment called \"Koja Mail connection check\" in the calendar of {account}, a year from today. It reads it back, changes its time twice (the second time said in this computer's time zone), reads it back each time, and deletes it again. Nothing else in your calendar is read or changed, nobody is invited or written to, and no reminder is set. Afterwards you see what the server answered at each step, and whether what was sent is what the server has."
+msgstr "Koja Mail は、{account}の予定表に、今日から 1 年後の日付で「Koja Mail connection check」という予定を 1 件作成します。その予定を読み戻し、時刻を 2 回変更し (2 回目はこのコンピューターのタイム ゾーンで指定)、そのたびに読み戻してから、削除します。予定表のそれ以外の内容は読み取りも変更もされず、誰かを招待したり連絡したりすることも、アラームを設定することもありません。完了後に、各手順でのサーバーの応答と、送信した内容がサーバーにあるものと一致しているかどうかが表示されます。"
+
+#. android
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
+#, fuzzy
+msgid "Koja Mail will read and change the shared mailboxes you have access to. Microsoft's page opens in your browser to ask you."
+msgstr "Koja Mail は、アクセス権のある共有メールボックスの読み取りと変更を行います。確認のため、ブラウザーで Microsoft のページが開きます。"
+
+#. android
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
+#, fuzzy
+msgid "Koja Mail will read and change your Microsoft To Do lists and tasks. Microsoft's page opens in your browser to ask you. Until you say yes, your tasks stay on this phone."
+msgstr "Koja Mail は、Microsoft To Do のリストとタスクの読み取りと変更を行います。確認のため、ブラウザーで Microsoft のページが開きます。承諾するまで、タスクはこのスマートフォンに残ります。"
+
+#. android
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
+#, fuzzy
+msgid "Koja Mail will send mail from a shared mailbox, as it or on its behalf. Microsoft's page opens in your browser to ask you."
+msgstr "Koja Mail は、共有メールボックスから、そのメールボックスとして、またはその代理としてメールを送信します。確認のため、ブラウザーで Microsoft のページが開きます。"
+
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Koja Mail {version} didn't start."
+msgstr "Koja Mail {version}を起動できませんでした。"
+
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Koja Mail {version} is available"
+msgstr "Koja Mail {version}を利用できます"
+
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Koja Mail {version} is available and fixes a security problem"
+msgstr "Koja Mail {version}を利用できます。セキュリティ上の問題が修正されています"
+
+#. interface
+#: crates/ui-egui/src/updates.rs
+#, fuzzy
+msgid "Koja Mail {version} wasn't installed: this version is still the one here."
+msgstr "Koja Mail {version}はインストールされませんでした。現在のバージョンのままです。"
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+#, fuzzy
+msgid "Koja Mail's Google Desktop registration is not yet configured for this build."
+msgstr "このビルドでは、Koja Mail の Google デスクトップ登録がまだ構成されていません。"
+
+#. interface
+#: crates/ui-egui/src/data_removal.rs
+#, fuzzy
+msgid "Koja Mail's data has been removed already"
+msgstr "Koja Mail のデータはすでに削除されています"
+
+#. interface
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Koja Mail's data has been removed: nothing is sent or received"
+msgstr "Koja Mail のデータを削除しました。送受信は行われません"
+
+#. interface
+#: crates/ui-egui/src/security.rs
+#, fuzzy
+msgid "Koja Mail's search for your keys stopped without an answer. Try again."
+msgstr "Koja Mail による鍵の検索が、応答のないまま停止しました。もう一度お試しください。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -10148,12 +10491,6 @@ msgid "Low on top"
 msgstr "低を上に表示"
 
 #. interface
-#: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Made by UCS Labs"
-msgstr "UCS Labs によって作成"
-
-#. interface
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
 msgid "Made by its contributors:"
@@ -10162,8 +10499,8 @@ msgstr "コントリビューターによって作成:"
 #. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
-msgid "Made in another program or on the web, with parts MailCraft can't show"
-msgstr "別のプログラムまたは Web で作成されたもので、MailCraft で表示できない部分があります"
+msgid "Made in another program or on the web, with parts Koja Mail can't show"
+msgstr "別のプログラムまたは Web で作成されたもので、Koja Mail で表示できない部分があります"
 
 #. android, command label, interface, name, ribbon location
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MainActivity.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/engine/src/cmd/compose.rs crates/engine/src/cmd/graph_send.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/view.rs crates/engine/src/session.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/start_view.rs
@@ -10180,8 +10517,8 @@ msgstr "このデバイスに保持するメール"
 #. interface
 #: crates/ui-egui/src/close_to_tray.rs
 #, fuzzy
-msgid "Mail and reminders will keep running. To bring the window back, click MailCraft's system tray icon and choose Show MailCraft. On Windows, the icon may be under the arrow for hidden icons beside the clock. On macOS, use the menu-bar icon or click MailCraft in the Dock. Choose Quit MailCraft from the icon's menu to exit."
-msgstr "メールとアラームは引き続き動作します。ウィンドウを元に戻すには、MailCraft のシステム トレイ アイコンをクリックし、[MailCraft を表示] を選択してください。Windows では、アイコンが時計の横の非表示アイコンの矢印の下にある場合があります。macOS では、メニュー バーのアイコンを使うか、Dock の MailCraft をクリックしてください。終了するには、アイコンのメニューから [MailCraft を終了] を選択します。"
+msgid "Mail and reminders will keep running. To bring the window back, click Koja Mail's system tray icon and choose Show Koja Mail. On Windows, the icon may be under the arrow for hidden icons beside the clock. On macOS, use the menu-bar icon or click Koja Mail in the Dock. Choose Quit Koja Mail from the icon's menu to exit."
+msgstr "メールとアラームは引き続き動作します。ウィンドウを元に戻すには、Koja Mail のシステム トレイ アイコンをクリックし、[Koja Mail を表示] を選択してください。Windows では、アイコンが時計の横の非表示アイコンの矢印の下にある場合があります。macOS では、メニュー バーのアイコンを使うか、Dock の Koja Mail をクリックしてください。終了するには、アイコンのメニューから [Koja Mail を終了] を選択します。"
 
 #. what a command says
 #: crates/engine/src/io.rs
@@ -10336,351 +10673,8 @@ msgstr "メール、予定表、連絡先、タスクを Rust でゼロから開
 #. interface
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
-msgid "Mail, or the module that was open when MailCraft was closed: Mail, Calendar, People or Tasks."
-msgstr "メール、または MailCraft を閉じたときに開いていたモジュール (メール、予定表、連絡先、タスク)。"
-
-#. interface
-#: crates/ui-egui/src/graph_switch.rs
-#, fuzzy
-msgid "MailCraft can now keep {account} in step with Microsoft through Microsoft Graph, the way Outlook on the web does, instead of IMAP. Your folders, flags, categories and drafts then match what you see in Outlook, and your mail keeps coming even where your organisation has turned IMAP off."
-msgstr "MailCraft は、IMAP の代わりに、Outlook on the web と同じように Microsoft Graph 経由で{account}を Microsoft と同期できるようになりました。フォルダー、フラグ、分類項目、下書きが Outlook での表示と一致し、組織が IMAP を無効にしている場合でもメールを受信できます。"
-
-#. name
-#: crates/engine/src/cmd/rules.rs
-#, fuzzy
-msgid "MailCraft can't keep this account's rules on its server"
-msgstr "MailCraft はこのアカウントのルールをサーバーに保持できません"
-
-#. interface
-#: crates/ui-egui/src/attachment_open.rs
-#, fuzzy
-msgid "MailCraft can't open {name} because of its file type."
-msgstr "{name}は MailCraft で開けない種類のファイルです。"
-
-#. interface
-#: crates/ui-egui/src/account_setup/exchange.rs
-#, fuzzy
-msgid "MailCraft can't sign in to this server this way yet (it wants Kerberos). Ask your administrator whether it can take a user name and password over an encrypted connection."
-msgstr "MailCraft は、この方法ではこのサーバーにまだサインインできません (Kerberos が必要です)。暗号化された接続でユーザー名とパスワードを使用できるか、管理者に確認してください。"
-
-#. android
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
-#, fuzzy
-msgid "MailCraft carries the software below. The Rust libraries of its core are listed with their versions in the source repository."
-msgstr "MailCraft には、以下のソフトウェアが含まれています。コアの Rust ライブラリとそのバージョンは、ソース リポジトリに記載されています。"
-
-#. android
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
-#, fuzzy
-msgid "MailCraft couldn't open a browser for Microsoft's page."
-msgstr "MailCraft は Microsoft のページを開くブラウザーを起動できませんでした。"
-
-#. android
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
-#, fuzzy
-msgid "MailCraft couldn't open a browser for Microsoft's page. Install or enable a browser, then try again."
-msgstr "MailCraft は Microsoft のページを開くブラウザーを起動できませんでした。ブラウザーをインストールまたは有効にしてから、もう一度お試しください。"
-
-#. interface
-#: crates/ui-egui/src/approval.rs
-#, fuzzy
-msgid "MailCraft couldn't open your browser for Microsoft's approval page. Copy the message instead: the link in it opens the same page."
-msgstr "MailCraft は Microsoft の承認ページを開くブラウザーを起動できませんでした。代わりにメッセージをコピーしてください。メッセージ内のリンクから同じページを開けます。"
-
-#. android
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
-#, fuzzy
-msgid "MailCraft couldn't save your latest changes yet. It will try again; if the app closes first they may be lost."
-msgstr "MailCraft は最新の変更をまだ保存できていません。再試行します。その前にアプリが閉じると、変更が失われる可能性があります。"
-
-#. android
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
-#, fuzzy
-msgid "MailCraft couldn't set aside the saved mailbox it couldn't read, so changes aren't saved this time. Free up space and restart the app."
-msgstr "MailCraft は、読み取れなかった保存済みのメールボックスを退避できなかったため、今回は変更が保存されません。空き容量を確保してアプリを再起動してください。"
-
-#. what a command says
-#: crates/model/src/mailbox.rs
-#, fuzzy
-msgid "MailCraft doesn't delete a JMAP account's folders yet: the next Send/Receive would bring them back"
-msgstr "MailCraft は、JMAP アカウントのフォルダーの削除にまだ対応していません。次回の送受信で元に戻ってしまいます"
-
-#. interface
-#: crates/ui-egui/src/dav_settings.rs
-#, fuzzy
-msgid "MailCraft doesn't have the account's mail password yet: Send/Receive asks for it. Or tick the box above and type it here."
-msgstr "MailCraft はまだアカウントのメール用パスワードを持っていません。送受信で入力を求められます。または、上のチェックボックスをオンにして、ここに入力してください。"
-
-#. interface
-#: crates/ui-egui/src/account_setup.rs
-#, fuzzy
-msgid "MailCraft doesn't know the settings for this address. The servers below are only a guess made from its domain: check them with your provider or administrator before you connect."
-msgstr "MailCraft はこのアドレスの設定を把握していません。以下のサーバーはドメインからの推測にすぎません。接続する前に、プロバイダーまたは管理者に確認してください。"
-
-#. what a command says
-#: crates/model/src/mailbox.rs
-#, fuzzy
-msgid "MailCraft doesn't rename or move a JMAP account's folders yet: its server wouldn't be told"
-msgstr "MailCraft は、JMAP アカウントのフォルダーの名前変更や移動にまだ対応していません。サーバーに通知されません"
-
-#. interface
-#: crates/ui-egui/src/account_setup.rs
-#, fuzzy
-msgid "MailCraft doesn't support POP yet. Use your provider's IMAP server instead (usually imap.<your domain>, port 993)."
-msgstr "MailCraft はまだ POP に対応していません。代わりにプロバイダーの IMAP サーバーを使用してください (通常は imap.<ドメイン名>、ポート 993)。"
-
-#. what a command says
-#: crates/engine/src/cmd/rules.rs
-#, fuzzy
-msgid "MailCraft hasn't read this rule from the server yet: change it after the next Send/Receive"
-msgstr "MailCraft はまだこのルールをサーバーから読み込んでいません: 次の送受信の後で変更してください"
-
-#. interface
-#: crates/ui-egui/src/dav_job.rs
-#, fuzzy
-msgid "MailCraft holds as much from the calendar server of {account} as it can: some calendars or events were left out."
-msgstr "MailCraft は {account}の予定表サーバーから保持できる分だけを保持しています。一部の予定表またはイベントは含まれていません。"
-
-#. interface
-#: crates/ui-egui/src/software.rs
-#, fuzzy
-msgid "MailCraft is drawing without the graphics card, which uses a lot of processor time. Installing or updating the graphics driver usually fixes this."
-msgstr "MailCraft はグラフィックス カードを使わずに描画しているため、プロセッサの負荷が高くなっています。グラフィックス ドライバーをインストールまたは更新すると、通常は解決します。"
-
-#. interface
-#: crates/ui-egui/src/ribbon.rs
-#, fuzzy
-msgid "MailCraft is open source (MIT or Apache-2.0). Every button here runs a command that scripts and agents can run too: see Search Commands."
-msgstr "MailCraft はオープンソース (MIT または Apache-2.0) です。ここにあるボタンはすべて、スクリプトやエージェントからも実行できるコマンドを実行します。コマンド検索をご覧ください。"
-
-#. android
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
-#, fuzzy
-msgid "MailCraft is open source, under the MIT and Apache 2.0 licences."
-msgstr "MailCraft はオープンソースで、MIT ライセンスと Apache 2.0 ライセンスの下で公開されています。"
-
-#. interface
-#: crates/ui-egui/src/dav_password_ask.rs
-#, fuzzy
-msgid "MailCraft is still removing the old password for this server. Try OK again in a moment."
-msgstr "MailCraft はこのサーバーの古いパスワードをまだ削除しています。しばらくしてからもう一度 OK を押してください。"
-
-#. interface
-#: crates/ui-egui/src/dav_settings.rs
-#, fuzzy
-msgid "MailCraft is still removing the old password for this server. Try Save again in a moment."
-msgstr "MailCraft はこのサーバーの古いパスワードをまだ削除しています。しばらくしてからもう一度 保存 を押してください。"
-
-#. interface
-#: crates/ui-egui/src/credits.rs
-#, fuzzy
-msgid "MailCraft is tested on real mail, by people who use it every day and tell us what goes wrong. Thank you."
-msgstr "MailCraft は、毎日使っている人たちが実際のメールでテストし、問題を知らせてくれています。ありがとうございます。"
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-#, fuzzy
-msgid "MailCraft is up to date ({version})."
-msgstr "MailCraft は最新の状態です ({version})。"
-
-#. interface
-#: crates/ui-egui/src/open_shared.rs crates/ui-egui/src/shared_permission.rs
-#, fuzzy
-msgid "MailCraft isn't allowed to read other people's calendars yet."
-msgstr "MailCraft は、他の人の予定表を読み取ることをまだ許可されていません。"
-
-#. interface
-#: crates/ui-egui/src/security.rs
-#, fuzzy
-msgid "MailCraft keeps at most {n} keys imported here, and has that many: remove one you don't use, then import this one."
-msgstr "MailCraft がここにインポートして保持できる鍵は最大 {n} 個で、すでにその数に達しています。使用していない鍵を削除してから、この鍵をインポートしてください。"
-
-#. interface
-#: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_password_ask.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "MailCraft keeps it in memory until you close the app. It is never written to disk."
-msgstr "MailCraft は、アプリを閉じるまでメモリに保持します。ディスクには書き込まれません。"
-
-#. interface
-#: crates/ui-egui/src/security.rs
-#, fuzzy
-msgid "MailCraft keeps the file, still protected by its passphrase, in the system's credential store. Only an ECDSA certificate (P-256 or P-384) is kept this way: an RSA one belongs on a smartcard or token (PKCS#11)."
-msgstr "MailCraft は、パスフレーズで保護されたままのファイルをシステムの資格情報ストアに保管します。この方法で保管できるのは ECDSA 証明書 (P-256 または P-384) のみです。RSA の証明書は、スマートカードまたはトークン (PKCS#11) に保管してください。"
-
-#. interface
-#: crates/ui-egui/src/forms.rs
-#, fuzzy
-msgid "MailCraft keeps this account's rules on this computer: the rule runs while MailCraft is open."
-msgstr "MailCraft はこのアカウントのルールをこのコンピューターに保持します。ルールは MailCraft を開いている間に実行されます。"
-
-#. what a command says
-#: crates/model/src/mailbox.rs crates/model/src/mailbox_bulk.rs
-#, fuzzy
-msgid "MailCraft moves a JMAP account's mail only between the folders its server has: the next Send/Receive would bring it back"
-msgstr "MailCraft は、JMAP アカウントのメールをサーバーにあるフォルダー間でのみ移動します。次回の送受信で元に戻ってしまいます"
-
-#. interface
-#: crates/ui-egui/src/auto_replies.rs
-#, fuzzy
-msgid "MailCraft needs you to sign in again to read your automatic replies: Microsoft's page opens in your browser. Mail and your calendar work as they are meanwhile."
-msgstr "自動応答を読み取るには、MailCraft で再度サインインする必要があります。ブラウザーで Microsoft のページが開きます。その間も、メールと予定表は通常どおり使用できます。"
-
-#. interface
-#: crates/ui-egui/src/auto_replies.rs
-#, fuzzy
-msgid "MailCraft needs your permission to change your automatic replies first: File › Info › Ask again."
-msgstr "先に、自動応答を変更する権限を MailCraft に許可する必要があります: ファイル › 情報 › アクセス許可を求める。"
-
-#. interface
-#: crates/ui-egui/src/account_setup/help.rs
-#, fuzzy
-msgid "MailCraft needs your system browser to sign in. You can also use a Google app password."
-msgstr "サインインには、システムのブラウザーが必要です。Google のアプリ パスワードを使用することもできます。"
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-#, fuzzy
-msgid "MailCraft now installs its updates itself. Turn this off in File › About."
-msgstr "MailCraft は更新プログラムを自動でインストールするようになりました。オフにするには、ファイル › バージョン情報 を開いてください。"
-
-#. name
-#: crates/engine/src/cmd/rules.rs
-#, fuzzy
-msgid "MailCraft reaches this account's rules on the server once it switches to Microsoft Graph"
-msgstr "Microsoft Graph に切り替えると、MailCraft はこのアカウントのサーバー上のルールにアクセスできるようになります"
-
-#. interface
-#: crates/ui-egui/src/security.rs
-#, fuzzy
-msgid "MailCraft reads the key without its passphrase and keeps the file, still protected by it, in the system's credential store. The key must have a passphrase and sign with Ed25519 or ECDSA; MailCraft asks for the passphrase when you sign."
-msgstr "MailCraft はパスフレーズなしで鍵を読み取り、パスフレーズで保護されたままのファイルをシステムの資格情報ストアに保管します。鍵にはパスフレーズが必要で、Ed25519 または ECDSA で署名する必要があります。署名するときに、MailCraft がパスフレーズを求めます。"
-
-#. interface
-#: crates/ui-egui/src/reading/unsubscribe.rs
-#, fuzzy
-msgid "MailCraft sends {host} the address this list gave for unsubscribing, which may identify you to it, and nothing else: no cookies, no sign-in. Like any connection, it also shows your internet address."
-msgstr "MailCraft は、このリストが配信停止用に示したアドレスのみを{host}に送信します。これにより、利用者が特定される可能性があります。Cookie やサインイン情報は送信しません。通常の接続と同様に、インターネット上のアドレスも相手に伝わります。"
-
-#. interface
-#: crates/ui-egui/src/opening.rs
-#, fuzzy
-msgid "MailCraft starts with an empty mailbox and leaves the file as it is."
-msgstr "MailCraft は空のメールボックスで起動し、ファイルはそのまま残します。"
-
-#. interface
-#: crates/ui-egui/src/opening.rs
-#, fuzzy
-msgid "MailCraft stopped reading it before it was done."
-msgstr "MailCraft は、完了前に読み取りを停止しました。"
-
-#. what a command says
-#: crates/engine/src/import_pst.rs
-#, fuzzy
-msgid "MailCraft stopped reading the .pst file before it was done: what came in is kept"
-msgstr "MailCraft は、完了前に .pst ファイルの読み取りを停止しました。取り込み済みのものは保持されます"
-
-#. interface
-#: crates/ui-egui/src/account_setup/exchange.rs
-#, fuzzy
-msgid "MailCraft tries the usual places for your address."
-msgstr "MailCraft は、アドレスに対して一般的な場所を試します。"
-
-#. interface
-#: crates/ui-egui/src/lib.rs
-#, fuzzy
-msgid "MailCraft was started with {n} thing that isn't a mail link or a file it opens: it was left alone"
-msgid_plural "MailCraft was started with {n} things that aren't mail links or files it opens: they were left alone"
-msgstr[0] "メールのリンクでも、開けるファイルでもないものが{n} 個指定されて MailCraft が起動しました。それらは無視されました"
-
-#. interface
-#: crates/ui-egui/src/server_sync.rs
-#, fuzzy
-msgid "MailCraft wasn't allowed to keep this mailbox in step with Outlook: {error}"
-msgstr "MailCraft は、このメールボックスを Outlook と同期することを許可されませんでした: {error}"
-
-#. interface
-#: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "MailCraft will have no account afterwards: File › Add Account sets one up again."
-msgstr "この後、MailCraft にはアカウントがなくなります。ファイル › アカウントの追加 で再び設定できます。"
-
-#. interface
-#: crates/ui-egui/src/close_to_tray.rs
-#, fuzzy
-msgid "MailCraft will keep running"
-msgstr "MailCraft は引き続き実行されます"
-
-#. interface
-#: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "MailCraft will make one appointment called \"MailCraft connection check\" in the calendar of {account}, a year from today. It reads it back, changes its time twice (the second time said in this computer's time zone), reads it back each time, and deletes it again. Nothing else in your calendar is read or changed, nobody is invited or written to, and no reminder is set. Afterwards you see what the server answered at each step, and whether what was sent is what the server has."
-msgstr "MailCraft は、{account}の予定表に、今日から 1 年後の日付で「MailCraft connection check」という予定を 1 件作成します。その予定を読み戻し、時刻を 2 回変更し (2 回目はこのコンピューターのタイム ゾーンで指定)、そのたびに読み戻してから、削除します。予定表のそれ以外の内容は読み取りも変更もされず、誰かを招待したり連絡したりすることも、アラームを設定することもありません。完了後に、各手順でのサーバーの応答と、送信した内容がサーバーにあるものと一致しているかどうかが表示されます。"
-
-#. android
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
-#, fuzzy
-msgid "MailCraft will read and change the shared mailboxes you have access to. Microsoft's page opens in your browser to ask you."
-msgstr "MailCraft は、アクセス権のある共有メールボックスの読み取りと変更を行います。確認のため、ブラウザーで Microsoft のページが開きます。"
-
-#. android
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
-#, fuzzy
-msgid "MailCraft will read and change your Microsoft To Do lists and tasks. Microsoft's page opens in your browser to ask you. Until you say yes, your tasks stay on this phone."
-msgstr "MailCraft は、Microsoft To Do のリストとタスクの読み取りと変更を行います。確認のため、ブラウザーで Microsoft のページが開きます。承諾するまで、タスクはこのスマートフォンに残ります。"
-
-#. android
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
-#, fuzzy
-msgid "MailCraft will send mail from a shared mailbox, as it or on its behalf. Microsoft's page opens in your browser to ask you."
-msgstr "MailCraft は、共有メールボックスから、そのメールボックスとして、またはその代理としてメールを送信します。確認のため、ブラウザーで Microsoft のページが開きます。"
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-#, fuzzy
-msgid "MailCraft {version} didn't start."
-msgstr "MailCraft {version}を起動できませんでした。"
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-#, fuzzy
-msgid "MailCraft {version} is available"
-msgstr "MailCraft {version}を利用できます"
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-#, fuzzy
-msgid "MailCraft {version} is available and fixes a security problem"
-msgstr "MailCraft {version}を利用できます。セキュリティ上の問題が修正されています"
-
-#. interface
-#: crates/ui-egui/src/updates.rs
-#, fuzzy
-msgid "MailCraft {version} wasn't installed: this version is still the one here."
-msgstr "MailCraft {version}はインストールされませんでした。現在のバージョンのままです。"
-
-#. interface
-#: crates/ui-egui/src/account_setup.rs
-#, fuzzy
-msgid "MailCraft's Google Desktop registration is not yet configured for this build."
-msgstr "このビルドでは、MailCraft の Google デスクトップ登録がまだ構成されていません。"
-
-#. interface
-#: crates/ui-egui/src/data_removal.rs
-#, fuzzy
-msgid "MailCraft's data has been removed already"
-msgstr "MailCraft のデータはすでに削除されています"
-
-#. interface
-#: crates/ui-egui/src/lib.rs
-#, fuzzy
-msgid "MailCraft's data has been removed: nothing is sent or received"
-msgstr "MailCraft のデータを削除しました。送受信は行われません"
-
-#. interface
-#: crates/ui-egui/src/security.rs
-#, fuzzy
-msgid "MailCraft's search for your keys stopped without an answer. Try again."
-msgstr "MailCraft による鍵の検索が、応答のないまま停止しました。もう一度お試しください。"
+msgid "Mail, or the module that was open when Koja Mail was closed: Mail, Calendar, People or Tasks."
+msgstr "メール、または Koja Mail を閉じたときに開いていたモジュール (メール、予定表、連絡先、タスク)。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/nav.rs
@@ -10763,7 +10757,7 @@ msgstr "GNOME オンライン アカウントによる管理 · IMAP および S
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
 #, fuzzy
-msgid "Managed by MailCraft"
+msgid "Managed by Koja Mail"
 msgstr "メールクラフトによって管理されています"
 
 #. android
@@ -11116,8 +11110,8 @@ msgstr "Microsoft 365"
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 #, fuzzy
-msgid "Microsoft 365 mail is added as a Microsoft account: you sign in on Microsoft's own page in your browser, and MailCraft never sees your password."
-msgstr "Microsoft 365 のメールは Microsoft アカウントとして追加します。ブラウザーで Microsoft 自身のページからサインインするため、MailCraft がパスワードを知ることはありません。"
+msgid "Microsoft 365 mail is added as a Microsoft account: you sign in on Microsoft's own page in your browser, and Koja Mail never sees your password."
+msgstr "Microsoft 365 のメールは Microsoft アカウントとして追加します。ブラウザーで Microsoft 自身のページからサインインするため、Koja Mail がパスワードを知ることはありません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
@@ -11248,8 +11242,8 @@ msgstr "Microsoft がサインインを受け付けなくなりました。自�
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
-msgid "Microsoft only lets a registered application show its sign-in page, and this build of MailCraft has no registration of its own yet."
-msgstr "Microsoft では、登録済みのアプリケーションだけがサインイン ページを表示できますが、この MailCraft のビルドにはまだ独自の登録がありません。"
+msgid "Microsoft only lets a registered application show its sign-in page, and this build of Koja Mail has no registration of its own yet."
+msgstr "Microsoft では、登録済みのアプリケーションだけがサインイン ページを表示できますが、この Koja Mail のビルドにはまだ独自の登録がありません。"
 
 #. interface
 #: crates/ui-egui/src/server_search.rs
@@ -11751,8 +11745,8 @@ msgstr "自分のアドレスが宛先に含まれていない"
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 #, fuzzy
-msgid "My organisation has to approve MailCraft first: what to do"
-msgstr "組織が先に MailCraft を承認する必要があります: 対処方法"
+msgid "My organisation has to approve Koja Mail first: what to do"
+msgstr "組織が先に Koja Mail を承認する必要があります: 対処方法"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -12975,14 +12969,14 @@ msgstr "まだどこにも保存されていません: 「開く/エクスポー
 #. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
-msgid "Not kept in this browser yet: checking whether another MailCraft tab keeps the mailbox stored here. Nothing is saved until that is known; if it takes long, keep your work as a file with Open & Export."
-msgstr "まだこのブラウザーに保存されていません。別の MailCraft タブがここに保存されたメールボックスを管理しているか確認しています。確認できるまで何も保存しません。時間がかかる場合は「開く/エクスポート」で作業をファイルに保存してください。"
+msgid "Not kept in this browser yet: checking whether another Koja Mail tab keeps the mailbox stored here. Nothing is saved until that is known; if it takes long, keep your work as a file with Open & Export."
+msgstr "まだこのブラウザーに保存されていません。別の Koja Mail タブがここに保存されたメールボックスを管理しているか確認しています。確認できるまで何も保存しません。時間がかかる場合は「開く/エクスポート」で作業をファイルに保存してください。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
-msgid "Not kept in this browser: another MailCraft tab keeps the mailbox stored here. Close that tab: this one then keeps it (or says if it changed meanwhile). Until then, keep your work as a file with Open & Export."
-msgstr "このブラウザーに保存されていません。別の MailCraft タブがここに保存されたメールボックスを管理しています。そのタブを閉じると、このタブが管理します (その間に変更されていれば、そう表示します)。それまでは「開く/エクスポート」で作業をファイルに保存してください。"
+msgid "Not kept in this browser: another Koja Mail tab keeps the mailbox stored here. Close that tab: this one then keeps it (or says if it changed meanwhile). Until then, keep your work as a file with Open & Export."
+msgstr "このブラウザーに保存されていません。別の Koja Mail タブがここに保存されたメールボックスを管理しています。そのタブを閉じると、このタブが管理します (その間に変更されていれば、そう表示します)。それまでは「開く/エクスポート」で作業をファイルに保存してください。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
@@ -12993,8 +12987,8 @@ msgstr "このブラウザーに保存されていません。ここに保存さ
 #. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
-msgid "Not kept in this browser: the mailbox stored here isn't the one in this window (another MailCraft tab saved it, or another mailbox was opened here). Reload this page to see the stored one, keep this one as a file with Open & Export, or choose Replace the Stored Mailbox (File › Info)."
-msgstr "このブラウザーに保存されていません。ここに保存されたメールボックスはこのウィンドウのものではありません (別の MailCraft タブが保存したか、ここで別のメールボックスを開きました)。保存されたものを見るにはページを再読み込みし、このメールボックスは「開く/エクスポート」でファイルに保存するか、「保存されたメールボックスを置き換え」(ファイル › 情報) を選んでください。"
+msgid "Not kept in this browser: the mailbox stored here isn't the one in this window (another Koja Mail tab saved it, or another mailbox was opened here). Reload this page to see the stored one, keep this one as a file with Open & Export, or choose Replace the Stored Mailbox (File › Info)."
+msgstr "このブラウザーに保存されていません。ここに保存されたメールボックスはこのウィンドウのものではありません (別の Koja Mail タブが保存したか、ここで別のメールボックスを開きました)。保存されたものを見るにはページを再読み込みし、このメールボックスは「開く/エクスポート」でファイルに保存するか、「保存されたメールボックスを置き換え」(ファイル › 情報) を選んでください。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
@@ -13023,8 +13017,8 @@ msgstr "あとで"
 #. interface
 #: crates/ui-egui/src/updates.rs
 #, fuzzy
-msgid "Not now: it is installed when you quit MailCraft."
-msgstr "あとで: MailCraft の終了時にインストールされます。"
+msgid "Not now: it is installed when you quit Koja Mail."
+msgstr "あとで: Koja Mail の終了時にインストールされます。"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -13149,14 +13143,14 @@ msgstr "ここではこのブラウザーのストレージに何も保存され
 #. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
-msgid "Nothing is replaced while another MailCraft tab keeps the mailbox stored here. Close that tab first."
-msgstr "別の MailCraft タブがここに保存されたメールボックスを管理している間は、何も置き換えません。先にそのタブを閉じてください。"
+msgid "Nothing is replaced while another Koja Mail tab keeps the mailbox stored here. Close that tab first."
+msgstr "別の Koja Mail タブがここに保存されたメールボックスを管理している間は、何も置き換えません。先にそのタブを閉じてください。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
-msgid "Nothing is replaced while the page checks whether another MailCraft tab keeps the mailbox stored here. Try again in a moment."
-msgstr "別の MailCraft タブがここに保存されたメールボックスを管理しているか確認している間は、何も置き換えません。少し待ってからもう一度お試しください。"
+msgid "Nothing is replaced while the page checks whether another Koja Mail tab keeps the mailbox stored here. Try again in a moment."
+msgstr "別の Koja Mail タブがここに保存されたメールボックスを管理しているか確認している間は、何も置き換えません。少し待ってからもう一度お試しください。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
@@ -13431,8 +13425,8 @@ msgstr "日付:"
 #. interface
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
-msgid "On Wayland, restart MailCraft after enabling this option. A reachable X11/XWayland server and a system tray are required."
-msgstr "Wayland では、このオプションを有効にしたあとに MailCraft を再起動してください。利用可能な X11/XWayland サーバーとシステム トレイが必要です。"
+msgid "On Wayland, restart Koja Mail after enabling this option. A reachable X11/XWayland server and a system tray are required."
+msgstr "Wayland では、このオプションを有効にしたあとに Koja Mail を再起動してください。利用可能な X11/XWayland サーバーとシステム トレイが必要です。"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -13545,8 +13539,8 @@ msgstr "一度成功すると、次回のためにシステムの資格情報ス
 #. interface
 #: crates/ui-egui/src/dav_password_ask.rs crates/ui-egui/src/dav_settings.rs
 #, fuzzy
-msgid "Once the server has taken it, MailCraft keeps it in your system's credential store, as File › Options lets it."
-msgstr "サーバーが受け入れると、MailCraft はファイル › オプションの設定に従って、システムの資格情報ストアに保存します。"
+msgid "Once the server has taken it, Koja Mail keeps it in your system's credential store, as File › Options lets it."
+msgstr "サーバーが受け入れると、Koja Mail はファイル › オプションの設定に従って、システムの資格情報ストアに保存します。"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/meeting.rs
@@ -13780,8 +13774,8 @@ msgstr "要求したときのみ"
 #. interface
 #: crates/ui-egui/src/alerts.rs
 #, fuzzy
-msgid "Only while MailCraft isn't the window in front, and only for the Inboxes of your own accounts."
-msgstr "MailCraft が最前面のウィンドウでないときのみ、自分のアカウントの受信トレイが対象です。"
+msgid "Only while Koja Mail isn't the window in front, and only for the Inboxes of your own accounts."
+msgstr "Koja Mail が最前面のウィンドウでないときのみ、自分のアカウントの受信トレイが対象です。"
 
 #. interface
 #: crates/ui-egui/src/digital_signatures.rs
@@ -13862,8 +13856,8 @@ msgstr "Google のアプリ パスワードのページを開く"
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
-msgid "Open MailCraft's data folder"
-msgstr "MailCraft のデータ フォルダーを開く"
+msgid "Open Koja Mail's data folder"
+msgstr "Koja Mail のデータ フォルダーを開く"
 
 #. command label
 #: crates/engine/src/cmd/file.rs crates/ui-egui/src/lib.rs
@@ -14078,8 +14072,8 @@ msgstr "鍵で開きました。内容はメモリ内にのみ保持され、保
 #. interface
 #: crates/ui-egui/src/dialogs.rs
 #, fuzzy
-msgid "Opened with {owner}'s sign-in. It needs Full Access to the mailbox, which your organisation's administrator gives. Microsoft asks you once to let MailCraft read and change shared mailboxes. What you change in it goes to it. Mail you write in it is from its address, and sending as it needs Send As or Send on Behalf permission: Microsoft asks you once more at your first send."
-msgstr "{owner}のサインインで開きました。メールボックスへのフル アクセス権が必要で、組織の管理者が付与します。MailCraft に共有メールボックスの読み取りと変更を許可するよう、Microsoft から 1 回確認があります。メールボックス内で行った変更はそのメールボックスに反映されます。そこで書いたメールはそのアドレスからの送信になり、そのアドレスとして送信するには「代理で送信」または「差出人として送信」の権限が必要です。最初の送信時に、Microsoft からもう 1 回確認があります。"
+msgid "Opened with {owner}'s sign-in. It needs Full Access to the mailbox, which your organisation's administrator gives. Microsoft asks you once to let Koja Mail read and change shared mailboxes. What you change in it goes to it. Mail you write in it is from its address, and sending as it needs Send As or Send on Behalf permission: Microsoft asks you once more at your first send."
+msgstr "{owner}のサインインで開きました。メールボックスへのフル アクセス権が必要で、組織の管理者が付与します。Koja Mail に共有メールボックスの読み取りと変更を許可するよう、Microsoft から 1 回確認があります。メールボックス内で行った変更はそのメールボックスに反映されます。そこで書いたメールはそのアドレスからの送信になり、そのアドレスとして送信するには「代理で送信」または「差出人として送信」の権限が必要です。最初の送信時に、Microsoft からもう 1 回確認があります。"
 
 #. interface
 #: crates/ui-egui/src/printing.rs
@@ -14138,8 +14132,8 @@ msgstr "GitHub のページをブラウザーで開き、入力済みの状態�
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 #, fuzzy
-msgid "Opens Microsoft's approval page in your browser. Sign in there with an administrator account and accept; MailCraft carries on by itself."
-msgstr "Microsoft の承認ページをブラウザーで開きます。そこで管理者アカウントでサインインして承認すると、MailCraft が自動的に続行します。"
+msgid "Opens Microsoft's approval page in your browser. Sign in there with an administrator account and accept; Koja Mail carries on by itself."
+msgstr "Microsoft の承認ページをブラウザーで開きます。そこで管理者アカウントでサインインして承認すると、Koja Mail が自動的に続行します。"
 
 #. interface
 #: crates/ui-egui/src/printing.rs
@@ -14312,8 +14306,8 @@ msgstr "Outlook のお気に入り"
 #. interface
 #: crates/ui-egui/src
 #, fuzzy
-msgid "Outlook's Favorites are now read through Microsoft Graph. To show MailCraft's own instead, turn them off in File › Options."
-msgstr "Outlook のお気に入りは、Microsoft Graph 経由で読み取るようになりました。MailCraft 独自のお気に入りを表示するには、ファイル › オプションでオフにしてください。"
+msgid "Outlook's Favorites are now read through Microsoft Graph. To show Koja Mail's own instead, turn them off in File › Options."
+msgstr "Outlook のお気に入りは、Microsoft Graph 経由で読み取るようになりました。Koja Mail 独自のお気に入りを表示するには、ファイル › オプションでオフにしてください。"
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
@@ -14324,8 +14318,8 @@ msgstr "Outlook のお気に入りは、ファイル › オプションでオ�
 #. interface
 #: crates/ui-egui/src/nav.rs
 #, fuzzy
-msgid "Outlook's Favorites can't be shown for this account, so the ones kept in MailCraft are. File › Options can ask again."
-msgstr "このアカウントでは Outlook のお気に入りを表示できないため、MailCraft に保存されているものを表示しています。ファイル › オプションから再度取得できます。"
+msgid "Outlook's Favorites can't be shown for this account, so the ones kept in Koja Mail are. File › Options can ask again."
+msgstr "このアカウントでは Outlook のお気に入りを表示できないため、Koja Mail に保存されているものを表示しています。ファイル › オプションから再度取得できます。"
 
 #. name
 #: crates/ui-egui/src/account_setup.rs
@@ -14336,8 +14330,8 @@ msgstr "Outlook.com"
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 #, fuzzy
-msgid "Outlook.com, Hotmail, and Microsoft 365 work or school accounts. You sign in on Microsoft's own page in your browser, so MailCraft never sees your password."
-msgstr "Outlook.com、Hotmail、Microsoft 365 の職場または学校アカウント。サインインはブラウザー上の Microsoft 自身のページで行うため、MailCraft がパスワードを知ることはありません。"
+msgid "Outlook.com, Hotmail, and Microsoft 365 work or school accounts. You sign in on Microsoft's own page in your browser, so Koja Mail never sees your password."
+msgstr "Outlook.com、Hotmail、Microsoft 365 の職場または学校アカウント。サインインはブラウザー上の Microsoft 自身のページで行うため、Koja Mail がパスワードを知ることはありません。"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -14860,20 +14854,20 @@ msgstr "ファイルのプレビュー"
 #. interface
 #: crates/ui-egui/src/attachment_preview.rs
 #, fuzzy
-msgid "Preview attachments with local PdfCraft"
-msgstr "ローカルの PdfCraft で添付ファイルをプレビューする"
+msgid "Preview attachments with local Koja PDF"
+msgstr "ローカルの Koja PDF で添付ファイルをプレビューする"
 
 #. interface
 #: crates/ui-egui/src/attachment_preview.rs
 #, fuzzy
-msgid "Preview attachments with local PdfCraft and PhotoCraft"
-msgstr "ローカルの PdfCraft と PhotoCraft で添付ファイルをプレビューする"
+msgid "Preview attachments with local Koja PDF and Koja Photo"
+msgstr "ローカルの Koja PDF と Koja Photo で添付ファイルをプレビューする"
 
 #. interface
 #: crates/ui-egui/src/attachment_preview.rs
 #, fuzzy
-msgid "Preview attachments with local PhotoCraft"
-msgstr "ローカルの PhotoCraft で添付ファイルをプレビューする"
+msgid "Preview attachments with local Koja Photo"
+msgstr "ローカルの Koja Photo で添付ファイルをプレビューする"
 
 #. interface
 #: crates/ui-egui/src/attachment_preview.rs
@@ -15099,6 +15093,11 @@ msgid "Public keys of other people"
 msgstr "他の人の公開鍵"
 
 #. interface
+#: crates/ui-egui/src/dialogs.rs
+msgid "Published by Kojalytics. Based on MailCraft."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Purple"
@@ -15155,8 +15154,8 @@ msgstr "クイック アクセス"
 #. interface
 #: crates/ui-egui/src/menubar.rs
 #, fuzzy
-msgid "Quit MailCraft"
-msgstr "MailCraft の終了"
+msgid "Quit Koja Mail"
+msgstr "Koja Mail の終了"
 
 #. command label
 #: crates/engine/src/cmd/followup.rs
@@ -15215,8 +15214,8 @@ msgstr "Outlook からお気に入りを今すぐ再取得する"
 #. interface
 #: crates/ui-egui/src/dialogs.rs
 #, fuzzy
-msgid "Read with {owner}'s sign-in, for as long as you keep it: the person has to have shared their calendar with you. It is kept on this computer only: it won't appear in Outlook or on your other devices. Microsoft asks you once to let MailCraft read other people's calendars."
-msgstr "{owner}のサインインで、保持している間は読み取ります。相手から予定表が共有されている必要があります。このコンピューター上のみに保存され、Outlook や他のデバイスには表示されません。他の人の予定表の読み取りを MailCraft に許可するよう、Microsoft から 1 回確認があります。"
+msgid "Read with {owner}'s sign-in, for as long as you keep it: the person has to have shared their calendar with you. It is kept on this computer only: it won't appear in Outlook or on your other devices. Microsoft asks you once to let Koja Mail read other people's calendars."
+msgstr "{owner}のサインインで、保持している間は読み取ります。相手から予定表が共有されている必要があります。このコンピューター上のみに保存され、Outlook や他のデバイスには表示されません。他の人の予定表の読み取りを Koja Mail に許可するよう、Microsoft から 1 回確認があります。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
@@ -15593,28 +15592,28 @@ msgid "Remove Imported Duplicates"
 msgstr "インポートした重複の削除"
 
 #. interface
-#: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "Remove Link"
-msgstr "リンクの削除"
-
-#. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
-msgid "Remove MailCraft's Data"
-msgstr "MailCraft のデータの削除"
+msgid "Remove Koja Mail's Data"
+msgstr "Koja Mail のデータの削除"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
-msgid "Remove MailCraft's Data from This Computer"
-msgstr "このコンピューター上の MailCraft のデータの削除"
+msgid "Remove Koja Mail's Data from This Computer"
+msgstr "このコンピューター上の Koja Mail のデータの削除"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
-msgid "Remove MailCraft's data from this computer…"
-msgstr "このコンピューター上の MailCraft のデータの削除…"
+msgid "Remove Koja Mail's data from this computer…"
+msgstr "このコンピューター上の Koja Mail のデータの削除…"
+
+#. interface
+#: crates/ui-egui/src/dialogs.rs
+#, fuzzy
+msgid "Remove Link"
+msgstr "リンクの削除"
 
 #. command label
 #: crates/engine/src/cmd/offline.rs
@@ -15809,8 +15808,8 @@ msgstr "この例外を削除"
 #. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
-msgid "Remove your {format} key for {who} from this computer? It is deleted from the system's credential store, and MailCraft can't sign with it any more. Keep a copy of the file if you may need it again."
-msgstr "このコンピューターから{who}の{format}鍵を削除しますか? 鍵はシステムの資格情報ストアから削除され、MailCraft では署名できなくなります。再び必要になる可能性がある場合は、ファイルのコピーを保管しておいてください。"
+msgid "Remove your {format} key for {who} from this computer? It is deleted from the system's credential store, and Koja Mail can't sign with it any more. Keep a copy of the file if you may need it again."
+msgstr "このコンピューターから{who}の{format}鍵を削除しますか? 鍵はシステムの資格情報ストアから削除され、Koja Mail では署名できなくなります。再び必要になる可能性がある場合は、ファイルのコピーを保管しておいてください。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt
@@ -15827,8 +15826,8 @@ msgstr "このスマートフォンに保存されているメール、予定表
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
-msgid "Removing MailCraft's data isn't available here"
-msgstr "ここでは MailCraft のデータを削除できません"
+msgid "Removing Koja Mail's data isn't available here"
+msgstr "ここでは Koja Mail のデータを削除できません"
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -16029,18 +16028,8 @@ msgstr "組織外の人に返信する"
 msgid "Reply with Meeting"
 msgstr "会議で返信"
 
-#. ribbon
-#: crates/ui-egui/src/ribbon.rs
-#, fuzzy
-msgid ""
-"Report a\n"
-"Problem"
-msgstr ""
-"問題を\n"
-"報告"
-
 #. command label, interface
-#: crates/ui-egui/src/chrome.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs
+#: crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "Report a Problem"
 msgstr "問題を報告"
@@ -16394,14 +16383,14 @@ msgstr "ルールを今すぐ実行"
 #. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
-msgid "Run by MailCraft as mail arrives, while it is open"
-msgstr "MailCraft が開いている間、メールの受信時に MailCraft が実行"
+msgid "Run by Koja Mail as mail arrives, while it is open"
+msgstr "Koja Mail が開いている間、メールの受信時に Koja Mail が実行"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
-msgid "Run by the server as mail arrives, whether MailCraft is open or not"
-msgstr "MailCraft が開いているかどうかにかかわらず、メールの受信時にサーバーが実行"
+msgid "Run by the server as mail arrives, whether Koja Mail is open or not"
+msgstr "Koja Mail が開いているかどうかにかかわらず、メールの受信時にサーバーが実行"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -16628,8 +16617,8 @@ msgstr "iCalendar として保存…"
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
 #, fuzzy
-msgid "Save doesn't keep what was found on {hosts}: MailCraft didn't ask you about it. Type its address to use it."
-msgstr "{hosts} で見つかったものは保存されません。MailCraft はそれについて確認していません。使うにはそのアドレスを入力してください。"
+msgid "Save doesn't keep what was found on {hosts}: Koja Mail didn't ask you about it. Type its address to use it."
+msgstr "{hosts} で見つかったものは保存されません。Koja Mail はそれについて確認していません。使うにはそのアドレスを入力してください。"
 
 #. interface
 #: crates/ui-egui/src/compose.rs
@@ -16757,8 +16746,8 @@ msgstr "切り替える前にメールボックスのコピーを保存してい
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
 #, fuzzy
-msgid "Saving sends nothing itself. MailCraft then reads the servers on its own."
-msgstr "保存するだけでは何も送信されません。その後、MailCraft が自動でサーバーを読み取ります。"
+msgid "Saving sends nothing itself. Koja Mail then reads the servers on its own."
+msgstr "保存するだけでは何も送信されません。その後、Koja Mail が自動でサーバーを読み取ります。"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -16805,8 +16794,8 @@ msgstr "開く対象を指定してください: ID で指定する `message` �
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 #, fuzzy
-msgid "Say what went wrong. MailCraft sends nothing by itself: you check the report and send it."
-msgstr "問題の内容を記述してください。MailCraft が自動で送信することはありません。レポートを確認してから送信してください。"
+msgid "Say what went wrong. Koja Mail sends nothing by itself: you check the report and send it."
+msgstr "問題の内容を記述してください。Koja Mail が自動で送信することはありません。レポートを確認してから送信してください。"
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
@@ -16847,8 +16836,8 @@ msgstr "エージェントに依頼した内容である場合にのみ「はい
 #. name
 #: crates/engine/src/sync_driver/favorites.rs
 #, fuzzy
-msgid "Says what you and your organisation's administrator can do, and lets an administrator approve MailCraft on Microsoft's page from here."
-msgstr "ユーザーと組織の管理者にできることを表示します。管理者はここから Microsoft のページで MailCraft を承認できます。"
+msgid "Says what you and your organisation's administrator can do, and lets an administrator approve Koja Mail on Microsoft's page from here."
+msgstr "ユーザーと組織の管理者にできることを表示します。管理者はここから Microsoft のページで Koja Mail を承認できます。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
@@ -17585,8 +17574,8 @@ msgstr "送信しています…"
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 #, fuzzy
-msgid "Sends the report to the MailCraft team, as this window shows it."
-msgstr "このウィンドウに表示されている内容のまま、MailCraft チームにレポートを送信します。"
+msgid "Sends the report to the Koja Mail team, as this window shows it."
+msgstr "このウィンドウに表示されている内容のまま、Koja Mail チームにレポートを送信します。"
 
 #. name
 #: crates/ui-egui/src/forms.rs
@@ -17639,8 +17628,8 @@ msgstr "宛先"
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 #, fuzzy
-msgid "Sent to the MailCraft team privately. If it's a real problem we may make it public on GitHub, with what you wrote and the diagnostics, so we can track it. Leave out anything private."
-msgstr "MailCraft チームに非公開で送信しました。実際の問題であれば、追跡のために、記入内容と診断情報とともに GitHub で公開する場合があります。個人的な内容は含めないでください。"
+msgid "Sent to the Koja Mail team privately. If it's a real problem we may make it public on GitHub, with what you wrote and the diagnostics, so we can track it. Leave out anything private."
+msgstr "Koja Mail チームに非公開で送信しました。実際の問題であれば、追跡のために、記入内容と診断情報とともに GitHub で公開する場合があります。個人的な内容は含めないでください。"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -17979,8 +17968,8 @@ msgstr "受信トレイの下に Gmail のカテゴリを表示する"
 #. interface
 #: crates/ui-egui/src/menubar.rs
 #, fuzzy
-msgid "Show MailCraft"
-msgstr "MailCraft の表示"
+msgid "Show Koja Mail"
+msgstr "Koja Mail の表示"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
@@ -18313,8 +18302,8 @@ msgstr "メールボックスと設定が保存されている{path}をファイ
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
-msgid "Shows {path}, which holds the mailbox open now, in your file manager. MailCraft's settings are in a folder of their own."
-msgstr "現在開いているメールボックスが保存されている{path}をファイル マネージャーで表示します。MailCraft の設定は別のフォルダーに保存されています。"
+msgid "Shows {path}, which holds the mailbox open now, in your file manager. Koja Mail's settings are in a folder of their own."
+msgstr "現在開いているメールボックスが保存されている{path}をファイル マネージャーで表示します。Koja Mail の設定は別のフォルダーに保存されています。"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -18383,8 +18372,8 @@ msgstr "先に再サインインしてください"
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
 #, fuzzy
-msgid "Sign in again to create a separate account in MailCraft."
-msgstr "再度サインインして、MailCraft に別のアカウントを作成します。"
+msgid "Sign in again to create a separate account in Koja Mail."
+msgstr "再度サインインして、Koja Mail に別のアカウントを作成します。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -18413,32 +18402,32 @@ msgstr "ブラウザーで開いたページでサインインしてください
 #. interface
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
-msgid "Sign in once more to let MailCraft read and change your mail, send, and show your calendar and contacts through Microsoft."
-msgstr "MailCraft が Microsoft 経由でメールの読み取りと変更、送信、予定表と連絡先の表示を行えるよう、もう一度サインインしてください。"
+msgid "Sign in once more to let Koja Mail read and change your mail, send, and show your calendar and contacts through Microsoft."
+msgstr "Koja Mail が Microsoft 経由でメールの読み取りと変更、送信、予定表と連絡先の表示を行えるよう、もう一度サインインしてください。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
-msgid "Sign in once more to let MailCraft send through Microsoft and show your calendar and contacts. Mail works without it."
-msgstr "MailCraft が Microsoft 経由で送信し、予定表と連絡先を表示できるよう、もう一度サインインしてください。メールはそのまま使えます。"
+msgid "Sign in once more to let Koja Mail send through Microsoft and show your calendar and contacts. Mail works without it."
+msgstr "Koja Mail が Microsoft 経由で送信し、予定表と連絡先を表示できるよう、もう一度サインインしてください。メールはそのまま使えます。"
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
-msgid "Sign in once more, so that MailCraft may read the categories and the working hours your mailbox has. Your calendar works as it is."
-msgstr "MailCraft がメールボックスの分類項目と稼働時間を読み取れるよう、もう一度サインインしてください。予定表はそのまま使えます。"
+msgid "Sign in once more, so that Koja Mail may read the categories and the working hours your mailbox has. Your calendar works as it is."
+msgstr "Koja Mail がメールボックスの分類項目と稼働時間を読み取れるよう、もう一度サインインしてください。予定表はそのまま使えます。"
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
-msgid "Sign in once more, so that MailCraft may show and change your calendar"
-msgstr "MailCraft が予定表を表示・変更できるよう、もう一度サインインしてください"
+msgid "Sign in once more, so that Koja Mail may show and change your calendar"
+msgstr "Koja Mail が予定表を表示・変更できるよう、もう一度サインインしてください"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
-msgid "Sign in securely with Google in your browser. Your Google password is never entered in MailCraft."
-msgstr "ブラウザーで Google に安全にサインインします。Google のパスワードを MailCraft に入力することはありません。"
+msgid "Sign in securely with Google in your browser. Your Google password is never entered in Koja Mail."
+msgstr "ブラウザーで Google に安全にサインインします。Google のパスワードを Koja Mail に入力することはありません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -18485,8 +18474,8 @@ msgstr "Microsoft でサインイン"
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs crates/ui-egui/src/nav.rs
 #, fuzzy
-msgid "Sign in with Microsoft once more to let MailCraft read the folders you keep under Favorites in Outlook. They are only read, never changed, and everything else stays as it is."
-msgstr "MailCraft が Outlook のお気に入りに入れているフォルダーを読み取れるよう、Microsoft でもう一度サインインしてください。読み取るだけで変更はなく、それ以外はそのままです。"
+msgid "Sign in with Microsoft once more to let Koja Mail read the folders you keep under Favorites in Outlook. They are only read, never changed, and everything else stays as it is."
+msgstr "Koja Mail が Outlook のお気に入りに入れているフォルダーを読み取れるよう、Microsoft でもう一度サインインしてください。読み取るだけで変更はなく、それ以外はそのままです。"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -18587,8 +18576,8 @@ msgstr "サインイン名"
 #. interface
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
-msgid "Signed in, but Microsoft still won't let MailCraft read the mail of {account}. Try Send/Receive again later."
-msgstr "サインインしましたが、Microsoft は MailCraft による{account}のメールの読み取りを引き続き許可していません。後でもう一度送受信を試してください。"
+msgid "Signed in, but Microsoft still won't let Koja Mail read the mail of {account}. Try Send/Receive again later."
+msgstr "サインインしましたが、Microsoft は Koja Mail による{account}のメールの読み取りを引き続き許可していません。後でもう一度送受信を試してください。"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -18815,8 +18804,8 @@ msgstr "一部のメッセージをドラッグで書き出せませんでした
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
-msgid "Some of it is still there, as listed above. MailCraft quits when you close this."
-msgstr "一部は上記のとおりまだ残っています。これを閉じると MailCraft が終了します。"
+msgid "Some of it is still there, as listed above. Koja Mail quits when you close this."
+msgstr "一部は上記のとおりまだ残っています。これを閉じると Koja Mail が終了します。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt
@@ -19427,8 +19416,8 @@ msgstr "検証済みの記録を取り消す"
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
-msgid "Take everything MailCraft keeps here with you when you are done: for a shared or work computer, or before deleting a portable copy."
-msgstr "作業が終わったら、MailCraft がここに保存しているすべてのデータを持ち出せます: 共有コンピューターや職場のコンピューターの場合や、ポータブル コピーを削除する前に便利です。"
+msgid "Take everything Koja Mail keeps here with you when you are done: for a shared or work computer, or before deleting a portable copy."
+msgstr "作業が終わったら、Koja Mail がここに保存しているすべてのデータを持ち出せます: 共有コンピューターや職場のコンピューターの場合や、ポータブル コピーを削除する前に便利です。"
 
 #. interface
 #: crates/ui-egui/src/reading/invitation.rs
@@ -19545,12 +19534,6 @@ msgid "Teams meeting"
 msgstr "Teams 会議"
 
 #. interface
-#: crates/ui-egui/src/chrome.rs
-#, fuzzy
-msgid "Tell MailCraft's makers what went wrong, on GitHub or by email. You check the report and send it yourself."
-msgstr "MailCraft の開発者に、GitHub またはメールで問題を知らせます。レポートは確認してからご自身で送信します。"
-
-#. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
 #, fuzzy
 msgid "Tenant"
@@ -19631,8 +19614,8 @@ msgstr "検索する文字列"
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 #, fuzzy
-msgid "Thank you. The MailCraft team has it under this reference."
-msgstr "ありがとうございます。MailCraft チームがこの整理番号で受け付けました。"
+msgid "Thank you. The Koja Mail team has it under this reference."
+msgstr "ありがとうございます。Koja Mail チームがこの整理番号で受け付けました。"
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -19895,20 +19878,14 @@ msgstr "GNOME アカウントが変更されました。もう一度やり直し
 #. why a mail server couldn't be used
 #: apps/mailcraft/src/gnome_accounts.rs
 #, fuzzy
-msgid "The GNOME account connection changed. Remove it from MailCraft and link it again to keep mail from different servers separate."
-msgstr "GNOME アカウントの接続が変更されました。これを MailCraft から削除し、再度リンクして、異なるサーバーからのメールを分離します。"
+msgid "The GNOME account connection changed. Remove it from Koja Mail and link it again to keep mail from different servers separate."
+msgstr "GNOME アカウントの接続が変更されました。これを Koja Mail から削除し、再度リンクして、異なるサーバーからのメールを分離します。"
 
 #. why a mail server couldn't be used
 #: apps/mailcraft/src/gnome_accounts.rs
 #, fuzzy
 msgid "The GNOME account is unavailable."
 msgstr "GNOME アカウントは使用できません。"
-
-#. interface
-#: crates/ui-egui/src/dialogs.rs
-#, fuzzy
-msgid "The UCS Labs name and logo are trademarks of UCS Care Group Limited; see TRADEMARKS.md."
-msgstr "UCS Labs の名称とロゴは UCS Care Group Limited の商標です。TRADEMARKS.md を参照してください。"
 
 #. what a command says
 #: crates/mobile/src/sync_api.rs
@@ -19955,8 +19932,8 @@ msgstr "アカウントは存在しません"
 #. interface
 #: crates/ui-egui/src/google_revoke.rs
 #, fuzzy
-msgid "The account is removed, but its sign-in could not be revoked at Google. In your Google Account, remove MailCraft under Third-party connections."
-msgstr "アカウントは削除されましたが、Google でのログインを取り消せませんでした。Google アカウントの「サードパーティの接続」で MailCraft を削除してください。"
+msgid "The account is removed, but its sign-in could not be revoked at Google. In your Google Account, remove Koja Mail under Third-party connections."
+msgstr "アカウントは削除されましたが、Google でのログインを取り消せませんでした。Google アカウントの「サードパーティの接続」で Koja Mail を削除してください。"
 
 #. why a mail server couldn't be used
 #: apps/mailcraft/src/gnome_accounts.rs
@@ -19967,8 +19944,8 @@ msgstr "アカウントには注意が必要です。 GNOME オンライン ア�
 #. interface
 #: crates/ui-egui/src/approval.rs
 #, fuzzy
-msgid "The account that signed in on Microsoft's page is not an administrator of your organisation, so it could not approve MailCraft. Copy the message for an administrator instead."
-msgstr "Microsoft のページでサインインしたアカウントは組織の管理者ではないため、MailCraft を承認できませんでした。代わりに、管理者向けのメッセージをコピーしてください。"
+msgid "The account that signed in on Microsoft's page is not an administrator of your organisation, so it could not approve Koja Mail. Copy the message for an administrator instead."
+msgstr "Microsoft のページでサインインしたアカウントは組織の管理者ではないため、Koja Mail を承認できませんでした。代わりに、管理者向けのメッセージをコピーしてください。"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar_opened.rs
@@ -20249,8 +20226,8 @@ msgstr "予定表サーバーにはパスワードが必要です。"
 #. interface
 #: crates/ui-egui/src/dav_job.rs
 #, fuzzy
-msgid "The calendar server of {account} answered with errors, so some events may be out of date. MailCraft will try again later."
-msgstr "{account}の予定表サーバーからエラーが返されたため、一部のイベントが最新でない可能性があります。MailCraft は後で再試行します。"
+msgid "The calendar server of {account} answered with errors, so some events may be out of date. Koja Mail will try again later."
+msgstr "{account}の予定表サーバーからエラーが返されたため、一部のイベントが最新でない可能性があります。Koja Mail は後で再試行します。"
 
 #. interface
 #: crates/ui-egui/src/dav_job.rs
@@ -20261,8 +20238,8 @@ msgstr "{account}の予定表サーバーの証明書が信頼されていない
 #. interface
 #: crates/ui-egui/src/dav_job.rs
 #, fuzzy
-msgid "The calendar server of {account} wouldn't sign in. MailCraft will try again later, or when the password changes."
-msgstr "{account}の予定表サーバーにサインインできませんでした。MailCraft は後で、またはパスワードが変更された時に再試行します。"
+msgid "The calendar server of {account} wouldn't sign in. Koja Mail will try again later, or when the password changes."
+msgstr "{account}の予定表サーバーにサインインできませんでした。Koja Mail は後で、またはパスワードが変更された時に再試行します。"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -20521,8 +20498,8 @@ msgstr "診断情報が保存されなかったため、GitHub のページは�
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 #, fuzzy
-msgid "The domain {domain} names a server for Exchange's automatic setup (Autodiscover), so this looks like an Exchange server account. Type your password and press Connect: MailCraft looks for the server and checks the account. Nothing is sent until then."
-msgstr "{domain}のドメインにより、Exchange の自動セットアップ (Autodiscover) 用のサーバーが指定されているため、Exchange サーバーのアカウントと思われます。パスワードを入力して「接続」を押してください。MailCraft がサーバーを探してアカウントを確認します。それまでは何も送信されません。"
+msgid "The domain {domain} names a server for Exchange's automatic setup (Autodiscover), so this looks like an Exchange server account. Type your password and press Connect: Koja Mail looks for the server and checks the account. Nothing is sent until then."
+msgstr "{domain}のドメインにより、Exchange の自動セットアップ (Autodiscover) 用のサーバーが指定されているため、Exchange サーバーのアカウントと思われます。パスワードを入力して「接続」を押してください。Koja Mail がサーバーを探してアカウントを確認します。それまでは何も送信されません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -20780,8 +20757,8 @@ msgstr "差出人の一覧がいっぱいです。ファイル › オプショ�
 #. what a command says
 #: crates/mobile/src/core.rs
 #, fuzzy
-msgid "The list of sign-ins kept on this phone was damaged, so some older sign-ins may still be kept on it. The phone's own settings for MailCraft let you clear what it keeps."
-msgstr "このスマートフォンに保存されているサインインの一覧が破損したため、古いサインインが残っている可能性があります。スマートフォン本体の設定にある MailCraft の項目で、保存内容を消去できます。"
+msgid "The list of sign-ins kept on this phone was damaged, so some older sign-ins may still be kept on it. The phone's own settings for Koja Mail let you clear what it keeps."
+msgstr "このスマートフォンに保存されているサインインの一覧が破損したため、古いサインインが残っている可能性があります。スマートフォン本体の設定にある Koja Mail の項目で、保存内容を消去できます。"
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
@@ -20954,14 +20931,14 @@ msgstr "このメッセージには送信元に関する記載がありません
 #. interface
 #: crates/ui-egui/src/send_later.rs
 #, fuzzy
-msgid "The message waits in your Outbox, where you can change or cancel it. MailCraft sends it at that time; if MailCraft isn't running then, it goes the next time it runs."
-msgstr "メッセージは送信トレイで待機しており、変更または取り消しができます。MailCraft はその時刻に送信します。その時刻に MailCraft が起動していない場合は、次に起動したときに送信されます。"
+msgid "The message waits in your Outbox, where you can change or cancel it. Koja Mail sends it at that time; if Koja Mail isn't running then, it goes the next time it runs."
+msgstr "メッセージは送信トレイで待機しており、変更または取り消しができます。Koja Mail はその時刻に送信します。その時刻に Koja Mail が起動していない場合は、次に起動したときに送信されます。"
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
-msgid "The message was downloaded before MailCraft kept the bytes it came as. Check Again downloads them."
-msgstr "メッセージは、MailCraft が受信時のバイト列を保存する前にダウンロードされました。「再確認」を押すとダウンロードし直します。"
+msgid "The message was downloaded before Koja Mail kept the bytes it came as. Check Again downloads them."
+msgstr "メッセージは、Koja Mail が受信時のバイト列を保存する前にダウンロードされました。「再確認」を押すとダウンロードし直します。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/NoticeActions.kt
@@ -21068,8 +21045,8 @@ msgstr "ファイル › オプションにあるもの"
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
 #, fuzzy
-msgid "The one registered for MailCraft"
-msgstr "MailCraft 用に登録したもの"
+msgid "The one registered for Koja Mail"
+msgstr "Koja Mail 用に登録したもの"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -21206,8 +21183,8 @@ msgstr "プリンターがジョブを受け付けませんでした。電源が
 #. what a command says
 #: crates/engine/src/private_keys.rs
 #, fuzzy
-msgid "The private key in this file isn't encrypted, so MailCraft doesn't keep it: export it again with its key encrypted (AES), protected by a passphrase."
-msgstr "このファイル内の秘密鍵は暗号化されていないため、MailCraft は保存しません。鍵を暗号化 (AES) し、パスフレーズで保護してから、もう一度エクスポートしてください。"
+msgid "The private key in this file isn't encrypted, so Koja Mail doesn't keep it: export it again with its key encrypted (AES), protected by a passphrase."
+msgstr "このファイル内の秘密鍵は暗号化されていないため、Koja Mail は保存しません。鍵を暗号化 (AES) し、パスフレーズで保護してから、もう一度エクスポートしてください。"
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs.rs
@@ -21290,8 +21267,8 @@ msgstr "レポート サービスは現在動作していません。しばら�
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 #, fuzzy
-msgid "The report service's answer wasn't one MailCraft understands, so the report may have arrived. Try again later, or open it on GitHub."
-msgstr "レポート サービスの応答を MailCraft が解釈できなかったため、レポートが届いている可能性があります。しばらくしてからもう一度お試しいただくか、GitHub で開いてください。"
+msgid "The report service's answer wasn't one Koja Mail understands, so the report may have arrived. Try again later, or open it on GitHub."
+msgstr "レポート サービスの応答を Koja Mail が解釈できなかったため、レポートが届いている可能性があります。しばらくしてからもう一度お試しいただくか、GitHub で開いてください。"
 
 #. what a command says
 #: crates/engine/src/cmd/account.rs
@@ -21333,8 +21310,8 @@ msgstr "同じページで連絡先の変更の許可も求めます。ここで
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 #, fuzzy
-msgid "The same page asks to read and send from the shared mailboxes you have access to and to read the calendars shared with you, so that MailCraft doesn't have to ask again."
-msgstr "同じページで、アクセスできる共有メールボックスの読み取りと送信、および自分に共有された予定表の読み取りを求めます。これにより、MailCraft が再度確認する必要はなくなります。"
+msgid "The same page asks to read and send from the shared mailboxes you have access to and to read the calendars shared with you, so that Koja Mail doesn't have to ask again."
+msgstr "同じページで、アクセスできる共有メールボックスの読み取りと送信、および自分に共有された予定表の読み取りを求めます。これにより、Koja Mail が再度確認する必要はなくなります。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -21441,8 +21418,8 @@ msgstr "定期的なアイテムには終了日が必要です"
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
 #, fuzzy
-msgid "The server answered some requests with errors. MailCraft asks again later."
-msgstr "サーバーが一部の要求にエラーで応答しました。MailCraft は後でもう一度確認します。"
+msgid "The server answered some requests with errors. Koja Mail asks again later."
+msgstr "サーバーが一部の要求にエラーで応答しました。Koja Mail は後でもう一度確認します。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -21459,14 +21436,14 @@ msgstr "サーバーから応答がありましたが、Exchange サーバーの
 #. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
-msgid "The server can't keep this change: {why}. Untick the box to take the rule off the server and run it on this computer, while MailCraft is open."
-msgstr "サーバーはこの変更を保持できません: {why}。チェックを外すと、ルールをサーバーから外し、MailCraft が開いている間このコンピューターで実行します。"
+msgid "The server can't keep this change: {why}. Untick the box to take the rule off the server and run it on this computer, while Koja Mail is open."
+msgstr "サーバーはこの変更を保持できません: {why}。チェックを外すと、ルールをサーバーから外し、Koja Mail が開いている間このコンピューターで実行します。"
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
 #, fuzzy
-msgid "The server couldn't be reached. MailCraft tries again later."
-msgstr "サーバーに接続できませんでした。MailCraft は後で再試行します。"
+msgid "The server couldn't be reached. Koja Mail tries again later."
+msgstr "サーバーに接続できませんでした。Koja Mail は後で再試行します。"
 
 #. what a command says
 #: crates/mobile/src/fetch.rs
@@ -21606,8 +21583,8 @@ msgstr "サーバーからアドレス帳が送られてきませんでした"
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 #, fuzzy
-msgid "The server sent the setup somewhere that isn't encrypted, which MailCraft never follows. Type the server's address in Server settings."
-msgstr "サーバーが暗号化されていない場所へセットアップ情報を転送しました。MailCraft はこれに従いません。サーバー設定でサーバーのアドレスを入力してください。"
+msgid "The server sent the setup somewhere that isn't encrypted, which Koja Mail never follows. Type the server's address in Server settings."
+msgstr "サーバーが暗号化されていない場所へセットアップ情報を転送しました。Koja Mail はこれに従いません。サーバー設定でサーバーのアドレスを入力してください。"
 
 #. interface
 #: crates/ui-egui/src/ews_setup.rs
@@ -21642,8 +21619,8 @@ msgstr "サーバーがサインインを拒否しました。パスワードを
 #. interface
 #: crates/ui-egui/src/dav_find.rs
 #, fuzzy
-msgid "The server wants a way of signing in that MailCraft can't do yet."
-msgstr "サーバーが、MailCraft がまだ対応していないサインイン方法を求めています。"
+msgid "The server wants a way of signing in that Koja Mail can't do yet."
+msgstr "サーバーが、Koja Mail がまだ対応していないサインイン方法を求めています。"
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
@@ -21690,14 +21667,14 @@ msgstr "サーバーの証明書が変更されました"
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 #, fuzzy
-msgid "The server's certificate has expired, so MailCraft won't connect to it. Ask your administrator to renew it."
-msgstr "サーバーの証明書の有効期限が切れているため、MailCraft は接続しません。管理者に更新を依頼してください。"
+msgid "The server's certificate has expired, so Koja Mail won't connect to it. Ask your administrator to renew it."
+msgstr "サーバーの証明書の有効期限が切れているため、Koja Mail は接続しません。管理者に更新を依頼してください。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 #, fuzzy
-msgid "The server's certificate is for another server's name, so MailCraft won't connect to it. Check the address in Server settings."
-msgstr "サーバーの証明書が別のサーバー名用のため、MailCraft は接続しません。サーバー設定でアドレスを確認してください。"
+msgid "The server's certificate is for another server's name, so Koja Mail won't connect to it. Check the address in Server settings."
+msgstr "サーバーの証明書が別のサーバー名用のため、Koja Mail は接続しません。サーバー設定でアドレスを確認してください。"
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
@@ -21708,8 +21685,8 @@ msgstr "サーバーの証明書が信頼されていないため、何も送信
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 #, fuzzy
-msgid "The server's certificate isn't valid yet, so MailCraft won't connect to it. Check this computer's date and time, or ask your administrator."
-msgstr "サーバーの証明書がまだ有効ではないため、MailCraft は接続しません。このコンピューターの日付と時刻を確認するか、管理者に問い合わせてください。"
+msgid "The server's certificate isn't valid yet, so Koja Mail won't connect to it. Check this computer's date and time, or ask your administrator."
+msgstr "サーバーの証明書がまだ有効ではないため、Koja Mail は接続しません。このコンピューターの日付と時刻を確認するか、管理者に問い合わせてください。"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -21993,8 +21970,8 @@ msgstr "開始と終了には時刻が必要です"
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
-msgid "The switch of {account} to Microsoft Graph waits until MailCraft can reach the server."
-msgstr "{account}の Microsoft Graph への切り替えは、MailCraft がサーバーに接続できるまで待機します。"
+msgid "The switch of {account} to Microsoft Graph waits until Koja Mail can reach the server."
+msgstr "{account}の Microsoft Graph への切り替えは、Koja Mail がサーバーに接続できるまで待機します。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
@@ -22017,8 +21994,8 @@ msgstr "システムの資格情報ストアがロックされているか、ロ
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
-msgid "The system's credential store keeps it for next time when you let MailCraft remember sign-ins. It is never written to the mailbox."
-msgstr "MailCraft にサインイン情報の記憶を許可すると、システムの資格情報ストアが次回のために保存します。メールボックスに書き込まれることはありません。"
+msgid "The system's credential store keeps it for next time when you let Koja Mail remember sign-ins. It is never written to the mailbox."
+msgstr "Koja Mail にサインイン情報の記憶を許可すると、システムの資格情報ストアが次回のために保存します。メールボックスに書き込まれることはありません。"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -22035,8 +22012,8 @@ msgstr "タスクを読み取れませんでした。"
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
 #, fuzzy
-msgid "The test appointment (\"MailCraft connection check\", a year from today) could not be deleted: please delete it in the calendar. Nothing else was read or changed."
-msgstr "テスト用の予定 (「MailCraft connection check」、今日から1年後) を削除できませんでした。予定表で削除してください。それ以外のものは読み取りも変更もしていません。"
+msgid "The test appointment (\"Koja Mail connection check\", a year from today) could not be deleted: please delete it in the calendar. Nothing else was read or changed."
+msgstr "テスト用の予定 (「Koja Mail connection check」、今日から1年後) を削除できませんでした。予定表で削除してください。それ以外のものは読み取りも変更もしていません。"
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -22186,8 +22163,8 @@ msgstr[0] "暗号化されていないファイルも {n} 件ありました。�
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
-msgid "There's more in this Digital signature than MailCraft checks for one message."
-msgstr "この電子署名には、1 通のメッセージについて MailCraft が確認する以上の内容が含まれています。"
+msgid "There's more in this Digital signature than Koja Mail checks for one message."
+msgstr "この電子署名には、1 通のメッセージについて Koja Mail が確認する以上の内容が含まれています。"
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs
@@ -22264,8 +22241,8 @@ msgstr "この設定はそのままでは使えません。アドレス (https:/
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
 #, fuzzy
-msgid "These settings will no longer be {provider}'s: MailCraft will treat this account as one with your own identity provider, starting from the values above, and you'll sign in again."
-msgstr "これらの設定は {provider} のものではなくなります。MailCraft はこのアカウントを、上の値を初期値として独自の ID プロバイダーを使うアカウントとして扱い、再度サインインが必要になります。"
+msgid "These settings will no longer be {provider}'s: Koja Mail will treat this account as one with your own identity provider, starting from the values above, and you'll sign in again."
+msgstr "これらの設定は {provider} のものではなくなります。Koja Mail はこのアカウントを、上の値を初期値として独自の ID プロバイダーを使うアカウントとして扱い、再度サインインが必要になります。"
 
 #. interface
 #: crates/ui-egui/src/task_sync.rs
@@ -22342,8 +22319,8 @@ msgstr "このアカウントは Google サインインを使用していませ�
 #. what a command says
 #: crates/engine/src/cmd/unsubscribe.rs
 #, fuzzy
-msgid "This account doesn't send mail from MailCraft, so it can't unsubscribe by mail."
-msgstr "このアカウントは MailCraft からメールを送信しないため、メールで配信停止できません。"
+msgid "This account doesn't send mail from Koja Mail, so it can't unsubscribe by mail."
+msgstr "このアカウントは Koja Mail からメールを送信しないため、メールで配信停止できません。"
 
 #. interface
 #: crates/ui-egui/src/approval.rs crates/ui-egui/src/calendar_sync.rs crates/ui-egui/src/favorites_sync.rs crates/ui-egui/src/lib.rs
@@ -22366,14 +22343,14 @@ msgstr "このアカウントには Microsoft のサインインがありませ�
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
-msgid "This account is managed by GNOME Online Accounts. Change its connection or repair its sign-in there. Removing it from MailCraft leaves it in GNOME."
-msgstr "このアカウントは GNOME オンライン アカウントによって管理されます。そこで接続を変更するか、サインインを修復します。 MailCraft から削除すると、GNOME に残ります。"
+msgid "This account is managed by GNOME Online Accounts. Change its connection or repair its sign-in there. Removing it from Koja Mail leaves it in GNOME."
+msgstr "このアカウントは GNOME オンライン アカウントによって管理されます。そこで接続を変更するか、サインインを修復します。 Koja Mail から削除すると、GNOME に残ります。"
 
 #. why a mail server couldn't be used
 #: crates/net/src/sync.rs
 #, fuzzy
-msgid "This account is managed by GNOME Online Accounts. Use a GOA-capable MailCraft desktop on Linux."
-msgstr "このアカウントは GNOME オンライン アカウントによって管理されます。 Linux 上で GOA 対応の MailCraft デスクトップを使用します。"
+msgid "This account is managed by GNOME Online Accounts. Use a GOA-capable Koja Mail desktop on Linux."
+msgstr "このアカウントは GNOME オンライン アカウントによって管理されます。 Linux 上で GOA 対応の Koja Mail デスクトップを使用します。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -22414,8 +22391,8 @@ msgstr "このアカウントは、共有メールボックスの予定表「{na
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
 #, fuzzy
-msgid "This account needs separate setup in this version of MailCraft."
-msgstr "このアカウントは、このバージョンの MailCraft では別のセットアップが必要です。"
+msgid "This account needs separate setup in this version of Koja Mail."
+msgstr "このアカウントは、このバージョンの Koja Mail では別のセットアップが必要です。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -22426,14 +22403,14 @@ msgstr "このアカウントはアプリ パスワードを使用しなくな�
 #. why a mail server couldn't be used
 #: crates/net/src/send.rs
 #, fuzzy
-msgid "This account signs in to its outgoing server, but the server offers no sign-in MailCraft supports."
-msgstr "このアカウントは送信サーバーにサインインしますが、サーバーは MailCraft が対応するサインイン方法を提供していません。"
+msgid "This account signs in to its outgoing server, but the server offers no sign-in Koja Mail supports."
+msgstr "このアカウントは送信サーバーにサインインしますが、サーバーは Koja Mail が対応するサインイン方法を提供していません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
-msgid "This account was added by a newer version of MailCraft. This version keeps it as it is and doesn't send or receive with it: use the newer version for that, and to change its settings."
-msgstr "このアカウントは新しいバージョンの MailCraft で追加されました。このバージョンでは現状のまま保持し、送受信は行いません。送受信と設定の変更には新しいバージョンを使用してください。"
+msgid "This account was added by a newer version of Koja Mail. This version keeps it as it is and doesn't send or receive with it: use the newer version for that, and to change its settings."
+msgstr "このアカウントは新しいバージョンの Koja Mail で追加されました。このバージョンでは現状のまま保持し、送受信は行いません。送受信と設定の変更には新しいバージョンを使用してください。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -22450,8 +22427,8 @@ msgstr "このアカウントは Google サインインが開いている間に�
 #. what a command says
 #: crates/engine/src/cmd/folder.rs
 #, fuzzy
-msgid "This account's Favorites come from Outlook and are changed there (File › Options can show the ones kept in MailCraft instead)"
-msgstr "このアカウントのお気に入りは Outlook から取得され、Outlook で変更します (ファイル › オプションで、MailCraft に保存されているものを代わりに表示することもできます)"
+msgid "This account's Favorites come from Outlook and are changed there (File › Options can show the ones kept in Koja Mail instead)"
+msgstr "このアカウントのお気に入りは Outlook から取得され、Outlook で変更します (ファイル › オプションで、Koja Mail に保存されているものを代わりに表示することもできます)"
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -22624,8 +22601,8 @@ msgstr "この分類項目は、サーバーで管理されている予定表の
 #. what a command says
 #: crates/engine/src/private_keys.rs
 #, fuzzy
-msgid "This certificate's key is of a kind MailCraft doesn't use: only ECDSA on P-256 or P-384 is imported here."
-msgstr "この証明書の鍵は MailCraft が使用しない種類です。ここでインポートできるのは P-256 または P-384 の ECDSA のみです。"
+msgid "This certificate's key is of a kind Koja Mail doesn't use: only ECDSA on P-256 or P-384 is imported here."
+msgstr "この証明書の鍵は Koja Mail が使用しない種類です。ここでインポートできるのは P-256 または P-384 の ECDSA のみです。"
 
 #. interface
 #: crates/ui-egui/src/people_view.rs
@@ -22672,14 +22649,14 @@ msgstr "この連絡先フォルダーは読み取り専用のため、この連
 #. interface
 #: crates/ui-egui/src/updates.rs
 #, fuzzy
-msgid "This copy of MailCraft doesn't update itself."
-msgstr "この MailCraft は自動更新されません。"
+msgid "This copy of Koja Mail doesn't update itself."
+msgstr "この Koja Mail は自動更新されません。"
 
 #. interface
 #: crates/ui-egui/src/attachment_open.rs
 #, fuzzy
-msgid "This copy of MailCraft runs in a Flatpak sandbox, where it can't make sure that a file of this kind opens with the right program. Save it with Save As and open it yourself."
-msgstr "この MailCraft は Flatpak サンドボックス内で実行されているため、この種のファイルが正しいプログラムで開かれることを保証できません。名前を付けて保存で保存してから、ご自身で開いてください。"
+msgid "This copy of Koja Mail runs in a Flatpak sandbox, where it can't make sure that a file of this kind opens with the right program. Save it with Save As and open it yourself."
+msgstr "この Koja Mail は Flatpak サンドボックス内で実行されているため、この種のファイルが正しいプログラムで開かれることを保証できません。名前を付けて保存で保存してから、ご自身で開いてください。"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -22841,14 +22818,14 @@ msgstr "これは {day}の回のみについてです。"
 #. what a command says
 #: crates/engine/src/private_keys.rs
 #, fuzzy
-msgid "This is an RSA certificate, which MailCraft doesn't use by itself on this system: put it on a smartcard or token (PKCS#11), where MailCraft finds it."
-msgstr "これは RSA 証明書で、MailCraft はこのシステムでは単独で使用しません。スマート カードまたはトークン (PKCS#11) に格納してください。MailCraft がそこから見つけます。"
+msgid "This is an RSA certificate, which Koja Mail doesn't use by itself on this system: put it on a smartcard or token (PKCS#11), where Koja Mail finds it."
+msgstr "これは RSA 証明書で、Koja Mail はこのシステムでは単独で使用しません。スマート カードまたはトークン (PKCS#11) に格納してください。Koja Mail がそこから見つけます。"
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
 #, fuzzy
-msgid "This is an RSA key, which MailCraft doesn't use by itself: keep it in GnuPG, whose agent MailCraft signs with, and leave it out of here."
-msgstr "これは RSA 鍵で、MailCraft は単独では使用しません。MailCraft が署名に使う GnuPG の agent で管理し、ここには入れないでください。"
+msgid "This is an RSA key, which Koja Mail doesn't use by itself: keep it in GnuPG, whose agent Koja Mail signs with, and leave it out of here."
+msgstr "これは RSA 鍵で、Koja Mail は単独では使用しません。Koja Mail が署名に使う GnuPG の agent で管理し、ここには入れないでください。"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
@@ -22907,14 +22884,14 @@ msgstr "この鍵では電子署名を作成できません。署名が許可さ
 #. what a command says
 #: crates/engine/src/private_keys.rs
 #, fuzzy
-msgid "This key has no passphrase, so MailCraft doesn't keep it. Add one in GnuPG (gpg --edit-key <key>, then passwd) and import it again."
-msgstr "この鍵にはパスフレーズがないため、MailCraft は保存しません。GnuPG で追加し (gpg --edit-key <key> を実行して passwd)、もう一度インポートしてください。"
+msgid "This key has no passphrase, so Koja Mail doesn't keep it. Add one in GnuPG (gpg --edit-key <key>, then passwd) and import it again."
+msgstr "この鍵にはパスフレーズがないため、Koja Mail は保存しません。GnuPG で追加し (gpg --edit-key <key> を実行して passwd)、もう一度インポートしてください。"
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
 #, fuzzy
-msgid "This key signs with an algorithm MailCraft doesn't use: only Ed25519 and ECDSA keys are imported here."
-msgstr "この鍵は MailCraft が使用しないアルゴリズムで署名します。ここでインポートできるのは Ed25519 と ECDSA の鍵のみです。"
+msgid "This key signs with an algorithm Koja Mail doesn't use: only Ed25519 and ECDSA keys are imported here."
+msgstr "この鍵は Koja Mail が使用しないアルゴリズムで署名します。ここでインポートできるのは Ed25519 と ECDSA の鍵のみです。"
 
 #. what a command says
 #: crates/mobile/src/sync.rs
@@ -23099,9 +23076,9 @@ msgstr "このメッセージには差出人に関する警告があります。
 #. interface
 #: crates/ui-egui/src/send_warnings.rs
 #, fuzzy
-msgid "This message has more recipients than MailCraft checks: only the first one was looked at."
-msgid_plural "This message has more recipients than MailCraft checks: only the first {n} were looked at."
-msgstr[0] "このメッセージの宛先は MailCraft が確認できる数を超えているため、最初の {n} 件のみを確認しました。"
+msgid "This message has more recipients than Koja Mail checks: only the first one was looked at."
+msgid_plural "This message has more recipients than Koja Mail checks: only the first {n} were looked at."
+msgstr[0] "このメッセージの宛先は Koja Mail が確認できる数を超えているため、最初の {n} 件のみを確認しました。"
 
 #. interface
 #: crates/ui-egui/src/reading/view.rs
@@ -23136,8 +23113,8 @@ msgstr "このメッセージは送信時刻になっており、次の送受信
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
 #, fuzzy
-msgid "This message is encrypted in a way MailCraft can't open yet."
-msgstr "このメッセージは、MailCraft がまだ開けない方式で暗号化されています。"
+msgid "This message is encrypted in a way Koja Mail can't open yet."
+msgstr "このメッセージは、Koja Mail がまだ開けない方式で暗号化されています。"
 
 #. what a command says
 #: crates/engine/src/cmd/unsubscribe.rs
@@ -23166,8 +23143,8 @@ msgstr "このメッセージはまだこのコンピューターにありませ
 #. interface
 #: crates/ui-egui/src/reading/warnings.rs
 #, fuzzy
-msgid "This message lays itself out in more ways than MailCraft could check, so a link in one of them may go somewhere other than its text says."
-msgstr "このメッセージのレイアウトは MailCraft が確認できる範囲を超えているため、リンクが表示されているテキストとは別の場所に移動する可能性があります。"
+msgid "This message lays itself out in more ways than Koja Mail could check, so a link in one of them may go somewhere other than its text says."
+msgstr "このメッセージのレイアウトは Koja Mail が確認できる範囲を超えているため、リンクが表示されているテキストとは別の場所に移動する可能性があります。"
 
 #. interface
 #: crates/ui-egui/src/reading/warnings.rs
@@ -23300,8 +23277,8 @@ msgstr "この画像はダウンロードされましたが、表示できませ
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
-msgid "This removes everything MailCraft keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
-msgstr "MailCraft がこのコンピューターに保存しているすべてを削除します。全アカウントのメール、添付ファイル、連絡先、予定表、設定、システムの資格情報ストアに記憶されたサインイン、ダウンロードした画像、開いた添付ファイル、ログが対象です。"
+msgid "This removes everything Koja Mail keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
+msgstr "Koja Mail がこのコンピューターに保存しているすべてを削除します。全アカウントのメール、添付ファイル、連絡先、予定表、設定、システムの資格情報ストアに記憶されたサインイン、ダウンロードした画像、開いた添付ファイル、ログが対象です。"
 
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
@@ -23318,8 +23295,8 @@ msgstr "このレポートは長すぎて送信できません。書いた内容
 #. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
-msgid "This rule can't be kept on the server: {why}. It runs on this computer, while MailCraft is open."
-msgstr "このルールはサーバーに保存できません: {why}。MailCraft が開いている間、このコンピューター上で実行されます。"
+msgid "This rule can't be kept on the server: {why}. It runs on this computer, while Koja Mail is open."
+msgstr "このルールはサーバーに保存できません: {why}。Koja Mail が開いている間、このコンピューター上で実行されます。"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar.rs
@@ -23348,14 +23325,14 @@ msgstr "この署名には画像または独自のレイアウトがあります
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
 #, fuzzy
-msgid "This sync needs about {needed}. This phone has {free} free, and MailCraft keeps some room for the phone to go on working. Sync anyway?"
-msgstr "この同期には約{needed}が必要です。このスマートフォンの空き容量は{free}で、MailCraft はスマートフォンが動作し続けるための余裕を残します。それでも同期しますか?"
+msgid "This sync needs about {needed}. This phone has {free} free, and Koja Mail keeps some room for the phone to go on working. Sync anyway?"
+msgstr "この同期には約{needed}が必要です。このスマートフォンの空き容量は{free}で、Koja Mail はスマートフォンが動作し続けるための余裕を残します。それでも同期しますか?"
 
 #. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
-msgid "This system has no place MailCraft knows for S/MIME certificates with a private key."
-msgstr "このシステムには、秘密鍵付きの S/MIME 証明書について MailCraft が把握している保存場所がありません。"
+msgid "This system has no place Koja Mail knows for S/MIME certificates with a private key."
+msgstr "このシステムには、秘密鍵付きの S/MIME 証明書について Koja Mail が把握している保存場所がありません。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskDraft.kt
@@ -23366,8 +23343,8 @@ msgstr "このタスクを読み取れませんでした。"
 #. interface
 #: crates/ui-egui/src/address_book.rs
 #, fuzzy
-msgid "This version of MailCraft can't search an address list"
-msgstr "このバージョンの MailCraft はアドレス一覧を検索できません"
+msgid "This version of Koja Mail can't search an address list"
+msgstr "このバージョンの Koja Mail はアドレス一覧を検索できません"
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
@@ -23531,11 +23508,11 @@ msgstr "別の Google アドレスを追加するには、戻ってアカウン�
 #: crates/ui-egui/src/server_sync.rs
 #, fuzzy
 msgid ""
-"To keep the automatic replies of {address} in step with Outlook, MailCraft needs your permission to change your mailbox settings. Microsoft's page opens in your browser to ask you, once.\n"
+"To keep the automatic replies of {address} in step with Outlook, Koja Mail needs your permission to change your mailbox settings. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Until you allow it, your automatic replies aren't changed."
 msgstr ""
-"{address}の自動応答を Outlook と同期するため、MailCraft にはメールボックスの設定を変更する許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
+"{address}の自動応答を Outlook と同期するため、Koja Mail にはメールボックスの設定を変更する許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
 "\n"
 "許可するまで、自動応答は変更されません。"
 
@@ -23543,11 +23520,11 @@ msgstr ""
 #: crates/ui-egui/src/server_sync.rs
 #, fuzzy
 msgid ""
-"To keep the rules, automatic replies and categories of {address} in step with Outlook, MailCraft needs your permission to change your mailbox settings. Microsoft's page opens in your browser to ask you, once.\n"
+"To keep the rules, automatic replies and categories of {address} in step with Outlook, Koja Mail needs your permission to change your mailbox settings. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Until you allow it, rules stay on this computer and nothing of them is sent to Microsoft, your automatic replies aren't changed, and the categories of this mailbox can't be changed here."
 msgstr ""
-"{address}のルール、自動応答、分類項目を Outlook と同期するため、MailCraft にはメールボックスの設定を変更する許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
+"{address}のルール、自動応答、分類項目を Outlook と同期するため、Koja Mail にはメールボックスの設定を変更する許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
 "\n"
 "許可するまで、ルールはこのコンピューターに保存されたままで Microsoft には送信されず、自動応答は変更されず、このメールボックスの分類項目はここでは変更できません。"
 
@@ -23555,11 +23532,11 @@ msgstr ""
 #: crates/ui-egui/src/server_sync.rs
 #, fuzzy
 msgid ""
-"To keep the tasks and automatic replies of {address} in step with Outlook, MailCraft needs your permission to change your To Do lists and your mailbox settings. Microsoft's page opens in your browser to ask you, once.\n"
+"To keep the tasks and automatic replies of {address} in step with Outlook, Koja Mail needs your permission to change your To Do lists and your mailbox settings. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Until you allow it, tasks stay on this computer and nothing of them is sent to Microsoft, and your automatic replies aren't changed."
 msgstr ""
-"{address}のタスクと自動応答を Outlook と同期するため、MailCraft には To Do リストとメールボックスの設定を変更する許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
+"{address}のタスクと自動応答を Outlook と同期するため、Koja Mail には To Do リストとメールボックスの設定を変更する許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
 "\n"
 "許可するまで、タスクはこのコンピューターに保存されたままで Microsoft には送信されず、自動応答は変更されません。"
 
@@ -23567,11 +23544,11 @@ msgstr ""
 #: crates/ui-egui/src/server_sync.rs
 #, fuzzy
 msgid ""
-"To keep the tasks of {address} in step with Microsoft To Do, MailCraft needs your permission to read and change your To Do lists and tasks. Microsoft's page opens in your browser to ask you, once.\n"
+"To keep the tasks of {address} in step with Microsoft To Do, Koja Mail needs your permission to read and change your To Do lists and tasks. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Until you allow it, tasks stay on this computer and nothing of them is sent to Microsoft."
 msgstr ""
-"{address}のタスクを Microsoft To Do と同期するため、MailCraft には To Do リストとタスクの読み取りと変更の許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
+"{address}のタスクを Microsoft To Do と同期するため、Koja Mail には To Do リストとタスクの読み取りと変更の許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
 "\n"
 "許可するまで、タスクはこのコンピューターに保存されたままで、Microsoft には送信されません。"
 
@@ -23579,11 +23556,11 @@ msgstr ""
 #: crates/ui-egui/src/server_sync.rs
 #, fuzzy
 msgid ""
-"To keep the tasks, rules, automatic replies and categories of {address} in step with Outlook, MailCraft needs your permission to change your To Do lists and your mailbox settings. Microsoft's page opens in your browser to ask you, once.\n"
+"To keep the tasks, rules, automatic replies and categories of {address} in step with Outlook, Koja Mail needs your permission to change your To Do lists and your mailbox settings. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Until you allow it, tasks and rules stay on this computer and nothing of them is sent to Microsoft, your automatic replies aren't changed, and the categories of this mailbox can't be changed here."
 msgstr ""
-"{address}のタスク、ルール、自動応答、分類項目を Outlook と同期するため、MailCraft には To Do リストとメールボックスの設定を変更する許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
+"{address}のタスク、ルール、自動応答、分類項目を Outlook と同期するため、Koja Mail には To Do リストとメールボックスの設定を変更する許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
 "\n"
 "許可するまで、タスクとルールはこのコンピューターに保存されたままで Microsoft には送信されず、自動応答は変更されず、このメールボックスの分類項目はここでは変更できません。"
 
@@ -23596,18 +23573,18 @@ msgstr "自分宛て"
 #. interface
 #: crates/ui-egui/src/attachment_open.rs
 #, fuzzy
-msgid "To open an attachment, MailCraft first asks the desktop what kind of file it is, and neither gio (from GLib) nor kmimetypefinder (from KDE) is installed. Install one of them, or save the attachment with Save As."
-msgstr "添付ファイルを開くには、MailCraft がまずデスクトップ環境にファイルの種類を問い合わせる必要がありますが、gio (GLib に付属) も kmimetypefinder (KDE に付属) もインストールされていません。どちらかをインストールするか、名前を付けて保存で添付ファイルを保存してください。"
+msgid "To open an attachment, Koja Mail first asks the desktop what kind of file it is, and neither gio (from GLib) nor kmimetypefinder (from KDE) is installed. Install one of them, or save the attachment with Save As."
+msgstr "添付ファイルを開くには、Koja Mail がまずデスクトップ環境にファイルの種類を問い合わせる必要がありますが、gio (GLib に付属) も kmimetypefinder (KDE に付属) もインストールされていません。どちらかをインストールするか、名前を付けて保存で添付ファイルを保存してください。"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 #, fuzzy
 msgid ""
-"To read and send from the shared mailboxes you open with {address}, and to show the calendars shared with you, MailCraft needs your permission. Microsoft's page opens in your browser to ask you, once, for everything MailCraft uses that you haven't allowed yet.\n"
+"To read and send from the shared mailboxes you open with {address}, and to show the calendars shared with you, Koja Mail needs your permission. Microsoft's page opens in your browser to ask you, once, for everything Koja Mail uses that you haven't allowed yet.\n"
 "\n"
 "Until you allow it, nothing of those mailboxes and calendars is read, mail and meeting answers from a shared mailbox wait on this computer, and nothing is sent from your own address in their place."
 msgstr ""
-"{address}で開く共有メールボックスの読み取りと送信、および自分に共有された予定表の表示には、MailCraft の許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開き、MailCraft が使うもののうちまだ許可していないものすべてについて尋ねます。\n"
+"{address}で開く共有メールボックスの読み取りと送信、および自分に共有された予定表の表示には、Koja Mail の許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開き、Koja Mail が使うもののうちまだ許可していないものすべてについて尋ねます。\n"
 "\n"
 "許可するまで、これらのメールボックスと予定表は読み取られず、共有メールボックスからのメールや会議への返答はこのコンピューターで待機し、代わりに自分のアドレスから送信されることもありません。"
 
@@ -23884,14 +23861,14 @@ msgstr "実行したい操作を入力してください"
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
-msgid "Type your address. MailCraft finds your mail servers and how you sign in."
-msgstr "アドレスを入力してください。MailCraft がメール サーバーとサインイン方法を見つけます。"
+msgid "Type your address. Koja Mail finds your mail servers and how you sign in."
+msgstr "アドレスを入力してください。Koja Mail がメール サーバーとサインイン方法を見つけます。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
-msgid "Type your e-mail address and MailCraft finds the rest: Microsoft 365, Outlook.com, Google and other providers, or a mailbox on this device only"
-msgstr "メール アドレスを入力すると、残りは MailCraft が見つけます: Microsoft 365、Outlook.com、Google などのプロバイダー、またはこのデバイス上のみのメールボックス"
+msgid "Type your e-mail address and Koja Mail finds the rest: Microsoft 365, Outlook.com, Google and other providers, or a mailbox on this device only"
+msgstr "メール アドレスを入力すると、残りは Koja Mail が見つけます: Microsoft 365、Outlook.com、Google などのプロバイダー、またはこのデバイス上のみのメールボックス"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -24246,8 +24223,8 @@ msgstr "システム設定を使用"
 #. interface
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
-msgid "Use system setting follows Animation effects in Windows' settings. Where MailCraft can't read the system's setting yet, animations play until you choose Never play."
-msgstr "「システム設定を使用」は、Windows の設定の「アニメーション効果」に従います。MailCraft がシステムの設定をまだ読み取れない場合は、「再生しない」を選ぶまでアニメーションが再生されます。"
+msgid "Use system setting follows Animation effects in Windows' settings. Where Koja Mail can't read the system's setting yet, animations play until you choose Never play."
+msgstr "「システム設定を使用」は、Windows の設定の「アニメーション効果」に従います。Koja Mail がシステムの設定をまだ読み取れない場合は、「再生しない」を選ぶまでアニメーションが再生されます。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -24426,8 +24403,8 @@ msgstr "待機中"
 #. interface
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
-msgid "Waiting for MailCraft's Google registration"
-msgstr "MailCraft の Google への登録を待っています"
+msgid "Waiting for Koja Mail's Google registration"
+msgstr "Koja Mail の Google への登録を待っています"
 
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
@@ -24504,8 +24481,8 @@ msgstr "週の開始日"
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
 #, fuzzy
-msgid "What MailCraft sends, and to whom"
-msgstr "MailCraft が送信する内容と送信先"
+msgid "What Koja Mail sends, and to whom"
+msgstr "Koja Mail が送信する内容と送信先"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
@@ -24564,8 +24541,8 @@ msgstr "構成要素"
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
 #, fuzzy
-msgid "What it opens to is larger than MailCraft keeps open at once."
-msgstr "開いた内容が、MailCraft が一度に開いたままにできるサイズを超えています。"
+msgid "What it opens to is larger than Koja Mail keeps open at once."
+msgstr "開いた内容が、Koja Mail が一度に開いたままにできるサイズを超えています。"
 
 #. interface
 #: crates/ui-egui/src/sync_panel.rs
@@ -24582,8 +24559,8 @@ msgstr "招待した相手に何を求めるかは、開催者が決めます。
 #. command label
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
-msgid "What to Do When Your Organisation Has to Approve MailCraft"
-msgstr "組織による MailCraft の承認が必要な場合の対処"
+msgid "What to Do When Your Organisation Has to Approve Koja Mail"
+msgstr "組織による Koja Mail の承認が必要な場合の対処"
 
 #. android, interface, name
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt crates/engine/src/sync_driver/favorites.rs crates/ui-egui/src/account_setup/help.rs
@@ -24686,8 +24663,8 @@ msgstr "日時"
 #. interface
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
-msgid "When MailCraft starts, show"
-msgstr "MailCraft の起動時に表示する画面"
+msgid "When Koja Mail starts, show"
+msgstr "Koja Mail の起動時に表示する画面"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt
@@ -24734,8 +24711,8 @@ msgstr "{account} の予定表と連絡先の保存場所"
 #. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
-msgid "Where the card says the key is: MailCraft doesn't fetch it."
-msgstr "カードに鍵の場所が記載されていても、MailCraft は鍵を取得しません。"
+msgid "Where the card says the key is: Koja Mail doesn't fetch it."
+msgstr "カードに鍵の場所が記載されていても、Koja Mail は鍵を取得しません。"
 
 #. interface
 #: crates/ui-egui/src/merge_contacts.rs
@@ -24758,8 +24735,8 @@ msgstr "オンラインで開催するかどうかは、開催者が決めます
 #. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
-msgid "Which keys your GnuPG trusts fully, last read: {when}. It is read again when MailCraft comes back to the front, and by Refresh."
-msgstr "GnuPG が完全に信頼する鍵 (最終読み取り: {when})。MailCraft が前面に戻ったときと、「再読み込み」で再度読み取ります。"
+msgid "Which keys your GnuPG trusts fully, last read: {when}. It is read again when Koja Mail comes back to the front, and by Refresh."
+msgstr "GnuPG が完全に信頼する鍵 (最終読み取り: {when})。Koja Mail が前面に戻ったときと、「再読み込み」で再度読み取ります。"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -24800,20 +24777,20 @@ msgstr "Windows の証明書ストア"
 #. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
-msgid "Windows keeps the certificate and its private key in your certificate store, and asks you before MailCraft uses it."
-msgstr "Windows は証明書と秘密鍵を証明書ストアに保管し、MailCraft が使用する前に確認を求めます。"
+msgid "Windows keeps the certificate and its private key in your certificate store, and asks you before Koja Mail uses it."
+msgstr "Windows は証明書と秘密鍵を証明書ストアに保管し、Koja Mail が使用する前に確認を求めます。"
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs
 #, fuzzy
-msgid "With this off, nothing about pictures from the web is written to this computer's disk. They are held in memory only while MailCraft runs, and dropped when the window is hidden or you clear pictures. A picture is then downloaded again when it is next needed, so its server may see more openings. Pictures already kept stay until you clear them."
-msgstr "オフにすると、Web の画像はこのコンピューターのディスクに一切書き込まれません。MailCraft の実行中だけメモリに保持され、ウィンドウが非表示になるか画像を消去すると破棄されます。その後、画像は次に必要になったときに再ダウンロードされるため、そのサーバーにはより多くの開封が見える場合があります。すでに保存された画像は、消去するまで残ります。"
+msgid "With this off, nothing about pictures from the web is written to this computer's disk. They are held in memory only while Koja Mail runs, and dropped when the window is hidden or you clear pictures. A picture is then downloaded again when it is next needed, so its server may see more openings. Pictures already kept stay until you clear them."
+msgstr "オフにすると、Web の画像はこのコンピューターのディスクに一切書き込まれません。Koja Mail の実行中だけメモリに保持され、ウィンドウが非表示になるか画像を消去すると破棄されます。その後、画像は次に必要になったときに再ダウンロードされるため、そのサーバーにはより多くの開封が見える場合があります。すでに保存された画像は、消去するまで残ります。"
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
-msgid "Without this, the calendar uses the working hours your Microsoft 365 mailbox has, once MailCraft may read them. The ones above are used until then."
-msgstr "この設定がない場合、予定表では、MailCraft が読み取りを許可され次第、Microsoft 365 のメールボックスの稼働時間が使用されます。それまでは上記の設定が使用されます。"
+msgid "Without this, the calendar uses the working hours your Microsoft 365 mailbox has, once Koja Mail may read them. The ones above are used until then."
+msgstr "この設定がない場合、予定表では、Koja Mail が読み取りを許可され次第、Microsoft 365 のメールボックスの稼働時間が使用されます。それまでは上記の設定が使用されます。"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -25114,8 +25091,8 @@ msgstr "この鍵を検証済みとしてマークしました。"
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
-msgid "You may be asked to sign in with Microsoft again, to let MailCraft read and change your mail there."
-msgstr "Microsoft のメールの読み取りと変更を MailCraft に許可するため、Microsoft への再サインインを求められる場合があります。"
+msgid "You may be asked to sign in with Microsoft again, to let Koja Mail read and change your mail there."
+msgstr "Microsoft のメールの読み取りと変更を Koja Mail に許可するため、Microsoft への再サインインを求められる場合があります。"
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs.rs
@@ -25216,8 +25193,8 @@ msgstr "ドメインの DNS に問い合わせできませんでした。ネッ�
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 #, fuzzy
-msgid "Your domain's DNS names no server for automatic setup. MailCraft still tries the usual places for your address."
-msgstr "ドメインの DNS に、自動セットアップ用のサーバーが指定されていません。MailCraft は、アドレスに対して通常使われる場所を引き続き試します。"
+msgid "Your domain's DNS names no server for automatic setup. Koja Mail still tries the usual places for your address."
+msgstr "ドメインの DNS に、自動セットアップ用のサーバーが指定されていません。Koja Mail は、アドレスに対して通常使われる場所を引き続き試します。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -25240,8 +25217,8 @@ msgstr "ID プロバイダーのサインイン ページをブラウザーで�
 #. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
-msgid "Your keychain keeps the certificate and its private key, and macOS asks you before MailCraft uses it."
-msgstr "キーチェーンに証明書と秘密鍵が保管されており、MailCraft が使用する前に macOS が確認を求めます。"
+msgid "Your keychain keeps the certificate and its private key, and macOS asks you before Koja Mail uses it."
+msgstr "キーチェーンに証明書と秘密鍵が保管されており、Koja Mail が使用する前に macOS が確認を求めます。"
 
 #. what a command says
 #: crates/mobile/src/sync.rs
@@ -25270,8 +25247,8 @@ msgstr "メール サーバーがこのメッセージの送信元を確認し�
 #. interface
 #: crates/ui-egui/src/reading/remote.rs
 #, fuzzy
-msgid "Your mail server didn't confirm that this message came from {sender}, so MailCraft won't remember them: a sender's address can be faked."
-msgstr "メール サーバーでこのメッセージが{sender}から届いたことを確認できなかったため、MailCraft は差出人を記憶しません。差出人のアドレスは偽装される場合があります。"
+msgid "Your mail server didn't confirm that this message came from {sender}, so Koja Mail won't remember them: a sender's address can be faked."
+msgstr "メール サーバーでこのメッセージが{sender}から届いたことを確認できなかったため、Koja Mail は差出人を記憶しません。差出人のアドレスは偽装される場合があります。"
 
 #. what a command says
 #: crates/engine/src/cmd/unsubscribe.rs
@@ -25324,56 +25301,56 @@ msgstr "組織で、このアカウントに Exchange Web Services が許可さ�
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
-msgid "Your organisation doesn't let MailCraft change your automatic replies. Ask your administrator."
-msgstr "組織で、MailCraft による自動応答の変更が許可されていません。管理者に問い合わせてください。"
+msgid "Your organisation doesn't let Koja Mail change your automatic replies. Ask your administrator."
+msgstr "組織で、Koja Mail による自動応答の変更が許可されていません。管理者に問い合わせてください。"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 #, fuzzy
-msgid "Your organisation doesn't let MailCraft keep this mailbox in step with Outlook"
-msgstr "組織で、MailCraft がこのメールボックスを Outlook と同期することが許可されていません"
+msgid "Your organisation doesn't let Koja Mail keep this mailbox in step with Outlook"
+msgstr "組織で、Koja Mail がこのメールボックスを Outlook と同期することが許可されていません"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs crates/ui-egui/src/shared_permission.rs
 #, fuzzy
-msgid "Your organisation doesn't let MailCraft read shared mailboxes and the calendars shared with you"
-msgstr "組織で、MailCraft が共有メールボックスと共有された予定表を読み取ることが許可されていません"
+msgid "Your organisation doesn't let Koja Mail read shared mailboxes and the calendars shared with you"
+msgstr "組織で、Koja Mail が共有メールボックスと共有された予定表を読み取ることが許可されていません"
 
 #. interface
 #: crates/ui-egui/src/approval.rs
 #, fuzzy
-msgid "Your organisation has approved MailCraft"
-msgstr "組織が MailCraft を承認しました"
+msgid "Your organisation has approved Koja Mail"
+msgstr "組織が Koja Mail を承認しました"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 #, fuzzy
-msgid "Your organisation has approved MailCraft. Now sign in with your own account."
-msgstr "組織が MailCraft を承認しました。自分のアカウントでサインインしてください。"
+msgid "Your organisation has approved Koja Mail. Now sign in with your own account."
+msgstr "組織が Koja Mail を承認しました。自分のアカウントでサインインしてください。"
 
 #. what a command says
 #: crates/mobile/src/sync_api.rs
 #, fuzzy
-msgid "Your organisation has to approve MailCraft before you can sign in. Ask an administrator."
-msgstr "サインインするには、組織による MailCraft の承認が必要です。管理者に問い合わせてください。"
+msgid "Your organisation has to approve Koja Mail before you can sign in. Ask an administrator."
+msgstr "サインインするには、組織による Koja Mail の承認が必要です。管理者に問い合わせてください。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 #, fuzzy
-msgid "Your organisation has to approve MailCraft first"
-msgstr "先に組織による MailCraft の承認が必要です"
+msgid "Your organisation has to approve Koja Mail first"
+msgstr "先に組織による Koja Mail の承認が必要です"
 
 #. interface
 #: crates/ui-egui/src/nav.rs
 #, fuzzy
-msgid "Your organisation keeps this permission for its administrators to give. Once one of them has approved it, choose it again here. Until then the Favorites kept in MailCraft are shown."
-msgstr "このアクセス許可は、組織の管理者が付与するものです。管理者が承認したら、ここでもう一度選択してください。それまでは、MailCraft に保存されているお気に入りが表示されます。"
+msgid "Your organisation keeps this permission for its administrators to give. Once one of them has approved it, choose it again here. Until then the Favorites kept in Koja Mail are shown."
+msgstr "このアクセス許可は、組織の管理者が付与するものです。管理者が承認したら、ここでもう一度選択してください。それまでは、Koja Mail に保存されているお気に入りが表示されます。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 #, fuzzy
-msgid "Your organisation lets only an administrator approve a new program, and none has approved MailCraft yet. Nothing is wrong with your account or your password."
-msgstr "組織では、新しいプログラムの承認は管理者だけが行えます。まだ MailCraft を承認した管理者はいません。アカウントやパスワードに問題はありません。"
+msgid "Your organisation lets only an administrator approve a new program, and none has approved Koja Mail yet. Nothing is wrong with your account or your password."
+msgstr "組織では、新しいプログラムの承認は管理者だけが行えます。まだ Koja Mail を承認した管理者はいません。アカウントやパスワードに問題はありません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -25390,8 +25367,8 @@ msgstr "先に管理者の承認が必要です。管理者に問い合わせて
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 #, fuzzy
-msgid "Your organisation needs to approve MailCraft"
-msgstr "組織による MailCraft の承認が必要です"
+msgid "Your organisation needs to approve Koja Mail"
+msgstr "組織による Koja Mail の承認が必要です"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -25402,14 +25379,14 @@ msgstr "その場合、組織では新しいプログラムの承認は管理者
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 #, fuzzy
-msgid "Your organisation's administrator has to approve MailCraft keeping this mailbox in step with Outlook once: File › Info"
-msgstr "MailCraft がこのメールボックスを Outlook と同期するには、組織の管理者による承認が 1 回必要です: ファイル › 情報"
+msgid "Your organisation's administrator has to approve Koja Mail keeping this mailbox in step with Outlook once: File › Info"
+msgstr "Koja Mail がこのメールボックスを Outlook と同期するには、組織の管理者による承認が 1 回必要です: ファイル › 情報"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 #, fuzzy
-msgid "Your organisation's administrator has to approve MailCraft reading shared mailboxes and calendars once: File › Info"
-msgstr "MailCraft が共有メールボックスと予定表を読み取るには、組織の管理者による承認が 1 回必要です: ファイル › 情報"
+msgid "Your organisation's administrator has to approve Koja Mail reading shared mailboxes and calendars once: File › Info"
+msgstr "Koja Mail が共有メールボックスと予定表を読み取るには、組織の管理者による承認が 1 回必要です: ファイル › 情報"
 
 #. interface
 #: crates/ui-egui/src
@@ -25420,20 +25397,20 @@ msgstr "組織の管理者による承認が 1 回必要です"
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
 #, fuzzy
-msgid "Your organisation's rules (Conditional Access) don't allow MailCraft to sign you in on this phone. This is your organisation's policy, not a fault in MailCraft or in your phone. Ask the people who run your organisation's mail whether sign-in from this kind of app can be allowed."
-msgstr "組織のルール (条件付きアクセス) により、このスマートフォンでの MailCraft によるサインインは許可されていません。これは組織のポリシーであり、MailCraft やスマートフォンの不具合ではありません。この種のアプリからのサインインを許可できるか、組織のメールを管理している担当者に問い合わせてください。"
+msgid "Your organisation's rules (Conditional Access) don't allow Koja Mail to sign you in on this phone. This is your organisation's policy, not a fault in Koja Mail or in your phone. Ask the people who run your organisation's mail whether sign-in from this kind of app can be allowed."
+msgstr "組織のルール (条件付きアクセス) により、このスマートフォンでの Koja Mail によるサインインは許可されていません。これは組織のポリシーであり、Koja Mail やスマートフォンの不具合ではありません。この種のアプリからのサインインを許可できるか、組織のメールを管理している担当者に問い合わせてください。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
 #, fuzzy
-msgid "Your organisation's rules don't allow this for your account. This is your organisation's policy, not a fault in MailCraft."
-msgstr "組織のルールにより、このアカウントではこの操作は許可されていません。これは組織のポリシーであり、MailCraft の不具合ではありません。"
+msgid "Your organisation's rules don't allow this for your account. This is your organisation's policy, not a fault in Koja Mail."
+msgstr "組織のルールにより、このアカウントではこの操作は許可されていません。これは組織のポリシーであり、Koja Mail の不具合ではありません。"
 
 #. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
-msgid "Your own certificates and keys are used by MailCraft's desktop program: here Digital signatures are checked, and nothing is signed or decrypted."
-msgstr "自分の証明書と鍵は MailCraft のデスクトップ プログラムで使用されます。ここではデジタル署名の検証のみを行い、署名や復号は行いません。"
+msgid "Your own certificates and keys are used by Koja Mail's desktop program: here Digital signatures are checked, and nothing is signed or decrypted."
+msgstr "自分の証明書と鍵は Koja Mail のデスクトップ プログラムで使用されます。ここではデジタル署名の検証のみを行い、署名や復号は行いません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
@@ -25468,8 +25445,8 @@ msgstr "Z が上"
 #. what a command says
 #: crates/engine/src/cmd/zimbra_mail.rs
 #, fuzzy
-msgid "Zimbra accounts are being tested: start MailCraft with MAILCRAFT_ZIMBRA=1 to try them"
-msgstr "Zimbra アカウントはテスト中です。試すには MAILCRAFT_ZIMBRA=1 を指定して MailCraft を起動してください"
+msgid "Zimbra accounts are being tested: start Koja Mail with MAILCRAFT_ZIMBRA=1 to try them"
+msgstr "Zimbra アカウントはテスト中です。試すには MAILCRAFT_ZIMBRA=1 を指定して Koja Mail を起動してください"
 
 #. what a command says
 #: crates/engine/src/cmd/zimbra_mail.rs
@@ -25492,8 +25469,8 @@ msgstr "Zimbra {host} · まだ同期されていません。この部分はま�
 #. interface
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
-msgid "Zimbra {host} · not kept in step: Zimbra accounts are switched off (start MailCraft with MAILCRAFT_ZIMBRA=1 to try them)"
-msgstr "Zimbra {host} · 同期されていません。Zimbra アカウントはオフになっています (試すには MAILCRAFT_ZIMBRA=1 を指定して MailCraft を起動してください)"
+msgid "Zimbra {host} · not kept in step: Zimbra accounts are switched off (start Koja Mail with MAILCRAFT_ZIMBRA=1 to try them)"
+msgstr "Zimbra {host} · 同期されていません。Zimbra アカウントはオフになっています (試すには MAILCRAFT_ZIMBRA=1 を指定して Koja Mail を起動してください)"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -25618,8 +25595,8 @@ msgstr "JMAP アカウントのサーバーとアドレスは、メールが取�
 #. what a command says
 #: crates/engine/src/cmd/senders.rs
 #, fuzzy
-msgid "a Microsoft or Exchange account sends from other addresses only as its server allows, which MailCraft doesn't ask for yet"
-msgstr "Microsoft または Exchange のアカウントでは、サーバーが許可する場合に限り他のアドレスから送信できますが、MailCraft はまだその許可を問い合わせていません"
+msgid "a Microsoft or Exchange account sends from other addresses only as its server allows, which Koja Mail doesn't ask for yet"
+msgstr "Microsoft または Exchange のアカウントでは、サーバーが許可する場合に限り他のアドレスから送信できますが、Koja Mail はまだその許可を問い合わせていません"
 
 #. why a mail server couldn't be used
 #: crates/net/src/sync.rs
@@ -26306,8 +26283,8 @@ msgstr "サインインするにはユーザー名を入力してください"
 #. what a command says
 #: crates/model/src/oauth.rs
 #, fuzzy
-msgid "enter the client id registered for MailCraft at your identity provider"
-msgstr "ID プロバイダーで MailCraft 用に登録したクライアント ID を入力してください"
+msgid "enter the client id registered for Koja Mail at your identity provider"
+msgstr "ID プロバイダーで Koja Mail 用に登録したクライアント ID を入力してください"
 
 #. why a mail server couldn't be used
 #: crates/net/src/oauth/discovery.rs
@@ -26566,8 +26543,8 @@ msgstr "は消去対象のフォルダーの外にあります。そのままに
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
-msgid "is part of a mailbox you opened from outside MailCraft's own folder: it is yours and was not touched"
-msgstr "は MailCraft 自身のフォルダーの外から開いたメールボックスの一部です。ユーザーのものなので、手を加えていません"
+msgid "is part of a mailbox you opened from outside Koja Mail's own folder: it is yours and was not touched"
+msgstr "は Koja Mail 自身のフォルダーの外から開いたメールボックスの一部です。ユーザーのものなので、手を加えていません"
 
 #. why a command can't run
 #: crates/engine/src/gmail.rs
@@ -26578,8 +26555,8 @@ msgstr "このビルドでは無効になっています"
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 #, fuzzy
-msgid "isn't a folder MailCraft keeps its data in: left alone"
-msgstr "は MailCraft がデータを保存するフォルダーではありません。そのままにしました"
+msgid "isn't a folder Koja Mail keeps its data in: left alone"
+msgstr "は Koja Mail がデータを保存するフォルダーではありません。そのままにしました"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -27692,8 +27669,8 @@ msgstr "共有メールボックスは、Microsoft Graph で同期されてい�
 #. what a command says
 #: crates/model/src/mailbox.rs
 #, fuzzy
-msgid "shared mailboxes require a separate Microsoft sign-in in MailCraft"
-msgstr "共有メールボックスには、MailCraft での個別の Microsoft サインインが必要です"
+msgid "shared mailboxes require a separate Microsoft sign-in in Koja Mail"
+msgstr "共有メールボックスには、Koja Mail での個別の Microsoft サインインが必要です"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -27824,8 +27801,8 @@ msgstr "この .pst ファイルのパスワードではありません。何も
 #. interface
 #: crates/ui-egui/src
 #, fuzzy
-msgid "that mailbox is open in another MailCraft window; close it there first"
-msgstr "そのメールボックスは別の MailCraft ウィンドウで開かれています。先にそちらで閉じてください"
+msgid "that mailbox is open in another Koja Mail window; close it there first"
+msgstr "そのメールボックスは別の Koja Mail ウィンドウで開かれています。先にそちらで閉じてください"
 
 #. what a command says
 #: crates/engine/src/cmd/graph_send.rs
@@ -28160,8 +28137,8 @@ msgstr "ダウンロードが完了する前に停止しました"
 #. interface
 #: crates/ui-egui/src/encryption.rs
 #, fuzzy
-msgid "the draft is kept Encrypted on this computer, and can't be reopened to edit until MailCraft can decrypt"
-msgstr "下書きはこのコンピューター上に暗号化して保存されており、MailCraft が復号できるようになるまで編集のために開き直せません"
+msgid "the draft is kept Encrypted on this computer, and can't be reopened to edit until Koja Mail can decrypt"
+msgstr "下書きはこのコンピューター上に暗号化して保存されており、Koja Mail が復号できるようになるまで編集のために開き直せません"
 
 #. interface
 #: crates/ui-egui/src/encryption.rs
@@ -28172,8 +28149,8 @@ msgstr "下書きはこのコンピューター上だけに、書いたままの
 #. why a mail server couldn't be used
 #: crates/proto/src/line.rs
 #, fuzzy
-msgid "the encrypted connection was damaged on the way (this is usually antivirus or firewall software that scans mail connections: turn off its mail or SSL scanning for MailCraft, or ask the mail provider)"
-msgstr "暗号化された接続が途中で壊れました (多くの場合、メールの接続をスキャンするウイルス対策ソフトやファイアウォールが原因です。MailCraft についてはそのメールまたは SSL のスキャンをオフにするか、メール プロバイダーに問い合わせてください)"
+msgid "the encrypted connection was damaged on the way (this is usually antivirus or firewall software that scans mail connections: turn off its mail or SSL scanning for Koja Mail, or ask the mail provider)"
+msgstr "暗号化された接続が途中で壊れました (多くの場合、メールの接続をスキャンするウイルス対策ソフトやファイアウォールが原因です。Koja Mail についてはそのメールまたは SSL のスキャンをオフにするか、メール プロバイダーに問い合わせてください)"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/zones.rs crates/engine/src/print_views.rs
@@ -28418,8 +28395,8 @@ msgstr "ID プロバイダーの構成情報によると、このプロバイダ
 #. why a mail server couldn't be used
 #: crates/net/src/oauth/discovery.rs
 #, fuzzy
-msgid "the identity provider's description says it doesn't take the protected sign-in (PKCE with S256) MailCraft uses"
-msgstr "ID プロバイダーの構成情報によると、このプロバイダーは MailCraft が使う保護されたサインイン (PKCE と S256) に対応していません"
+msgid "the identity provider's description says it doesn't take the protected sign-in (PKCE with S256) Koja Mail uses"
+msgstr "ID プロバイダーの構成情報によると、このプロバイダーは Koja Mail が使う保護されたサインイン (PKCE と S256) に対応していません"
 
 #. what a command says
 #: crates/engine/src/import_pst.rs
@@ -28478,8 +28455,8 @@ msgstr "一覧にはすべてのアカウントのフォルダーが表示され
 #. why a mail server couldn't be used
 #: crates/proto/src/oauthbearer.rs
 #, fuzzy
-msgid "the mail server says the sign-in doesn't allow MailCraft to use the mail: sign in again, and allow all it asks for"
-msgstr "メール サーバーによると、このサインインでは MailCraft がメールを使用できません。もう一度サインインし、求められるすべてを許可してください"
+msgid "the mail server says the sign-in doesn't allow Koja Mail to use the mail: sign in again, and allow all it asks for"
+msgstr "メール サーバーによると、このサインインでは Koja Mail がメールを使用できません。もう一度サインインし、求められるすべてを許可してください"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/oauthbearer.rs
@@ -28784,8 +28761,8 @@ msgstr "サーバーが、送信されていないパスワードを受け付け
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
 #, fuzzy
-msgid "the server and MailCraft found no encryption in common; often the server offers only older encryption (CBC suites) that MailCraft doesn't use, and its administrator can turn on the AES-GCM suites"
-msgstr "サーバーと MailCraft に共通の暗号化方式がありませんでした。サーバーが MailCraft の使わない古い暗号化 (CBC スイート) しか提供していないことがよくあります。サーバーの管理者が AES-GCM スイートを有効にできます"
+msgid "the server and Koja Mail found no encryption in common; often the server offers only older encryption (CBC suites) that Koja Mail doesn't use, and its administrator can turn on the AES-GCM suites"
+msgstr "サーバーと Koja Mail に共通の暗号化方式がありませんでした。サーバーが Koja Mail の使わない古い暗号化 (CBC スイート) しか提供していないことがよくあります。サーバーの管理者が AES-GCM スイートを有効にできます"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/imap/idle.rs crates/proto/src/imap/mod.rs crates/proto/src/imap/status.rs
@@ -29018,8 +28995,8 @@ msgstr "サーバーにはアクセス トークンでサインインする方�
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
 #, fuzzy
-msgid "the server offers only older encryption (CBC suites) that MailCraft doesn't use; its administrator can turn on the AES-GCM suites"
-msgstr "サーバーが MailCraft の使わない古い暗号化 (CBC スイート) しか提供していません。サーバーの管理者が AES-GCM スイートを有効にできます"
+msgid "the server offers only older encryption (CBC suites) that Koja Mail doesn't use; its administrator can turn on the AES-GCM suites"
+msgstr "サーバーが Koja Mail の使わない古い暗号化 (CBC スイート) しか提供していません。サーバーの管理者が AES-GCM スイートを有効にできます"
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
@@ -29096,14 +29073,14 @@ msgstr "サーバーが 1 つのコマンドに対して大きすぎる応答を
 #. why a mail server couldn't be used
 #: crates/proto/src/imap/mod.rs
 #, fuzzy
-msgid "the server sent {claimed} bytes in one piece, more than the {mb} MB MailCraft accepts"
-msgstr "サーバーが{claimed} バイトを 1 つのまとまりで送ってきました。MailCraft が受け付ける {mb} MB を超えています"
+msgid "the server sent {claimed} bytes in one piece, more than the {mb} MB Koja Mail accepts"
+msgstr "サーバーが{claimed} バイトを 1 つのまとまりで送ってきました。Koja Mail が受け付ける {mb} MB を超えています"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/line.rs
 #, fuzzy
-msgid "the server sent {n} bytes in one piece, more than MailCraft accepts"
-msgstr "サーバーが{n} バイトを 1 つのまとまりで送ってきました。MailCraft が受け付ける量を超えています"
+msgid "the server sent {n} bytes in one piece, more than Koja Mail accepts"
+msgstr "サーバーが{n} バイトを 1 つのまとまりで送ってきました。Koja Mail が受け付ける量を超えています"
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
@@ -29528,8 +29505,8 @@ msgstr "このアカウントのサインインは GNOME オンライン アカ�
 #. name
 #: crates/model/src/sync.rs
 #, fuzzy
-msgid "this address is a Microsoft 365 group's, and MailCraft can't open a group's mailbox yet"
-msgstr "このアドレスは Microsoft 365 グループのもので、MailCraft はまだグループのメールボックスを開けません"
+msgid "this address is a Microsoft 365 group's, and Koja Mail can't open a group's mailbox yet"
+msgstr "このアドレスは Microsoft 365 グループのもので、Koja Mail はまだグループのメールボックスを開けません"
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
@@ -29570,8 +29547,8 @@ msgstr "このダウンロードは{name}ではなく別のアカウントのも
 #. what a command says
 #: crates/engine/src/cmd/compose.rs
 #, fuzzy
-msgid "this draft is kept Encrypted to your own key, and opening a draft kept Encrypted to edit isn't possible in this version of MailCraft yet: what you wrote is safe here, and it can still be deleted"
-msgstr "この下書きはあなた自身の鍵で暗号化して保存されています。暗号化して保存された下書きを編集のために開くことは、このバージョンの MailCraft ではまだできません。書いた内容はここで安全に保たれており、下書きは削除できます"
+msgid "this draft is kept Encrypted to your own key, and opening a draft kept Encrypted to edit isn't possible in this version of Koja Mail yet: what you wrote is safe here, and it can still be deleted"
+msgstr "この下書きはあなた自身の鍵で暗号化して保存されています。暗号化して保存された下書きを編集のために開くことは、このバージョンの Koja Mail ではまだできません。書いた内容はここで安全に保たれており、下書きは削除できます"
 
 #. what a command says
 #: crates/engine/src/cmd/compose.rs
@@ -29678,8 +29655,8 @@ msgstr "このメッセージはダウンロードされていません。オン
 #. what a command says
 #: crates/engine/src/cmd/compose.rs crates/engine/src/cmd/graph_send.rs
 #, fuzzy
-msgid "this message was Encrypted when it was sent, and can't be sent again from here until MailCraft can decrypt"
-msgstr "このメッセージは送信時に暗号化されていたため、MailCraft が復号できるようになるまで、ここから再送信できません"
+msgid "this message was Encrypted when it was sent, and can't be sent again from here until Koja Mail can decrypt"
+msgstr "このメッセージは送信時に暗号化されていたため、Koja Mail が復号できるようになるまで、ここから再送信できません"
 
 #. what a command says
 #: crates/engine/src/cmd/dav_sync.rs
@@ -29690,8 +29667,8 @@ msgstr "この読み取りは、予定表サーバーの以前の設定で行わ
 #. what a command says
 #: crates/engine/src/cmd/rules.rs
 #, fuzzy
-msgid "this rule has parts the server knows but MailCraft doesn't: it can be switched on or off, moved or deleted only"
-msgstr "このルールにはサーバーが認識しているが MailCraft が認識していない部分があります。オン/オフの切り替え、移動、削除のみ可能です"
+msgid "this rule has parts the server knows but Koja Mail doesn't: it can be switched on or off, moved or deleted only"
+msgstr "このルールにはサーバーが認識しているが Koja Mail が認識していない部分があります。オン/オフの切り替え、移動、削除のみ可能です"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar/selection.rs
@@ -29862,15 +29839,15 @@ msgstr "検索中はすべてのグループが全体表示されます"
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
 msgctxt "why automatic replies weren't changed"
-msgid "MailCraft needs your permission first (File › Info › Ask again)."
-msgstr "先に MailCraft に許可が必要です (ファイル › 情報 › アクセス許可を求める)。"
+msgid "Koja Mail needs your permission first (File › Info › Ask again)."
+msgstr "先に Koja Mail に許可が必要です (ファイル › 情報 › アクセス許可を求める)。"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
 msgctxt "why automatic replies weren't changed"
-msgid "MailCraft wasn't allowed to change them."
-msgstr "MailCraft は変更を許可されていませんでした。"
+msgid "Koja Mail wasn't allowed to change them."
+msgstr "Koja Mail は変更を許可されていませんでした。"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -29883,8 +29860,8 @@ msgstr "Microsoft がサインインを受け付けなくなりました。"
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
 msgctxt "why automatic replies weren't changed"
-msgid "sign in again to let MailCraft read them (File › Info)."
-msgstr "MailCraft が読み取れるよう、もう一度サインインしてください (ファイル › 情報)。"
+msgid "sign in again to let Koja Mail read them (File › Info)."
+msgstr "Koja Mail が読み取れるよう、もう一度サインインしてください (ファイル › 情報)。"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -29897,8 +29874,8 @@ msgstr "オフラインで作業しています。"
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
 msgctxt "why automatic replies weren't changed"
-msgid "your organisation doesn't let MailCraft change them."
-msgstr "組織の設定により、MailCraft は変更できません。"
+msgid "your organisation doesn't let Koja Mail change them."
+msgstr "組織の設定により、Koja Mail は変更できません。"
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
@@ -29911,15 +29888,15 @@ msgstr "このデスクトップでは通知サービスが応答しません。
 #: crates/ui-egui/src/alerts.rs
 #, fuzzy
 msgctxt "why desktop alerts can't be shown"
-msgid "this copy doesn't run from the MailCraft app."
-msgstr "このコピーは MailCraft アプリから実行されていません。"
+msgid "this copy doesn't run from the Koja Mail app."
+msgstr "このコピーは Koja Mail アプリから実行されていません。"
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
 #, fuzzy
 msgctxt "why desktop alerts can't be shown"
-msgid "this copy of MailCraft wasn't installed with its installer (.msi), so Windows doesn't know it."
-msgstr "この MailCraft はインストーラー (.msi) でインストールされていないため、Windows に認識されていません。"
+msgid "this copy of Koja Mail wasn't installed with its installer (.msi), so Windows doesn't know it."
+msgstr "この Koja Mail はインストーラー (.msi) でインストールされていないため、Windows に認識されていません。"
 
 #. interface
 #: crates/ui-egui/src/send_later.rs
@@ -30014,8 +29991,8 @@ msgstr "{account}を Microsoft Graph に切り替えられませんでした: {w
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
-msgid "{account} is switching to Microsoft Graph, but MailCraft can't reach its IMAP server to send what is waiting there first."
-msgstr "{account}を Microsoft Graph に切り替えようとしていますが、MailCraft が IMAP サーバーに接続できないため、そこで待機中のものを先に送信できません。"
+msgid "{account} is switching to Microsoft Graph, but Koja Mail can't reach its IMAP server to send what is waiting there first."
+msgstr "{account}を Microsoft Graph に切り替えようとしていますが、Koja Mail が IMAP サーバーに接続できないため、そこで待機中のものを先に送信できません。"
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
@@ -30081,14 +30058,14 @@ msgstr "{address}を開けませんでした: {error}"
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
 #, fuzzy
-msgid "{address} is a Microsoft 365 group, not a shared mailbox. MailCraft can't open a group's mailbox yet."
-msgstr "{address} は Microsoft 365 グループで、共有メールボックスではありません。MailCraft はまだグループのメールボックスを開けません。"
+msgid "{address} is a Microsoft 365 group, not a shared mailbox. Koja Mail can't open a group's mailbox yet."
+msgstr "{address} は Microsoft 365 グループで、共有メールボックスではありません。Koja Mail はまだグループのメールボックスを開けません。"
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs
 #, fuzzy
-msgid "{address} is a Microsoft 365 group. Its calendar opens once your organisation's administrator allows MailCraft to read groups (Group.Read.All); MailCraft keeps the address until then."
-msgstr "{address} は Microsoft 365 グループです。組織の管理者が MailCraft にグループの読み取り (Group.Read.All) を許可すると予定表が開きます。それまで MailCraft はアドレスを保持します。"
+msgid "{address} is a Microsoft 365 group. Its calendar opens once your organisation's administrator allows Koja Mail to read groups (Group.Read.All); Koja Mail keeps the address until then."
+msgstr "{address} は Microsoft 365 グループです。組織の管理者が Koja Mail にグループの読み取り (Group.Read.All) を許可すると予定表が開きます。それまで Koja Mail はアドレスを保持します。"
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs
@@ -30351,8 +30328,8 @@ msgstr "大きなメッセージ {large} 件は、開いたときにダウンロ
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
-msgid "{line} · MailCraft may change them"
-msgstr "{line} · MailCraft が変更する場合があります"
+msgid "{line} · Koja Mail may change them"
+msgstr "{line} · Koja Mail が変更する場合があります"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -30592,8 +30569,8 @@ msgstr "{name}はお知り合いの名前ですが、このメッセージは{re
 #. what a command says
 #: crates/engine/src/cmd/file.rs
 #, fuzzy
-msgid "{name} isn't a MailCraft mailbox"
-msgstr "{name}は MailCraft のメールボックスではありません"
+msgid "{name} isn't a Koja Mail mailbox"
+msgstr "{name}は Koja Mail のメールボックスではありません"
 
 #. what a command says
 #: crates/engine/src/cmd/graph_switch.rs
@@ -30760,8 +30737,8 @@ msgstr "{name}: メッセージ ファイルではありません"
 #. what a command says
 #: crates/engine/src/io.rs
 #, fuzzy
-msgid "{name}: not a message, calendar or contact file MailCraft reads"
-msgstr "{name}: メッセージ、予定表、連絡先のうち MailCraft が読み取れるファイルではありません"
+msgid "{name}: not a message, calendar or contact file Koja Mail reads"
+msgstr "{name}: メッセージ、予定表、連絡先のうち Koja Mail が読み取れるファイルではありません"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
@@ -31646,9 +31623,9 @@ msgstr[0] "{scope}での結果 {n} 件"
 #. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
-msgid "{n} rule deleted here is still on the server until MailCraft may change the server's rules (File › Info › Ask again)."
-msgid_plural "{n} rules deleted here are still on the server until MailCraft may change the server's rules (File › Info › Ask again)."
-msgstr[0] "MailCraft がサーバーのルールを変更できるようになる (ファイル › 情報 › アクセス許可を求める) まで、ここで削除したルール {n} 件はサーバーに残ります。"
+msgid "{n} rule deleted here is still on the server until Koja Mail may change the server's rules (File › Info › Ask again)."
+msgid_plural "{n} rules deleted here are still on the server until Koja Mail may change the server's rules (File › Info › Ask again)."
+msgstr[0] "Koja Mail がサーバーのルールを変更できるようになる (ファイル › 情報 › アクセス許可を求める) まで、ここで削除したルール {n} 件はサーバーに残ります。"
 
 #. interface
 #: crates/ui-egui/src/sync_panel.rs
@@ -31894,8 +31871,8 @@ msgstr "{said}。{left}{more}"
 #. interface
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
-msgid "{saving} · MailCraft closes when it is done"
-msgstr "{saving} · 完了すると MailCraft が閉じます"
+msgid "{saving} · Koja Mail closes when it is done"
+msgstr "{saving} · 完了すると Koja Mail が閉じます"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -31998,8 +31975,8 @@ msgstr "{what} ({already})"
 #. what a command says
 #: crates/engine/src/cmd/account.rs
 #, fuzzy
-msgid "{who} was added by a newer version of MailCraft, {then}"
-msgstr "{who}は、より新しいバージョンの MailCraft によって追加されました。{then}"
+msgid "{who} was added by a newer version of Koja Mail, {then}"
+msgstr "{who}は、より新しいバージョンの Koja Mail によって追加されました。{then}"
 
 #. interface
 #: crates/ui-egui/src/import_pst.rs
@@ -32010,8 +31987,8 @@ msgstr "{why} 取り込まれたものは残ります。残りは、もう一度
 #. interface
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
-msgid "{why}, so sign-ins aren't remembered: MailCraft asks again each time it starts."
-msgstr "{why}。そのため、サインインは記憶されません。MailCraft は起動のたびにもう一度確認します。"
+msgid "{why}, so sign-ins aren't remembered: Koja Mail asks again each time it starts."
+msgstr "{why}。そのため、サインインは記憶されません。Koja Mail は起動のたびにもう一度確認します。"
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
@@ -32123,8 +32100,28 @@ msgid "−Lines"
 msgstr "−行"
 
 #, fuzzy
-#~ msgid "Automatic replies are kept on the mail server, and MailCraft can set them only for accounts that sign in with Microsoft so far: IMAP has no standard way to set them (Sieve vacation replies may come later)"
-#~ msgstr "自動応答はメール サーバーに保存され、MailCraft で設定できるのは現時点では Microsoft でサインインするアカウントのみです。IMAP には自動応答を設定する標準の方法がありません (Sieve の休暇応答は今後対応する可能性があります)"
+#~ msgid "Made by UCS Labs"
+#~ msgstr "UCS Labs によって作成"
+
+#, fuzzy
+#~ msgid ""
+#~ "Report a\n"
+#~ "Problem"
+#~ msgstr ""
+#~ "問題を\n"
+#~ "報告"
+
+#, fuzzy
+#~ msgid "Tell Koja Mail's makers what went wrong, on GitHub or by email. You check the report and send it yourself."
+#~ msgstr "Koja Mail の開発者に、GitHub またはメールで問題を知らせます。レポートは確認してからご自身で送信します。"
+
+#, fuzzy
+#~ msgid "The UCS Labs name and logo are trademarks of UCS Care Group Limited; see TRADEMARKS.md."
+#~ msgstr "UCS Labs の名称とロゴは UCS Care Group Limited の商標です。TRADEMARKS.md を参照してください。"
+
+#, fuzzy
+#~ msgid "Automatic replies are kept on the mail server, and Koja Mail can set them only for accounts that sign in with Microsoft so far: IMAP has no standard way to set them (Sieve vacation replies may come later)"
+#~ msgstr "自動応答はメール サーバーに保存され、Koja Mail で設定できるのは現時点では Microsoft でサインインするアカウントのみです。IMAP には自動応答を設定する標準の方法がありません (Sieve の休暇応答は今後対応する可能性があります)"
 
 #, fuzzy
 #~ msgid "no Microsoft or Exchange server account keeps mail offline"
@@ -32151,8 +32148,8 @@ msgstr "−行"
 #~ msgstr "予定表を開きたい相手のメール アドレス"
 
 #, fuzzy
-#~ msgid "{address} is a Microsoft 365 group. MailCraft can't open a group's calendar yet."
-#~ msgstr "{address} は Microsoft 365 グループです。MailCraft はまだグループの予定表を開けません。"
+#~ msgid "{address} is a Microsoft 365 group. Koja Mail can't open a group's calendar yet."
+#~ msgstr "{address} は Microsoft 365 グループです。Koja Mail はまだグループの予定表を開けません。"
 
 #, fuzzy
 #~ msgid "Printing {n} page on {printer}. Only the first {n} page is printed: the rest is left out"
@@ -32191,8 +32188,8 @@ msgstr "−行"
 #~ msgstr "設定を変更できませんでした。"
 
 #, fuzzy
-#~ msgid "It is held in memory until MailCraft closes, and never saved. Send Again sends the message that waits for it."
-#~ msgstr "MailCraft を閉じるまでメモリに保持され、保存されることはありません。再送信で、これを待っているメッセージが送信されます。"
+#~ msgid "It is held in memory until Koja Mail closes, and never saved. Send Again sends the message that waits for it."
+#~ msgstr "Koja Mail を閉じるまでメモリに保持され、保存されることはありません。再送信で、これを待っているメッセージが送信されます。"
 
 #, fuzzy
 #~ msgid "The smartcard {token} needs its PIN to add a Digital signature."
@@ -32227,8 +32224,8 @@ msgstr "−行"
 #~ msgid "details is true or false"
 #~ msgstr "details は true または false です"
 
-#~ msgid "{address} is a Microsoft 365 group. Its calendar opens once your organisation's administrator allows MailCraft to read groups (Group.Read.All); it waits on your list until then."
-#~ msgstr "{address} は Microsoft 365 グループです。組織の管理者が MailCraft にグループの読み取り (Group.Read.All) を許可すると予定表が開きます。それまではリストで待機します。"
+#~ msgid "{address} is a Microsoft 365 group. Its calendar opens once your organisation's administrator allows Koja Mail to read groups (Group.Read.All); it waits on your list until then."
+#~ msgstr "{address} は Microsoft 365 グループです。組織の管理者が Koja Mail にグループの読み取り (Group.Read.All) を許可すると予定表が開きます。それまではリストで待機します。"
 
 #, fuzzy
 #~ msgid "Some messages couldn't be dragged out: those not downloaded whole, and any beyond the first 20. Save Message As takes those."

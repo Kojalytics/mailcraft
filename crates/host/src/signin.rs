@@ -236,7 +236,7 @@ pub fn page(
     why: Why,
     cancel: &AtomicBool,
 ) -> Page {
-    let Some(oauth) = client_oauth() else { return Page::Unable("this build of MailCraft has no Microsoft sign-in set up") };
+    let Some(oauth) = client_oauth() else { return Page::Unable("this build of Koja Mail has no Microsoft sign-in set up") };
     let Some(scheme) = redirect_scheme(platform) else { return Page::Unable("this phone can't take a sign-in back through the app's own address") };
     let no_browser = AtomicBool::new(false);
     // (No page opened means nothing will come back: the wait is over.)
@@ -282,10 +282,10 @@ pub fn page(
 /// Keep `refresh` as the account's sign-in in the platform's credential store.
 pub fn keep_refresh(platform: &dyn Platform, email: &str, refresh: &str) -> Result<(), &'static str> {
     if refresh.is_empty() {
-        return Err("Microsoft didn't let MailCraft stay signed in to this account");
+        return Err("Microsoft didn't let Koja Mail stay signed in to this account");
     }
     let Some(store) = platform.secrets() else { return Err("this phone has no secure store to keep your sign-in in") };
-    store.set(&microsoft_secret_key("refresh", email), refresh).map_err(|_| "MailCraft couldn't keep your sign-in in this phone's secure store")
+    store.set(&microsoft_secret_key("refresh", email), refresh).map_err(|_| "Koja Mail couldn't keep your sign-in in this phone's secure store")
 }
 
 /// The refresh token kept for the account at `email`, when there is one.

@@ -17,7 +17,7 @@ fn sum(bytes: &[u8]) -> [u8; 32] {
 
 #[test]
 fn the_installer_is_run_with_fixed_arguments() {
-    let run = msiexec(Path::new(r"C:\Users\a\AppData\Roaming\MailCraft\updates\mailcraft-0.5.0-windows-x64.msi"), Path::new(r"C:\x\install.log"));
+    let run = msiexec(Path::new(r"C:\Users\a\AppData\Roaming\Koja Mail\updates\mailcraft-0.5.0-windows-x64.msi"), Path::new(r"C:\x\install.log"));
     assert!(run.program.ends_with("msiexec.exe"));
     assert!(run.program.to_string_lossy().contains("System32"));
     let args: Vec<String> = run.args.iter().map(|a| a.to_string_lossy().into_owned()).collect();
@@ -25,7 +25,7 @@ fn the_installer_is_run_with_fixed_arguments() {
         args,
         [
             r"/i",
-            r"C:\Users\a\AppData\Roaming\MailCraft\updates\mailcraft-0.5.0-windows-x64.msi",
+            r"C:\Users\a\AppData\Roaming\Koja Mail\updates\mailcraft-0.5.0-windows-x64.msi",
             "/passive",
             "/norestart",
             "/log",
@@ -36,8 +36,8 @@ fn the_installer_is_run_with_fixed_arguments() {
     assert_eq!(attach.program, Path::new("/usr/bin/hdiutil"));
     assert_eq!(attach.args, ["attach", "-nobrowse", "-readonly", "-noautoopen", "-mountpoint", "/d/mount", "/d/m.dmg"]);
     assert_eq!(hdiutil_detach(Path::new("/d/mount")).args, ["detach", "/d/mount", "-force"]);
-    assert_eq!(codesign_verify(Path::new("/A/MailCraft.app")).args, ["--verify", "--deep", "--strict", "/A/MailCraft.app"]);
-    assert_eq!(open_app(Path::new("/A/MailCraft.app")).args, ["-n", "/A/MailCraft.app", "--args", AFTER_UPDATE]);
+    assert_eq!(codesign_verify(Path::new("/A/Koja Mail.app")).args, ["--verify", "--deep", "--strict", "/A/Koja Mail.app"]);
+    assert_eq!(open_app(Path::new("/A/Koja Mail.app")).args, ["-n", "/A/Koja Mail.app", "--args", AFTER_UPDATE]);
     assert_eq!(start_program(Path::new("/h/m.AppImage")).args, [AFTER_UPDATE]);
 }
 
@@ -229,7 +229,7 @@ fn the_disk_image_is_attached_from_a_checked_copy() {
     let dmg = folders.updates().join("mailcraft-0.5.0-macos-universal.dmg");
     fs::create_dir_all(folders.updates()).unwrap();
     fs::write(&dmg, b"the checked image").unwrap();
-    let app = dir.join("Applications").join("MailCraft.app");
+    let app = dir.join("Applications").join("Koja Mail.app");
     let mut asked = Vec::new();
     let got = install_mac_app_with(&folders, &app, &dmg, sum(b"the checked image"), "0.4.3", &mut |run| {
         let given = PathBuf::from(run.args.last().unwrap());
@@ -309,12 +309,12 @@ fn a_mac_app_is_swapped_by_renaming_and_the_old_one_kept() {
         fs::create_dir_all(root.join("Contents").join("Resources")).unwrap();
         std::os::unix::fs::symlink("../MacOS/mailcraft", root.join("Contents").join("Resources").join("link")).unwrap();
     };
-    let app = dir.join("Applications").join("MailCraft.app");
+    let app = dir.join("Applications").join("Koja Mail.app");
     make(&app, "old");
     let mount = dir.join("mount");
-    make(&mount.join("MailCraft.app"), "new");
+    make(&mount.join("Koja Mail.app"), "new");
     fs::create_dir_all(mount.join(".background")).unwrap();
-    assert_eq!(app_in(&mount), Some(mount.join("MailCraft.app")));
+    assert_eq!(app_in(&mount), Some(mount.join("Koja Mail.app")));
     assert_eq!(app_in(&dir.join("nothing")), None);
     let folders = Folders::new(dir.join("data"));
     // (Unsigned here: `codesign` is asked about neither, or isn't there.)
@@ -322,12 +322,12 @@ fn a_mac_app_is_swapped_by_renaming_and_the_old_one_kept() {
     assert_eq!(fs::read(app.join("Contents/MacOS/mailcraft")).unwrap(), b"new");
     assert_eq!(fs::read_link(app.join("Contents/Resources/link")).unwrap(), Path::new("../MacOS/mailcraft"));
     let kept = read_kept(&folders.previous()).unwrap();
-    assert_eq!((kept.version.as_str(), kept.file.as_str()), ("0.4.3", "MailCraft.app"));
-    assert_eq!(fs::read(folders.previous().join("MailCraft.app/Contents/MacOS/mailcraft")).unwrap(), b"old");
+    assert_eq!((kept.version.as_str(), kept.file.as_str()), ("0.4.3", "Koja Mail.app"));
+    assert_eq!(fs::read(folders.previous().join("Koja Mail.app/Contents/MacOS/mailcraft")).unwrap(), b"old");
     // The disk image is left as it was.
-    assert_eq!(fs::read(mount.join("MailCraft.app/Contents/MacOS/mailcraft")).unwrap(), b"new");
+    assert_eq!(fs::read(mount.join("Koja Mail.app/Contents/MacOS/mailcraft")).unwrap(), b"new");
     // Going back.
-    replace(&app, &folders.previous().join("MailCraft.app"), None, None, &mut |_| true).unwrap();
+    replace(&app, &folders.previous().join("Koja Mail.app"), None, None, &mut |_| true).unwrap();
     assert_eq!(fs::read(app.join("Contents/MacOS/mailcraft")).unwrap(), b"old");
     assert_eq!(fs::read_dir(app.parent().unwrap()).unwrap().count(), 1, "nothing left beside it");
     // What can't be put in place leaves the running app as it was.
@@ -381,21 +381,21 @@ fn a_keep_that_cant_be_written_still_replaces() {
         return;
     }
     let apps = dir.join("Applications");
-    let app = apps.join("MailCraft.app");
+    let app = apps.join("Koja Mail.app");
     make_app(&app, "old");
-    let new = dir.join("new").join("MailCraft.app");
+    let new = dir.join("new").join("Koja Mail.app");
     make_app(&new, "new");
     let locked = dir.join("previous");
     fs::create_dir_all(&locked).unwrap();
     chmod(&locked, 0o555);
-    let got = replace(&app, &new, Some(&locked.join("MailCraft.app")), None, &mut |_| true);
+    let got = replace(&app, &new, Some(&locked.join("Koja Mail.app")), None, &mut |_| true);
     chmod(&locked, 0o755);
     assert!(got.is_ok(), "{got:?}");
     assert_eq!(got.unwrap(), Replaced { kept: false });
     assert_eq!(fs::read(app.join("Contents/MacOS/mailcraft")).unwrap(), b"new");
     assert_eq!(hidden_in(&apps), Vec::<String>::new());
     // Where it can be kept, it is.
-    let keep = dir.join("kept").join("MailCraft.app");
+    let keep = dir.join("kept").join("Koja Mail.app");
     fs::create_dir_all(keep.parent().unwrap()).unwrap();
     make_app(&new, "newer");
     assert_eq!(replace(&app, &new, Some(&keep), None, &mut |_| true).unwrap(), Replaced { kept: true });
@@ -411,10 +411,10 @@ fn a_keep_that_cant_be_written_still_replaces() {
 fn leftovers_beside_the_app_are_removed_at_start() {
     let dir = scratch("leftovers");
     let apps = dir.join("Applications");
-    let app = apps.join("MailCraft.app");
+    let app = apps.join("Koja Mail.app");
     make_app(&app, "app");
-    make_app(&apps.join(".MailCraft.app.new"), "new");
-    let old = apps.join(".MailCraft.app.old");
+    make_app(&apps.join(".Koja Mail.app.new"), "new");
+    let old = apps.join(".Koja Mail.app.old");
     make_app(&old, "old");
     chmod(&old.join("Contents").join("MacOS"), 0o555);
     chmod(&old.join("Contents"), 0o555);
@@ -441,8 +441,8 @@ fn leftovers_beside_the_app_are_removed_at_start() {
 fn an_old_version_that_couldnt_be_put_back_is_kept() {
     let dir = scratch("put-back");
     let apps = dir.join("Applications");
-    let app = apps.join("MailCraft.app");
-    let (old, new, marker) = (apps.join(".MailCraft.app.old"), apps.join(".MailCraft.app.new"), apps.join(".MailCraft.app.unfinished"));
+    let app = apps.join("Koja Mail.app");
+    let (old, new, marker) = (apps.join(".Koja Mail.app.old"), apps.join(".Koja Mail.app.new"), apps.join(".Koja Mail.app.unfinished"));
     // It can be put back: it is, then the new one goes.
     make_app(&old, "old");
     make_app(&new, "new");
@@ -490,8 +490,8 @@ fn a_mac_copy_that_doesnt_update_clears_its_update_folders() {
     fs::write(folders.updates().join("other.txt"), b"other").unwrap();
     fs::create_dir_all(folders.mount()).unwrap();
     fs::create_dir_all(folders.handed().join("x")).unwrap();
-    make_app(&folders.previous().join("MailCraft.app"), "kept");
-    chmod(&folders.previous().join("MailCraft.app").join("Contents"), 0o555);
+    make_app(&folders.previous().join("Koja Mail.app"), "kept");
+    chmod(&folders.previous().join("Koja Mail.app").join("Contents"), 0o555);
     fs::write(dir.join("mailbox.mailcraft"), b"mail").unwrap();
     clear_mac_data(&folders);
     assert!(!folders.mount().exists() && !folders.handed().exists() && !folders.previous().exists());
@@ -508,10 +508,10 @@ fn a_mac_copy_that_doesnt_update_clears_its_update_folders() {
 fn a_new_app_that_fails_its_check_in_place_is_swapped_back() {
     let dir = scratch("check-in-place");
     let apps = dir.join("Applications");
-    let app = apps.join("MailCraft.app");
+    let app = apps.join("Koja Mail.app");
     make_app(&app, "old");
     let mount = dir.join("mount");
-    make_app(&mount.join("MailCraft.app"), "new");
+    make_app(&mount.join("Koja Mail.app"), "new");
     let folders = Folders::new(dir.join("data"));
     let mut asked = Vec::new();
     // Signed, and the new one holds in the disk image, but not once it is in place.
@@ -522,7 +522,7 @@ fn a_new_app_that_fails_its_check_in_place_is_swapped_back() {
         if asked.len() < 3 { Some(0) } else { Some(1) }
     });
     assert!(got.is_err(), "{got:?}");
-    assert_eq!(asked, vec![app.clone(), mount.join("MailCraft.app"), app.clone()]);
+    assert_eq!(asked, vec![app.clone(), mount.join("Koja Mail.app"), app.clone()]);
     assert_eq!(fs::read(app.join("Contents/MacOS/mailcraft")).unwrap(), b"old");
     assert_eq!(hidden_in(&apps), Vec::<String>::new());
     assert!(read_kept(&folders.previous()).is_none(), "nothing kept, nothing offered");
@@ -544,18 +544,18 @@ fn a_stuck_leftover_leaves_the_app_and_nothing_staged() {
         return;
     }
     let apps = dir.join("Applications");
-    let app = apps.join("MailCraft.app");
+    let app = apps.join("Koja Mail.app");
     make_app(&app, "old");
-    let new = dir.join("new").join("MailCraft.app");
+    let new = dir.join("new").join("Koja Mail.app");
     make_app(&new, "new");
-    let old = apps.join(".MailCraft.app.old");
+    let old = apps.join(".Koja Mail.app.old");
     make_app(&old, "older");
     chmod(&old.join("Contents"), 0o555);
     let got = replace(&app, &new, None, None, &mut |_| true);
     chmod(&old.join("Contents"), 0o755);
     assert!(got.is_err());
     assert_eq!(fs::read(app.join("Contents/MacOS/mailcraft")).unwrap(), b"old");
-    assert!(!apps.join(".MailCraft.app.new").exists(), "the staged copy is removed");
+    assert!(!apps.join(".Koja Mail.app.new").exists(), "the staged copy is removed");
     let _ = fs::remove_dir_all(&dir);
 }
 

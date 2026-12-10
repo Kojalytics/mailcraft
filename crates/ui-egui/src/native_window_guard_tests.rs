@@ -318,7 +318,7 @@ mod reminder_viewport_regression {
         let _ = pass(&ctx, &mut app, false, Some((reminder_id, true)), false);
         // Fixture: the only child window is the Reminders one, the main window is the active
         // layer, and none of the command's existing guards is the one that could refuse.
-        assert_eq!(focused_of(&ctx, ViewportId::ROOT), Some(false), "no MailCraft main window has the keyboard");
+        assert_eq!(focused_of(&ctx, ViewportId::ROOT), Some(false), "no Koja Mail main window has the keyboard");
         assert_eq!(focused_of(&ctx, reminder_id), Some(true), "the backend reports the Reminders window focused");
         assert_eq!(crate::keys::active(&ctx), crate::keys::main_layer(), "fixture: the root Calendar is the active layer");
         assert!(app.dialog.is_none(), "fixture: no dialog");
@@ -372,7 +372,7 @@ mod reminder_viewport_regression {
         assert!(!app.reminders.snoozed.is_empty(), "they are snoozed, as closing a reminder window does");
         let stale = pass(&ctx, &mut app, false, Some((reminder_id, true)), true);
         assert_eq!(focused_of(&ctx, reminder_id), Some(true), "fixture: the backend still reports the closed viewport focused");
-        assert_eq!(stale.deferred.len(), 0, "fixture: MailCraft has no such window open now");
+        assert_eq!(stale.deferred.len(), 0, "fixture: Koja Mail has no such window open now");
         assert_eq!(
             stale.answer.expect("the pass asks for Copy"),
             Ok(json!({ "items": 2, "cut": false })),

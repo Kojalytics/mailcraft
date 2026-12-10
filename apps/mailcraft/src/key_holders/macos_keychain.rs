@@ -5,7 +5,7 @@
 //! CryptoTokenKit shows among them, and `SecKey`'s signing and decrypting.
 //!
 //! The private key stays in the keychain or on the card: a keychain password, a card's PIN or
-//! a "MailCraft wants to use your key" consent is asked for by macOS itself, in its own window;
+//! a "Koja Mail wants to use your key" consent is asked for by macOS itself, in its own window;
 //! MailCraft never sees it. Each call may wait on that prompt, so it is made on a background
 //! thread, never the window's.
 //!

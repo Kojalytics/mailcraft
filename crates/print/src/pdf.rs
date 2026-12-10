@@ -198,7 +198,7 @@ pub(crate) fn write(pages: &[Page], faces: &mut FaceSet, pictures: &Pictures, op
     if !options.title.is_empty() {
         doc_info.title(TextStr(&options.title));
     }
-    doc_info.producer(TextStr("MailCraft"));
+    doc_info.producer(TextStr("Koja Mail"));
     doc_info.finish();
 
     for (n, used) in faces.used.iter().enumerate() {

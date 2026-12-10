@@ -1,0 +1,97 @@
+name: Kojalytics release
+
+# Builds the universal macOS DMG, signs it with Kojalytics' Developer ID, notarizes it with Apple and
+# publishes it as a pre-release with SHA256SUMS.txt: Mac customers get it through the Kojalytics
+# Launcher right away (free), which checks the checksum. Then kojalytics-windows.yml builds and
+# install-tests the Windows MSI unsigned, and kojalytics-ask.yml asks the owner by email whether to
+# sign it (paid per signature); their "Ja" publishes it for Windows too (kojalytics-approve.yml).
+# Runs only when started by hand or for a pushed version tag (v1.2.3).
+# Uses only code in this repository plus actions pinned to commits.
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "macOS runner: macos-15 (Apple silicon), or macos-15-intel when GitHub has no Apple-silicon runners free"
+        type: string
+        default: macos-15
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: kojalytics-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos:
+    # A universal build works on either: both targets are built and joined with lipo.
+    runs-on: ${{ inputs.runner || 'macos-15' }}
+    # A new Apple developer account's first notarizations can take hours.
+    timeout-minutes: 360
+    outputs:
+      tag: ${{ steps.mac.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Rust toolchain
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Signing certificate
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+        run: bash packaging/macos/import-cert.sh
+
+      - name: Build, sign and notarize
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: bash packaging/macos/package.sh --arch universal
+
+      - name: Publish for macOS
+        id: mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist/release
+          shasum -a 256 *.dmg > SHA256SUMS.txt
+          dmg=$(ls *.dmg | head -1)
+          # Customers get it at once: only a build signed with Kojalytics' Developer ID and notarized by
+          # Apple goes out (without the Apple secrets the DMG is ad-hoc signed, and macOS would refuse it).
+          sig=$(codesign -dv --verbose=2 "$dmg" 2>&1 || true)
+          grep -q "Authority=Developer ID Application" <<<"$sig" || { echo "::error::$dmg is not signed with the Developer ID: check this repo's Apple secrets. Nothing was published."; exit 1; }
+          for i in 1 2 3 4 5 6; do xcrun stapler validate "$dmg" >/dev/null && break; [ $i = 6 ] && { echo "::error::$dmg has no notarization ticket. Nothing was published."; exit 1; }; sleep $((i * 20)); done
+          version=$(printf '%s' "$dmg" | sed -E 's/^.*-([0-9][0-9A-Za-z.+-]*)-macos-.*$/\1/')
+          tag="$GITHUB_REF_NAME"
+          case "$tag" in v*) ;; *) tag="v$version" ;; esac
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" ./*.dmg SHA256SUMS.txt --clobber
+          else
+            # A pre-release: the launcher's feed gives it to Macs only, until Windows is approved.
+            gh release create "$tag" ./*.dmg SHA256SUMS.txt --prerelease --target "$GITHUB_SHA" --title "${{ vars.KOJA_APP_NAME }} ${tag#v}" \
+              --notes "Signed and notarized macOS build (universal: Apple Silicon and Intel). Published by Kojalytics."
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  # The Windows build, unsigned (free): asked about only once it installs.
+  windows:
+    needs: macos
+    uses: ./.github/workflows/kojalytics-windows.yml
+    with:
+      ref: ${{ github.sha }}
+      release: false
+    secrets: inherit
+
+  ask:
+    needs: [macos, windows]
+    uses: ./.github/workflows/kojalytics-ask.yml
+    with:
+      tag: ${{ needs.macos.outputs.tag }}

@@ -22,7 +22,7 @@ use super::fail;
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};
 
 /// What a build says while Zimbra accounts are off ([`Session::zimbra`]).
-pub const SWITCHED_OFF: &str = "Zimbra accounts are being tested: start MailCraft with MAILCRAFT_ZIMBRA=1 to try them";
+pub const SWITCHED_OFF: &str = "Zimbra accounts are being tested: start Koja Mail with MAILCRAFT_ZIMBRA=1 to try them";
 
 /// What a build says of a Zimbra account's Send/Receive until it is built.
 pub const NOT_BUILT: &str = "Zimbra accounts can't be sent and received yet: that part is not built";

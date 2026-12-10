@@ -449,7 +449,7 @@ pub trait Sealer: Send + Sync {
 }
 
 /// Why a draft kept Encrypted can't be opened to edit yet.
-pub const SEALED_DRAFT: &str = "this draft is kept Encrypted to your own key, and opening a draft kept Encrypted to edit isn't possible in this version of MailCraft yet: what you wrote is safe here, and it can still be deleted";
+pub const SEALED_DRAFT: &str = "this draft is kept Encrypted to your own key, and opening a draft kept Encrypted to edit isn't possible in this version of Koja Mail yet: what you wrote is safe here, and it can still be deleted";
 
 /// Keep the draft `m` Encrypted (#30 part 7): what it holds of the owner's text and files becomes an
 /// Encrypted message to the owner's own key ([`Message::original`]), the body it keeps is a note, and

@@ -128,7 +128,7 @@ fn request(s: &Session, id: Id, to: &str, subject: &str, body: &str) -> Result<M
     let account = s.mailbox.message(id).map(|m| m.account).ok_or_else(|| fail("that message isn't here"))?;
     let owner = s.mailbox.account(account).cloned().ok_or_else(|| fail("the account is gone"))?;
     if !owner.kind.sends_mail() {
-        return Err(fail("This account doesn't send mail from MailCraft, so it can't unsubscribe by mail."));
+        return Err(fail("This account doesn't send mail from Koja Mail, so it can't unsubscribe by mail."));
     }
     let outbox = s.mailbox.folder_of_kind(owner.id, FolderKind::Outbox).ok_or_else(|| fail("this account has no Outbox folder"))?;
     let now = s.now();

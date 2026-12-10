@@ -155,7 +155,7 @@ fn oaep_transport(key: &spki::SubjectPublicKeyInfoOwned) -> Result<KeyTransport,
     }
     match hash {
         algorithms::Hash::Sha256 => Ok(KeyTransport::OaepSha256),
-        algorithms::Hash::Sha224 | algorithms::Hash::Sha384 | algorithms::Hash::Sha512 => Err("its key takes a hash MailCraft can't open mail with"),
+        algorithms::Hash::Sha224 | algorithms::Hash::Sha384 | algorithms::Hash::Sha512 => Err("its key takes a hash Koja Mail can't open mail with"),
     }
 }
 

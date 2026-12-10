@@ -1,4 +1,4 @@
-# Hosting MailCraft for the web
+# Hosting Koja Mail for the web
 
 `mailcraft-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
 static site in `mailcraft-web-<version>/`:
@@ -38,7 +38,7 @@ revalidation.
 - **HTTPS:** WebGPU (and the clipboard) only work in a secure context, which means `https://`
   or `http://localhost`. Over plain HTTP elsewhere, the app falls back to WebGL2.
 - **Opener isolation:** `Cross-Origin-Opener-Policy: same-origin` (in `_headers` and `.htaccess`)
-  cuts any page this one opens off from it. MailCraft doesn't use `SharedArrayBuffer`, so it
+  cuts any page this one opens off from it. Koja Mail doesn't use `SharedArrayBuffer`, so it
   doesn't need `Cross-Origin-Embedder-Policy`. If your site already sends
   COEP `require-corp`, also send `Cross-Origin-Resource-Policy: same-origin` (or `cross-origin`
   when the files live on a CDN) on the app's files.
@@ -62,7 +62,7 @@ Local test: `python3 -m http.server 8765` inside the folder, then open http://lo
 ```html
 <iframe
   src="https://example.com/mailcraft/"
-  title="MailCraft image editor"
+  title="Koja Mail image editor"
   style="width: 100%; height: 720px; border: 0;"
   allow="fullscreen; clipboard-read; clipboard-write"
   allowfullscreen>
@@ -83,17 +83,17 @@ Local test: `python3 -m http.server 8765` inside the folder, then open http://lo
 ## JMAP accounts
 
 The browser build reads JMAP accounts
-([docs/jmap.md](https://github.com/UCSLabs/mailcraft/blob/main/docs/jmap.md)). Their mail
+([docs/jmap.md](https://github.com/Kojalytics/mailcraft/blob/main/docs/jmap.md)). Their mail
 server has to answer the site's origin (CORS: `Authorization`, `Content-Type` and `Accept` allowed
 in the preflight of `GET` and `POST`, and `Retry-After` exposed), and an account names the address
 of its session resource itself: a page follows no redirect, so a `/.well-known/jmap` that sends the
 client on can't be used. A site that signs its users in itself can name their accounts, and hand
 over their credential, with `window.mailcraftJmap`, set in `index.html` before the app's script;
-MailCraft then never asks for it.
+Koja Mail then never asks for it.
 
 ## Renderer selection and fallback flags
 
-MailCraft renders with wgpu. It uses **WebGPU** when the browser has it and falls back to
+Koja Mail renders with wgpu. It uses **WebGPU** when the browser has it and falls back to
 **WebGL2** on its own. URL query flags override this, and they work on the iframe `src` too:
 
 | Flag | Effect |

@@ -38,9 +38,9 @@ fn the_file_for_each_copy() {
 
 #[test]
 fn an_msi_copy_is_the_one_the_installer_registered() {
-    let exe = Path::new(r"C:\Program Files\MailCraft\mailcraft.exe");
-    assert_eq!(windows(exe, Some(Path::new(r"C:\Program Files\MailCraft\mailcraft.exe"))), Install::Msi);
-    assert_eq!(windows(exe, Some(Path::new(r"c:\program files\mailcraft\MAILCRAFT.EXE"))), Install::Msi);
+    let exe = Path::new(r"C:\Program Files\Koja Mail\mailcraft.exe");
+    assert_eq!(windows(exe, Some(Path::new(r"C:\Program Files\Koja Mail\mailcraft.exe"))), Install::Msi);
+    assert_eq!(windows(exe, Some(Path::new(r"c:\program files\koja mail\MAILCRAFT.EXE"))), Install::Msi);
     // The portable zip, anywhere, while an installed copy is registered elsewhere; or none.
     let portable = Path::new(r"C:\Users\a\Downloads\mailcraft\mailcraft.exe");
     assert_eq!(windows(portable, Some(exe)), Install::NoticeOnly);
@@ -51,15 +51,15 @@ fn an_msi_copy_is_the_one_the_installer_registered() {
 #[test]
 #[cfg(unix)]
 fn a_mac_app_where_the_owner_keeps_it() {
-    assert_eq!(mac(Path::new("/Applications/MailCraft.app/Contents/MacOS/mailcraft")), Install::MacApp);
-    assert_eq!(mac(Path::new("/Users/a/Apps/MailCraft.app/Contents/MacOS/mailcraft")), Install::MacApp);
+    assert_eq!(mac(Path::new("/Applications/Koja Mail.app/Contents/MacOS/mailcraft")), Install::MacApp);
+    assert_eq!(mac(Path::new("/Users/a/Apps/Koja Mail.app/Contents/MacOS/mailcraft")), Install::MacApp);
     for not in [
-        "/Volumes/MailCraft/MailCraft.app/Contents/MacOS/mailcraft",
-        "/private/var/folders/x/T/AppTranslocation/1234/d/MailCraft.app/Contents/MacOS/mailcraft",
+        "/Volumes/Koja Mail/Koja Mail.app/Contents/MacOS/mailcraft",
+        "/private/var/folders/x/T/AppTranslocation/1234/d/Koja Mail.app/Contents/MacOS/mailcraft",
         "/usr/local/bin/mailcraft",
         "/Users/a/mailcraft/target/release/mailcraft",
-        "/Applications/MailCraft.app/Contents/Resources/mailcraft",
-        "MailCraft.app/Contents/MacOS/mailcraft",
+        "/Applications/Koja Mail.app/Contents/Resources/mailcraft",
+        "Koja Mail.app/Contents/MacOS/mailcraft",
     ] {
         assert_eq!(mac(Path::new(not)), Install::NoticeOnly, "{not}");
     }

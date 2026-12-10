@@ -81,8 +81,8 @@ impl AuthProblem {
     /// The line the run ends with. Names neither the server nor the user.
     pub(crate) fn words(self) -> &'static str {
         match self {
-            Self::NegotiateOnly => "The server only signs in with Kerberos (Negotiate), which MailCraft does not speak yet",
-            Self::NothingSupported => "The server offers no way of signing in that MailCraft speaks (NTLM or Basic)",
+            Self::NegotiateOnly => "The server only signs in with Kerberos (Negotiate), which Koja Mail does not speak yet",
+            Self::NothingSupported => "The server offers no way of signing in that Koja Mail speaks (NTLM or Basic)",
             Self::NtlmFailed => "The NTLM sign-in with the server could not be completed",
         }
     }
@@ -917,7 +917,7 @@ fn run_address_list(request: &EwsResolveRequest, password: &str, cancel: &Arc<At
             out.address_list_lasting = true;
         }
         Err(OabError::TooLarge) => {
-            out.error = Some(format!("{LINE}: it is larger than MailCraft downloads"));
+            out.error = Some(format!("{LINE}: it is larger than Koja Mail downloads"));
             out.address_list_lasting = true;
         }
         Err(OabError::File(_)) => {

@@ -5423,7 +5423,7 @@ pub(crate) mod rules {
             let words = if r.known() {
                 shown(&describe(mb, r), 600)
             } else {
-                tl!("Made in another program or on the web, with parts MailCraft can't show").to_string()
+                tl!("Made in another program or on the web, with parts Koja Mail can't show").to_string()
             };
             let shade = if r.enabled { t.text } else { t.text_disabled };
             paint_clipped(ui.painter(), pos2(rect.min.x, rect.min.y + 11.0), width, &shown(&r.name, 200), semibold(12.5), shade);
@@ -5445,7 +5445,7 @@ pub(crate) mod rules {
                 }
                 [(only, address)] => {
                     let tip = crate::i18n::fmt(
-                        tl!("Keep this rule on the server of {address}: it then runs there whether MailCraft is open or not, for that account's mail"),
+                        tl!("Keep this rule on the server of {address}: it then runs there whether Koja Mail is open or not, for that account's mail"),
                         &[("address", &shown(address, 80))],
                     );
                     if icon_button(ui, "server", &tip, 14.0, true).clicked() {
@@ -5453,7 +5453,7 @@ pub(crate) mod rules {
                     }
                 }
                 several => {
-                    let tip = tl!("Keep this rule on an account's server: choose which. It then runs there whether MailCraft is open or not, for that account's mail");
+                    let tip = tl!("Keep this rule on an account's server: choose which. It then runs there whether Koja Mail is open or not, for that account's mail");
                     let resp = icon_button(ui, "server", tip, 14.0, true);
                     egui::Popup::menu(&resp).show(|ui| {
                         for (id, address) in several {
@@ -5946,7 +5946,7 @@ pub(crate) mod rules {
                 }
                 let mark_of = |id: Id| marks.iter().find(|(m, _)| *m == id).map(|(_, m)| m.as_str()).unwrap_or("");
                 if on_server {
-                    heading(ui, t, tl!("On the server"), tl!("Run by the server as mail arrives, whether MailCraft is open or not"));
+                    heading(ui, t, tl!("On the server"), tl!("Run by the server as mail arrives, whether Koja Mail is open or not"));
                     for (i, r) in there.iter().enumerate() {
                         // A rule waiting to go stands after those the server has, and moves among them once it is there.
                         let up = i > 0 && there.get(i - 1).is_some_and(|p| p.on_server() == r.on_server());
@@ -5960,13 +5960,13 @@ pub(crate) mod rules {
                     if gone > 0 {
                         let said = tln!(
                             gone,
-                            "{n} rule deleted here is still on the server until MailCraft may change the server's rules (File › Info › Ask again).",
-                            "{n} rules deleted here are still on the server until MailCraft may change the server's rules (File › Info › Ask again)."
+                            "{n} rule deleted here is still on the server until Koja Mail may change the server's rules (File › Info › Ask again).",
+                            "{n} rules deleted here are still on the server until Koja Mail may change the server's rules (File › Info › Ask again)."
                         );
                         ui.label(egui::RichText::new(said).color(t.orange).size(11.5));
                     }
                     ui.add_space(6.0);
-                    heading(ui, t, tl!("On this computer"), tl!("Run by MailCraft as mail arrives, while it is open"));
+                    heading(ui, t, tl!("On this computer"), tl!("Run by Koja Mail as mail arrives, while it is open"));
                 }
                 for (i, r) in here.iter().enumerate() {
                     rule_row(ui, app, r, mark_of(r.id), (i > 0, i + 1 < here.len()), account, &servers, &mut run);
@@ -6198,7 +6198,7 @@ pub(crate) mod rules {
             row(ui, "", |ui| {
                 ui.checkbox(&mut self.stop, tl!("Stop processing more rules"));
                 ui.checkbox(&mut self.alert, tl!("Show a desktop alert")).on_hover_text(tl!(
-                    "A desktop alert for the mail this rule acts on as it arrives, while MailCraft isn't the window in front, even when the one for new mail is off in File › Options"
+                    "A desktop alert for the mail this rule acts on as it arrives, while Koja Mail isn't the window in front, even when the one for new mail is off in File › Options"
                 ));
             });
             // Where it is kept: the owner says, while the server can do all of it; greyed, with why,
@@ -6216,31 +6216,31 @@ pub(crate) mod rules {
                 });
                 let (said, warn) = match cannot {
                     Some(NotOnServer::NoServer) => {
-                        (tl!("MailCraft keeps this account's rules on this computer: the rule runs while MailCraft is open.").to_string(), false)
+                        (tl!("Koja Mail keeps this account's rules on this computer: the rule runs while Koja Mail is open.").to_string(), false)
                     }
                     Some(why) if ticked => (
                         crate::i18n::fmt(
-                            tl!("The server can't keep this change: {why}. Untick the box to take the rule off the server and run it on this computer, while MailCraft is open."),
+                            tl!("The server can't keep this change: {why}. Untick the box to take the rule off the server and run it on this computer, while Koja Mail is open."),
                             &[("why", tl!(why.said()))],
                         ),
                         true,
                     ),
                     Some(why) => (
                         crate::i18n::fmt(
-                            tl!("This rule can't be kept on the server: {why}. It runs on this computer, while MailCraft is open."),
+                            tl!("This rule can't be kept on the server: {why}. It runs on this computer, while Koja Mail is open."),
                             &[("why", tl!(why.said()))],
                         ),
                         true,
                     ),
                     None if ticked && held => (
-                        tl!("It goes to the server once MailCraft may change the server's rules (File › Info › Ask again); until then it runs on this computer, while MailCraft is open.")
+                        tl!("It goes to the server once Koja Mail may change the server's rules (File › Info › Ask again); until then it runs on this computer, while Koja Mail is open.")
                             .to_string(),
                         true,
                     ),
                     None if ticked => {
-                        (tl!("It runs there whether MailCraft is open or not, and shows in Outlook on the web and on your phone.").to_string(), false)
+                        (tl!("It runs there whether Koja Mail is open or not, and shows in Outlook on the web and on your phone.").to_string(), false)
                     }
-                    None => (tl!("It runs on this computer, while MailCraft is open.").to_string(), false),
+                    None => (tl!("It runs on this computer, while Koja Mail is open.").to_string(), false),
                 };
                 // Wrapped within the dialog: a reason can be long.
                 tall_row(ui, "", |ui| {

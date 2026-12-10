@@ -30,17 +30,11 @@ fn qat_button(ui: &mut Ui, app: &mut MailApp, icon: &str, tip: &str, id: &str) -
 /// as Help › Copy Diagnostics.
 fn diagnostics_pill(ui: &mut Ui, app: &mut MailApp, h: f32) {
     let tip = tl!(
-        "Copy the version, the platform and the end of MailCraft's own record, to paste into a problem report. No message, address, password or token is in it, and nothing is sent."
+        "Copy the version, the platform and the end of Koja Mail's own record, to paste into a problem report. No message, address, password or token is in it, and nothing is sent."
     );
     pill(ui, app, h, "copy", tl!("Copy Diagnostics"), tip, "ui.copyDiagnostics");
 }
 
-/// "Report a Problem", beside Copy Diagnostics: the same command as Help › Report a Problem,
-/// which opens its window ([`crate::report_problem`]).
-fn report_pill(ui: &mut Ui, app: &mut MailApp, h: f32) {
-    let tip = tl!("Tell MailCraft's makers what went wrong, on GitHub or by email. You check the report and send it yourself.");
-    pill(ui, app, h, "report", tl!("Report a Problem"), tip, "ui.reportProblem");
-}
 
 /// A rounded button of the title bar, with its icon and its label, that runs `id` by hand.
 fn pill(ui: &mut Ui, app: &mut MailApp, h: f32, icon: &str, label: &str, tip: &str, id: &str) {
@@ -405,8 +399,6 @@ pub fn title_bar(app: &mut MailApp, ui: &mut Ui) {
                     }
                     ui.add_space(8.0);
                     diagnostics_pill(ui, app, avatar_h.min(PILL));
-                    ui.add_space(4.0);
-                    report_pill(ui, app, avatar_h.min(PILL));
                     right_start = ui.min_rect().min.x;
                 });
             });
@@ -785,7 +777,7 @@ pub fn pane_title(ui: &mut Ui, title: &str, detail: &str) {
 /// once and kept in the context. `None` when it can't be read (the title bar then shows no mark).
 fn title_icon(ctx: &egui::Context) -> Option<egui::TextureHandle> {
     /// The 64 px icon every build ships (`assets/app-icon`, attributed in `ATTRIBUTION.md`).
-    const PNG: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/64x64/apps/io.github.billsecond.mailcraft.png");
+    const PNG: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/64x64/apps/com.kojalytics.mailcraft.png");
     let id = egui::Id::unique("mailcraft-title-icon");
     if let Some(texture) = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)) {
         return Some(texture);

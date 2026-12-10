@@ -23,12 +23,12 @@ fn the_artcraft_launchers_folder_is_searched_after_the_one_installed_by_hand() {
         fs::write(&file, b"").unwrap();
         file.canonicalize().unwrap()
     };
-    assert_eq!(installed_under(&roots, "PdfCraft", "pdfcraft-cli.exe"), None);
-    let launcher = place(first.path().join("ArtCraft").join("PdfCraft"));
-    assert_eq!(installed_under(&roots, "PdfCraft", "pdfcraft-cli.exe"), Some(launcher));
-    let by_hand = place(second.path().join("PdfCraft"));
-    assert_eq!(installed_under(&roots, "PdfCraft", "pdfcraft-cli.exe"), Some(by_hand));
-    assert_eq!(installed_under(&roots, "PhotoCraft", "photocraft-cli.exe"), None);
+    assert_eq!(installed_under(&roots, "Koja PDF", "pdfcraft-cli.exe"), None);
+    let launcher = place(first.path().join("Kojalytics").join("Koja PDF"));
+    assert_eq!(installed_under(&roots, "Koja PDF", "pdfcraft-cli.exe"), Some(launcher));
+    let by_hand = place(second.path().join("Koja PDF"));
+    assert_eq!(installed_under(&roots, "Koja PDF", "pdfcraft-cli.exe"), Some(by_hand));
+    assert_eq!(installed_under(&roots, "Koja Photo", "photocraft-cli.exe"), None);
 }
 
 /// On a Mac the helpers are looked for in PdfCraft's or PhotoCraft's app bundle, then in

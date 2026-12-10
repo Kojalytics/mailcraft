@@ -7,13 +7,13 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>MailCraft</string>
+  <string>Koja Mail</string>
   <key>CFBundleName</key>
-  <string>MailCraft</string>
+  <string>Koja Mail</string>
   <key>CFBundleExecutable</key>
-  <string>MailCraft</string>
+  <string>Koja Mail</string>
   <key>CFBundleIdentifier</key>
-  <string>io.github.billsecond.mailcraft</string>
+  <string>com.kojalytics.mailcraft</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundlePackageType</key>
@@ -29,7 +29,7 @@
   <key>MailCraftBuildCommit</key>
   <string>@BUILD_SHA@</string>
   <key>CFBundleIconFile</key>
-  <string>MailCraft</string>
+  <string>Koja Mail</string>
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.productivity</string>
   <!-- Must match MACOSX_DEPLOYMENT_TARGET in package.sh. Big Sur is the first release on
@@ -45,8 +45,8 @@
   <key>NSHumanReadableCopyright</key>
   <string>Copyright © the MailCraft authors. MIT OR Apache-2.0.</string>
 
-  <!-- Files MailCraft opens: messages, calendars, contact cards (the system's own type
-       declarations). LSHandlerRank Alternate: MailCraft is offered in Open With and in the
+  <!-- Files Koja Mail opens: messages, calendars, contact cards (the system's own type
+       declarations). LSHandlerRank Alternate: Koja Mail is offered in Open With and in the
        system's choice of program, and never becomes what opens them unless the owner chooses it.
        A second start is the Finder's open-documents event to the running app (apple_events.rs).
        No CFBundleURLTypes for mailto: yet: a link arrives as a GetURL Apple event, which the app

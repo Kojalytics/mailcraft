@@ -524,7 +524,7 @@ fn the_owner_can_have_the_calendar_connection_checked() {
     let Some(Dialog::Confirm { ask, .. }) = &app.dialog else { panic!("no question is being asked") };
     assert_eq!((ask.title.as_str(), ask.action.as_str(), ask.more.len()), ("Check Calendar Connection", "Check Now", 0));
     for said in [
-        "\"MailCraft connection check\"",
+        "\"Koja Mail connection check\"",
         "avery@mail.example",
         "a year from today",
         "deletes it again",

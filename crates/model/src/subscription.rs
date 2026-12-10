@@ -254,7 +254,7 @@ impl AddressProblem {
             AddressProblem::TooLong => "That address is too long to be a calendar's.",
             AddressProblem::NotWeb => "A calendar's address starts with https:// or webcal://.",
             AddressProblem::Plain => {
-                "MailCraft reads calendars over an encrypted connection only: an address starting with http:// is refused. Try the same address with https://."
+                "Koja Mail reads calendars over an encrypted connection only: an address starting with http:// is refused. Try the same address with https://."
             }
             AddressProblem::UserInfo => "An address with a user name in it isn't taken: a calendar that needs a sign-in can't be subscribed to here.",
             AddressProblem::Malformed => "That doesn't look like a web address.",

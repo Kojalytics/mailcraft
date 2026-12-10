@@ -216,9 +216,9 @@ pub(crate) fn available(app: &MailApp, id: Id, index: usize) -> bool {
 pub(crate) fn options(app: &mut MailApp, ui: &mut egui::Ui) {
     let Some(host) = &app.services.attachment_preview else { return };
     let label = match (host.pdf, host.images) {
-        (true, true) => tl!("Preview attachments with local PdfCraft and PhotoCraft"),
-        (true, false) => tl!("Preview attachments with local PdfCraft"),
-        (false, true) => tl!("Preview attachments with local PhotoCraft"),
+        (true, true) => tl!("Preview attachments with local Koja PDF and Koja Photo"),
+        (true, false) => tl!("Preview attachments with local Koja PDF"),
+        (false, true) => tl!("Preview attachments with local Koja Photo"),
         (false, false) => return,
     };
     let response = ui

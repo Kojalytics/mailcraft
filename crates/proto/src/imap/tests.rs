@@ -1220,7 +1220,7 @@ fn a_token_sign_in_is_followed_by_the_id_command_where_it_is_offered() {
     let mut imap = Imap::connect(&mut s).unwrap();
     imap.authenticate_xoauth2("ada@example.org", TOKEN).unwrap();
     assert!(imap.is_authenticated());
-    assert_eq!(s.sent(), format!("A0001 AUTHENTICATE XOAUTH2 {}\r\nA0002 ID (\"name\" \"MailCraft\")\r\n", bearer()),);
+    assert_eq!(s.sent(), format!("A0001 AUTHENTICATE XOAUTH2 {}\r\nA0002 ID (\"name\" \"Koja Mail\")\r\n", bearer()),);
     assert!(s.finished());
 }
 
@@ -1232,7 +1232,7 @@ fn a_token_sign_in_after_starttls_asks_what_the_server_can_do_before_id() {
     let mut imap = Imap::resume(&mut s);
     imap.authenticate_xoauth2("ada@example.org", TOKEN).unwrap();
     assert!(imap.is_authenticated());
-    assert_eq!(s.sent(), format!("A0001 AUTHENTICATE XOAUTH2\r\n{}\r\nA0002 CAPABILITY\r\nA0003 ID (\"name\" \"MailCraft\")\r\n", bearer()),);
+    assert_eq!(s.sent(), format!("A0001 AUTHENTICATE XOAUTH2\r\n{}\r\nA0002 CAPABILITY\r\nA0003 ID (\"name\" \"Koja Mail\")\r\n", bearer()),);
     assert!(s.finished());
 
     // Asked, and it doesn't offer `ID`: nothing more goes out.

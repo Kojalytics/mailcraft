@@ -2619,7 +2619,7 @@ fn an_agent_is_refused_at_once_a_change_of_a_list_mailcraft_may_not_change_in_ou
             Verdict::Refuse(text) => {
                 // (Not "no permission": it may be that nobody looked yet.)
                 assert!(
-                    text.contains("read-only here until MailCraft may change them there")
+                    text.contains("read-only here until Koja Mail may change them there")
                         && !text.contains("no permission")
                         && !text.contains("Outlook too"),
                     "{command}: {text}"

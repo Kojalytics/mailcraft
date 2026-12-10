@@ -218,24 +218,6 @@ pub enum AboutTab {
     Testers,
 }
 
-/// The UCS Labs monogram for About (white on a dark theme, dark on a light one), made once per
-/// theme and kept in the context. `None` when the picture can't be read (About then shows the text only).
-fn labs_mark(ctx: &egui::Context, dark: bool) -> Option<egui::TextureHandle> {
-    // Trademark files (`assets/trademarks/`, `TRADEMARKS.md`): not under the project licence.
-    const DARK_INK: &[u8] = include_bytes!("../../../assets/trademarks/ucs-labs-monogram-128.png");
-    const WHITE_INK: &[u8] = include_bytes!("../../../assets/trademarks/ucs-labs-monogram-white-128.png");
-    let id = egui::Id::unique(if dark { "mailcraft-labs-mark-white" } else { "mailcraft-labs-mark-dark" });
-    if let Some(texture) = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)) {
-        return Some(texture);
-    }
-    let png = if dark { WHITE_INK } else { DARK_INK };
-    let rgba = image::load_from_memory_with_format(png, image::ImageFormat::Png).ok()?.into_rgba8();
-    let size = [usize::try_from(rgba.width()).ok()?, usize::try_from(rgba.height()).ok()?];
-    let texture =
-        ctx.load_texture("mailcraft-labs-mark", egui::ColorImage::from_rgba_unmultiplied(size, rgba.as_raw()), egui::TextureOptions::LINEAR);
-    ctx.data_mut(|d| d.insert_temp(id, texture.clone()));
-    Some(texture)
-}
 
 /// What a [`Dialog::Confirm`] asks.
 pub struct Question {
@@ -784,7 +766,7 @@ pub fn confirmation(app: &MailApp, id: &str, params: &Value) -> Option<Question>
                     "Its messages, attachments, settings and remembered sign-in go with it, and so do the calendar, contacts, tasks and working hours that came from its server."
                 ),
                 tl!(
-                    "Downloaded pictures and opened attachments can't be told apart by account: File › Info › Remove MailCraft's data from this computer clears them."
+                    "Downloaded pictures and opened attachments can't be told apart by account: File › Info › Remove Koja Mail's data from this computer clears them."
                 )
             );
             // (The shared mailboxes opened through it go with it, #70.)
@@ -811,7 +793,7 @@ pub fn confirmation(app: &MailApp, id: &str, params: &Value) -> Option<Question>
             };
             // The only account leaves an empty mailbox, as at a first start (#313).
             let text = if mb.accounts.iter().all(|x| x.id == a.id || x.shared_of == Some(a.id)) {
-                format!("{text} {}", tl!("MailCraft will have no account afterwards: File › Add Account sets one up again."))
+                format!("{text} {}", tl!("Koja Mail will have no account afterwards: File › Add Account sets one up again."))
             } else {
                 text
             };
@@ -889,7 +871,7 @@ pub fn confirmation(app: &MailApp, id: &str, params: &Value) -> Option<Question>
             let whose = if account.email.trim().is_empty() { account.name.as_str() } else { account.email.as_str() };
             let text = crate::i18n::fmt(
                 tl!(
-                    "MailCraft will make one appointment called \"MailCraft connection check\" in the calendar of {account}, a year from today. It reads it back, changes its time twice (the second time said in this computer's time zone), reads it back each time, and deletes it again. Nothing else in your calendar is read or changed, nobody is invited or written to, and no reminder is set. Afterwards you see what the server answered at each step, and whether what was sent is what the server has."
+                    "Koja Mail will make one appointment called \"Koja Mail connection check\" in the calendar of {account}, a year from today. It reads it back, changes its time twice (the second time said in this computer's time zone), reads it back each time, and deletes it again. Nothing else in your calendar is read or changed, nobody is invited or written to, and no reminder is set. Afterwards you see what the server answered at each step, and whether what was sent is what the server has."
                 ),
                 &[("account", whose)],
             );
@@ -2703,7 +2685,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                 }
                 ui.label(
                     egui::RichText::new(crate::i18n::fmt(
-                        tl!("Opened with {owner}'s sign-in. It needs Full Access to the mailbox, which your organisation's administrator gives. Microsoft asks you once to let MailCraft read and change shared mailboxes. What you change in it goes to it. Mail you write in it is from its address, and sending as it needs Send As or Send on Behalf permission: Microsoft asks you once more at your first send."),
+                        tl!("Opened with {owner}'s sign-in. It needs Full Access to the mailbox, which your organisation's administrator gives. Microsoft asks you once to let Koja Mail read and change shared mailboxes. What you change in it goes to it. Mail you write in it is from its address, and sending as it needs Send As or Send on Behalf permission: Microsoft asks you once more at your first send."),
                         &[("owner", &owner)],
                     ))
                     .color(t.text_dim)
@@ -2761,7 +2743,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                 }
                 ui.label(
                     egui::RichText::new(crate::i18n::fmt(
-                        tl!("Read with {owner}'s sign-in, for as long as you keep it: the person has to have shared their calendar with you. It is kept on this computer only: it won't appear in Outlook or on your other devices. Microsoft asks you once to let MailCraft read other people's calendars."),
+                        tl!("Read with {owner}'s sign-in, for as long as you keep it: the person has to have shared their calendar with you. It is kept on this computer only: it won't appear in Outlook or on your other devices. Microsoft asks you once to let Koja Mail read other people's calendars."),
                         &[("owner", &owner)],
                     ))
                     .color(t.text_dim)
@@ -2805,7 +2787,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                 crate::text_menu::field(ui.add(field));
                 ui.label(
                     egui::RichText::new(tl!(
-                        "An https:// or webcal:// address. Nothing is read until you press Subscribe. The calendar is listed under Other Calendars, read-only, and brought up to date from the web every hour and when you press Send/Receive; you can choose another time in File › Info. Its address is asked for over an encrypted connection, with nothing that says who you are. A private address holds a secret: it is kept like a password, in your system's credential store when you let MailCraft remember sign-ins, and otherwise until you quit."
+                        "An https:// or webcal:// address. Nothing is read until you press Subscribe. The calendar is listed under Other Calendars, read-only, and brought up to date from the web every hour and when you press Send/Receive; you can choose another time in File › Info. Its address is asked for over an encrypted connection, with nothing that says who you are. A private address holds a secret: it is kept like a password, in your system's credential store when you let Koja Mail remember sign-ins, and otherwise until you quit."
                     ))
                     .color(t.text_dim)
                     .size(11.0),
@@ -2983,7 +2965,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                 let resp = crate::secret_field::field(ui, password, shown, watch, room, |edit| edit);
                 crate::text_menu::hold(&resp);
                 ui.label(
-                    egui::RichText::new(tl!("MailCraft keeps it in memory until you close the app. It is never written to disk."))
+                    egui::RichText::new(tl!("Koja Mail keeps it in memory until you close the app. It is never written to disk."))
                         .color(t.text_dim)
                         .size(11.0),
                 );
@@ -3035,7 +3017,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
             close |= !open;
         }
         Dialog::Refused { text } => {
-            let open = window(ctx, "MailCraft", 420.0, |ui| {
+            let open = window(ctx, "Koja Mail", 420.0, |ui| {
                 ui.horizontal_top(|ui| {
                     // A warning mark drawn here: a round red dot with a white bar.
                     let (mark, _) = ui.allocate_exact_size(vec2(28.0, 28.0), egui::Sense::hover());
@@ -3228,7 +3210,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                 AboutTab::Contributors => 720.0,
                 AboutTab::Testers => 520.0,
             };
-            let open = window(ctx, tl!("About MailCraft"), width, |ui| {
+            let open = window(ctx, tl!("About Koja Mail"), width, |ui| {
                 ui.horizontal(|ui| {
                     for (which, label) in [
                         (AboutTab::About, tl_later!("About")),
@@ -3255,20 +3237,14 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
                     });
                     return;
                 }
-                ui.label(egui::RichText::new("MailCraft").font(semibold(20.0)).color(t.accent_text));
+                ui.label(egui::RichText::new("Koja Mail").font(semibold(20.0)).color(t.accent_text));
                 ui.label(
                     egui::RichText::new(crate::i18n::fmt(tl!("Version {version}"), &[("version", env!("CARGO_PKG_VERSION"))])).color(t.text_dim),
                 );
                 ui.label(tl!("Mail, calendar, people and tasks, written from scratch in Rust."));
-                ui.horizontal(|ui| {
-                    if let Some(mark) = labs_mark(ui.ctx(), t.dark) {
-                        ui.add(egui::Image::new(&mark).fit_to_exact_size(vec2(22.0, 22.0)));
-                    }
-                    ui.label(egui::RichText::new(tl!("Made by UCS Labs")).color(t.text_dim));
-                });
+                ui.label(egui::RichText::new(tl!("Published by Kojalytics. Based on MailCraft.")).color(t.text_dim));
                 crate::backstage::contributors(ui);
                 ui.label(tl!("Open source under the MIT License or the Apache License 2.0, at your option. The interface fonts are Inter, Source Sans 3 and JetBrains Mono (SIL Open Font License). Every icon is drawn in code."));
-                ui.label(tl!("The UCS Labs name and logo are trademarks of UCS Care Group Limited; see TRADEMARKS.md."));
                 let parity = mailcraft_engine::catalog::parity(&app.session.registry);
                 ui.label(
                     egui::RichText::new(crate::i18n::fmt(

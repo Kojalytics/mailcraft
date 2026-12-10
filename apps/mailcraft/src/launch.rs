@@ -18,7 +18,7 @@ pub fn start(job: impl FnOnce() -> Arrival + Send + 'static, wake: impl Fn() + S
     let (tx, rx) = channel();
     let spawned = std::thread::Builder::new().name("opening the mailbox".into()).spawn(move || {
         let arrival = std::panic::catch_unwind(AssertUnwindSafe(job)).unwrap_or_else(|_| {
-            log::error!("opening the mailbox stopped unexpectedly; MailCraft starts with an empty mailbox and leaves the file as it is");
+            log::error!("opening the mailbox stopped unexpectedly; Koja Mail starts with an empty mailbox and leaves the file as it is");
             Arrival::unreadable(Trouble::Stopped)
         });
         let _ = tx.send(arrival);
@@ -55,7 +55,7 @@ pub fn first_mailbox(sample: bool, chosen: Option<PathBuf>, progress: &OpenProgr
         // out of reach, …): it may well be, so this is no first start. An empty mailbox kept in
         // its place would be saved over it as soon as anything changed (#1425).
         Err(e) => {
-            let why = format!("{}: MailCraft couldn't look at the mailbox file ({e})", path.display());
+            let why = format!("{}: Koja Mail couldn't look at the mailbox file ({e})", path.display());
             log::error!("{why}");
             return Arrival::unreadable(Trouble::Unreadable(why));
         }

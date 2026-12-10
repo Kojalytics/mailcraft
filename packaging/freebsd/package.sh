@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and package MailCraft for FreeBSD:
+# Build and package Koja Mail for FreeBSD:
 #
 #   $DIST/mailcraft-<version>-freebsd-<arch>.tar.gz   bin/ (mailcraft, mailcraft-cli) and share/
 #                                                      (desktop entry, metainfo, icons, docs)
@@ -12,7 +12,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 LINUX="$ROOT/packaging/linux"
-APP_ID=io.github.billsecond.mailcraft
+APP_ID=com.kojalytics.mailcraft
 
 SKIP_BUILD=0
 while [[ $# -gt 0 ]]; do
@@ -31,7 +31,7 @@ case "$ARCH" in
 esac
 BASENAME="mailcraft-$VERSION-freebsd-$ARCH"
 
-echo "==> MailCraft $VERSION for FreeBSD $ARCH"
+echo "==> Koja Mail $VERSION for FreeBSD $ARCH"
 
 if [[ $SKIP_BUILD == 0 ]]; then
   (cd "$ROOT" && cargo build --release --locked -p mailcraft -p mailcraft-cli)

@@ -177,7 +177,7 @@ fn what_keeps_the_old_name_in_outlook_is_said_and_the_name_is_not_deleted_there(
     let h = || renamed("Holiday", "Holiday 2026");
     let cases: [(CategoryRenamed, &str); 6] = [
         (CategoryRenamed { changed: 5, skipped: 2, ..done("Holiday", "Holiday 2026") }, "to 2 of the events that have \\\"Holiday\\\""),
-        (CategoryRenamed { denied: true, ..h() }, "doesn't let MailCraft see which events have the category \\\"Holiday\\\""),
+        (CategoryRenamed { denied: true, ..h() }, "doesn't let Koja Mail see which events have the category \\\"Holiday\\\""),
         (CategoryRenamed { refused: true, ..h() }, "wouldn't say which events have the category \\\"Holiday\\\""),
         (CategoryRenamed { changed: 4, lists_refused: 1, ..done("Holiday", "Holiday 2026") }, "in 1 of your calendars"),
         (CategoryRenamed { passed: 1, ..done("Holiday", "Holiday 2026") }, "left 1 of the events"),
@@ -686,6 +686,6 @@ fn an_undo_that_starts_a_stopped_rename_again_is_a_send_and_what_was_passed_over
     rename(&mut s, a, "Holiday", "Holiday 2026");
     job(&mut s, a);
     let said = mail_came(&mut s, a, CategoryRenamed { passed: 2, ..done("Holiday", "Holiday 2026") }).to_string();
-    assert!(said.contains("MailCraft left 2 of the messages that have the category \\\"Holiday\\\" as they are in Outlook"), "{said}");
+    assert!(said.contains("Koja Mail left 2 of the messages that have the category \\\"Holiday\\\" as they are in Outlook"), "{said}");
     assert!(!said.contains("wouldn't"), "{said}");
 }

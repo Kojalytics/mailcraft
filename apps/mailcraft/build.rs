@@ -16,9 +16,9 @@ fn main() {
     }
     let mut res = winresource::WindowsResource::new();
     res.set_icon("../../assets/app-icon/mailcraft.ico")
-        .set("ProductName", "MailCraft")
-        .set("FileDescription", "MailCraft mail and calendar")
-        .set("CompanyName", "MailCraft contributors")
+        .set("ProductName", "Koja Mail")
+        .set("FileDescription", "Koja Mail")
+        .set("CompanyName", "Kojalytics")
         .set("LegalCopyright", "Copyright (c) the MailCraft authors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "mailcraft.exe")
         .set("InternalName", "mailcraft");

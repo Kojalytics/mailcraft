@@ -12,7 +12,7 @@ use mailcraft_model::Mailbox;
 use serde_json::{Value, json};
 
 const USAGE: &str = "\
-mailcraft-cli — MailCraft from the command line
+mailcraft-cli — Koja Mail from the command line
 
 USAGE:
   mailcraft-cli info <mailbox>                  accounts and counts (JSON)
@@ -102,7 +102,7 @@ fn open_or_new(path: &str) -> Result<Session, String> {
 /// it lives. A file another MailCraft or MCP server holds is refused (#2184).
 fn hold(path: &str) -> Result<Option<std::fs::File>, String> {
     mailcraft_engine::mailbox_lock::lock(std::path::Path::new(path)).map_err(|_| {
-        format!("{path} is open in MailCraft or in another MCP server. To share it, start the app with `mailcraft --control <port>` and use `mailcraft-cli mcp --connect 127.0.0.1:<port>`")
+        format!("{path} is open in Koja Mail or in another MCP server. To share it, start the app with `mailcraft --control <port>` and use `mailcraft-cli mcp --connect 127.0.0.1:<port>`")
     })
 }
 
@@ -876,7 +876,7 @@ fn run(args: &[String]) -> Result<(), Failure> {
             let backend: Box<dyn mailcraft_mcp::Backend> = match arg_value(&rest, "--connect") {
                 Some(addr) => Box::new(
                     mailcraft_mcp::Remote::connect(&addr)
-                        .map_err(|e| format!("mcp: can't reach the MailCraft app at {addr}: {e}"))?
+                        .map_err(|e| format!("mcp: can't reach the Koja Mail app at {addr}: {e}"))?
                         .with_allow(allow.clone()),
                 ),
                 None => {

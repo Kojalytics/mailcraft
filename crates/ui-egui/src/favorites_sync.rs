@@ -345,7 +345,7 @@ pub(crate) fn options(app: &mut MailApp, ui: &mut egui::Ui, t: &crate::theme::To
     }
     let mut outlook = !app.session.prefs.own_favorites;
     let about = tl!(
-        "For an account that signs in with Microsoft: the folders you keep under Favorites in Outlook, in the same order. They are read from the server and never changed there. Without this, the favourites you mark in MailCraft are shown."
+        "For an account that signs in with Microsoft: the folders you keep under Favorites in Outlook, in the same order. They are read from the server and never changed there. Without this, the favourites you mark in Koja Mail are shown."
     );
     let resp = ui.checkbox(&mut outlook, tl!("Show the Favorites from Outlook in the folder pane")).on_hover_text(about);
     app.hit.add("favoritesOption", 0, resp.rect);
@@ -364,7 +364,7 @@ pub(crate) fn options(app: &mut MailApp, ui: &mut egui::Ui, t: &crate::theme::To
         ui.horizontal(|ui| {
             ui.add_space(24.0);
             let link = ui.link(tl!("Connect Outlook's Favorites")).on_hover_text(tl!(
-                "Sign in with Microsoft once more to let MailCraft read the folders you keep under Favorites in Outlook. They are only read, never changed, and everything else stays as it is."
+                "Sign in with Microsoft once more to let Koja Mail read the folders you keep under Favorites in Outlook. They are only read, never changed, and everything else stays as it is."
             ));
             app.hit.add("favoritesConnect", account, link.rect);
             if link.clicked()

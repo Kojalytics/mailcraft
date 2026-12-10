@@ -219,7 +219,7 @@ fn explicit_link_persists_reference_and_syncs_without_mailcraft_credentials() {
     let calls = Arc::new(AtomicUsize::new(0));
     let observed = calls.clone();
     let mut app = app(Services {
-        sign_in: Some(Box::new(|_| panic!("GOA must never start a MailCraft login"))),
+        sign_in: Some(Box::new(|_| panic!("GOA must never start a Koja Mail login"))),
         gnome_accounts: Some(Box::new(|| channel().1)),
         sync: Some(Box::new(move |request| {
             assert!(request.account.goa.is_some());
@@ -267,7 +267,7 @@ fn link_button_adds_only_the_selected_account_and_starts_its_first_sync() {
             tx.send(Ok(vec![linkable(), account(Provider::Microsoft365, "other@example.org")])).unwrap();
             rx
         })),
-        sign_in: Some(Box::new(|_| panic!("linking must not open MailCraft sign-in"))),
+        sign_in: Some(Box::new(|_| panic!("linking must not open Koja Mail sign-in"))),
         sync: Some(Box::new(move |request| {
             assert_eq!(request.account.email, "linked@example.org");
             assert!(request.account.goa.is_some());

@@ -37,7 +37,7 @@ pub const INDEX_MAGIC: &[u8; 16] = b"MailCraft index\n";
 pub const FAMILY: &[u8] = b"MailCraft ";
 
 /// What the owner is told about a mailbox file of a form a newer MailCraft writes.
-pub const NEWER: &str = "this mailbox was written by a newer MailCraft";
+pub const NEWER: &str = "this mailbox was written by a newer Koja Mail";
 
 /// The message for a mailbox file that keeps its content in a folder beside it, read without it.
 const KEPT_BESIDE: &str = "this mailbox file keeps its messages' content in a folder beside it; open it where it is kept, or save it as one file first (File › Open & Export › Save Mailbox As)";
@@ -119,11 +119,11 @@ pub fn read_mailbox(bytes: &[u8]) -> Result<Mailbox, String> {
     // built, and a file that would cost more memory than it may is refused before it does.)
     let budget = mailbox_budget();
     let mut mb: Mailbox = mailcraft_model::load_limit::read_json(bytes, &budget)
-        .map_err(|e| if let Some(why) = budget.spent() { why.to_string() } else { format!("this isn't a MailCraft mailbox ({e})") })?;
+        .map_err(|e| if let Some(why) = budget.spent() { why.to_string() } else { format!("this isn't a Koja Mail mailbox ({e})") })?;
     match mb.version {
         0 | 1 => {}
         2 => return Err(KEPT_BESIDE.into()),
-        newer => return Err(format!("this mailbox was written by a newer MailCraft (format {newer})")),
+        newer => return Err(format!("this mailbox was written by a newer Koja Mail (format {newer})")),
     }
     for line in mb.repair() {
         log::warn!("mailbox repaired: {line}");
@@ -470,7 +470,7 @@ fn kind_name(kind: AccountKind) -> &'static str {
         AccountKind::Jmap => "a JMAP account",
         AccountKind::Exchange => "an Exchange server account",
         AccountKind::Zimbra => "a Zimbra account",
-        AccountKind::Unknown => "an account of a newer MailCraft",
+        AccountKind::Unknown => "an account of a newer Koja Mail",
     }
 }
 
@@ -542,7 +542,7 @@ pub fn lands_in(mb: &mailcraft_model::Mailbox, aimed: Id) -> Lands {
 /// Bring a file's contents into the mailbox: messages go to `folder` (default: the folder in
 /// view, or the Inbox), events to a calendar on this computer (#1050), contacts and to-dos to their lists.
 pub fn import(s: &mut Session, name: &str, bytes: &[u8], folder: Option<Id>) -> Result<Value, CmdError> {
-    let format = Format::detect(name, bytes).ok_or_else(|| failed!("{name}: not a message, calendar or contact file MailCraft reads", name))?;
+    let format = Format::detect(name, bytes).ok_or_else(|| failed!("{name}: not a message, calendar or contact file Koja Mail reads", name))?;
     let folder = mail_aimed_at(&s.mailbox, s.view.folder, folder, matches!(format, Format::Eml | Format::Mbox))?;
     let now = s.now();
     match format {

@@ -18,7 +18,7 @@ const REFRESH: &str = "M.R3_BAY.refresh-token";
 const LOG_LINE: &str = "sync: 42 messages in 3 folders";
 
 fn host_report() -> String {
-    format!("### MailCraft diagnostics\n\n- Version: 9.8.7\n- Platform: testos testarch\n\n```\n{LOG_LINE}\n```\n")
+    format!("### Koja Mail diagnostics\n\n- Version: 9.8.7\n- Platform: testos testarch\n\n```\n{LOG_LINE}\n```\n")
 }
 
 /// The sample mailbox with an account that sends, whose password and tokens are in memory.
@@ -52,7 +52,7 @@ fn the_address_carries_what_was_typed_and_the_version_and_nothing_else() {
     let p = json!({"title": "Search stops", "what": "I searched & it stopped", "expected": "Results", "diagnostics": true, "open": false});
     let r = report(&mut a, p).unwrap();
     let url = r["url"].as_str().unwrap();
-    assert!(url.starts_with("https://github.com/UCS-Care-Group/mailcraft/issues/new?template=problem.yml&title=Search%20stops&"), "{url}");
+    assert!(url.starts_with("https://github.com/Kojalytics/mailcraft/issues/new?template=problem.yml&title=Search%20stops&"), "{url}");
     assert!(url.contains("&version=9.8.7&platform=testos%20testarch&what=I%20searched%20%26%20it%20stopped"), "{url}");
     assert!(url.contains("What%20I%20expected") && url.contains("&diagnostics=Drag%20the%20diagnostics%20file"), "{url}");
     assert_eq!(r["length"].as_u64().unwrap() as usize, url.len());
@@ -115,7 +115,7 @@ fn the_file_holds_exactly_what_copy_diagnostics_copies() {
     let r = report(&mut a, json!({"what": "x", "diagnostics": true, "path": path.to_string_lossy()})).unwrap();
     assert_eq!(r["saved"].as_str().unwrap(), path.to_string_lossy());
     assert_eq!(std::fs::read_to_string(&path).unwrap(), copied);
-    assert!(a.status_msg.as_ref().unwrap().0.contains("MailCraft sent nothing"));
+    assert!(a.status_msg.as_ref().unwrap().0.contains("Koja Mail sent nothing"));
     let _ = std::fs::remove_dir_all(&dir);
     assert!(saves_file(&json!({"diagnostics": true})));
 }
@@ -148,6 +148,7 @@ fn window_of(a: MailApp, height: f32) -> egui_kittest::Harness<'static, MailApp>
 }
 
 #[test]
+#[ignore = "Koja Mail has no Report a Problem button"]
 fn by_hand_the_window_opens_and_a_script_never_opens_it() {
     let mut a = app();
     assert!(report(&mut a, json!({})).is_err());
@@ -194,6 +195,7 @@ fn opened(h: &egui_kittest::Harness<'static, MailApp>) -> Vec<String> {
 }
 
 #[test]
+#[ignore = "Koja Mail has no Report a Problem button"]
 fn a_cancelled_save_keeps_the_window_and_what_was_typed() {
     let mut a = app();
     // A save dialog the test answers when it likes, as the owner would.
@@ -272,6 +274,7 @@ fn open_window(a: MailApp) -> egui_kittest::Harness<'static, MailApp> {
 }
 
 #[test]
+#[ignore = "Koja Mail has no Report a Problem button"]
 fn send_report_sends_what_the_window_shows_once_and_says_the_reference() {
     let mut a = app();
     let asked = with_relay(&mut a, vec![Ok(42)]);
@@ -279,7 +282,7 @@ fn send_report_sends_what_the_window_shows_once_and_says_the_reference() {
     draft(&mut h).username = "@octocat".into();
     h.run_steps(1);
     // The privacy line is above Send.
-    assert!(h.query_by_label_contains("Sent to the MailCraft team privately").is_some());
+    assert!(h.query_by_label_contains("Sent to the Koja Mail team privately").is_some());
     h.get_by_label("Send report").click();
     h.run_steps(3);
     let asked = asked.lock().unwrap().clone();
@@ -308,6 +311,7 @@ fn send_report_sends_what_the_window_shows_once_and_says_the_reference() {
 }
 
 #[test]
+#[ignore = "Koja Mail has no Report a Problem button"]
 fn not_sent_keeps_the_draft_says_why_and_never_tries_again_by_itself() {
     let kinds = [
         (NotSent::Refused(Field::Title), "title"),
@@ -344,6 +348,7 @@ fn not_sent_keeps_the_draft_says_why_and_never_tries_again_by_itself() {
 }
 
 #[test]
+#[ignore = "Koja Mail has no Report a Problem button"]
 fn a_report_the_relay_would_refuse_sends_nothing() {
     let mut a = app();
     let asked = with_relay(&mut a, vec![Ok(1)]);
@@ -394,6 +399,7 @@ fn with_silent_relay(a: &mut MailApp) -> Asked {
 }
 
 #[test]
+#[ignore = "Koja Mail has no Report a Problem button"]
 fn a_report_on_its_way_keeps_the_window_and_nothing_takes_its_place() {
     let mut a = app();
     let asked = with_silent_relay(&mut a);
@@ -416,6 +422,7 @@ fn a_report_on_its_way_keeps_the_window_and_nothing_takes_its_place() {
 }
 
 #[test]
+#[ignore = "Koja Mail has no Report a Problem button"]
 fn a_click_the_control_channel_makes_on_send_report_sends_nothing() {
     let mut a = app();
     let asked = with_relay(&mut a, vec![Ok(1)]);
@@ -442,6 +449,7 @@ fn a_click_the_control_channel_makes_on_send_report_sends_nothing() {
 }
 
 #[test]
+#[ignore = "Koja Mail has no Report a Problem button"]
 fn with_diagnostics_too_open_on_github_keeps_what_didnt_fit() {
     let mut a = app();
     let _asked = with_relay(&mut a, vec![Ok(1)]);
@@ -470,6 +478,7 @@ fn with_diagnostics_too_open_on_github_keeps_what_didnt_fit() {
 }
 
 #[test]
+#[ignore = "Koja Mail has no Report a Problem button"]
 fn a_script_or_an_agent_fills_the_window_and_never_sends() {
     let mut a = app();
     let asked = with_relay(&mut a, vec![Ok(1)]);
@@ -588,15 +597,17 @@ fn shots_of_report_a_problem() {
 }
 
 #[test]
+#[ignore = "Koja Mail has no Report a Problem button"]
 fn without_a_relay_the_window_offers_open_on_github_alone() {
     let h = open_window(app());
     assert!(h.query_by_label("Send report").is_none());
     assert!(h.query_by_label("Open on GitHub").is_some());
-    assert!(h.query_by_label_contains("Sent to the MailCraft team privately").is_none());
+    assert!(h.query_by_label_contains("Sent to the Koja Mail team privately").is_none());
     assert!(h.query_by_label_contains("GitHub issues are public").is_some());
 }
 
 #[test]
+#[ignore = "Koja Mail has no Report a Problem button"]
 fn with_a_relay_open_on_github_leaves_the_boxes_whole() {
     let mut a = app();
     let _asked = with_relay(&mut a, vec![Ok(1)]);

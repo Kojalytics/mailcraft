@@ -49,7 +49,7 @@ fn refused_words(why: SharedRefusal, address: &str) -> String {
         SharedRefusal::NoAccess => tl!("You don't have access to {address}. If access was just given, try again in an hour."),
         SharedRefusal::NoMailbox => tl!("There's no mailbox at {address}."),
         SharedRefusal::NotThroughGraph => tl!("The mailbox at {address} can't be reached through Microsoft Graph."),
-        SharedRefusal::IsGroup => tl!("{address} is a Microsoft 365 group, not a shared mailbox. MailCraft can't open a group's mailbox yet."),
+        SharedRefusal::IsGroup => tl!("{address} is a Microsoft 365 group, not a shared mailbox. Koja Mail can't open a group's mailbox yet."),
     };
     crate::i18n::fmt(words, &[("address", address)])
 }
@@ -286,7 +286,7 @@ impl MailApp {
         // (A sign-in that couldn't start doesn't leave the mailbox for another one.)
         self.shared_next = None;
         begun?;
-        self.session.sync_status = tl!("Allow MailCraft to read shared mailboxes on the page that opened in your browser…").to_string();
+        self.session.sync_status = tl!("Allow Koja Mail to read shared mailboxes on the page that opened in your browser…").to_string();
         Ok(())
     }
 

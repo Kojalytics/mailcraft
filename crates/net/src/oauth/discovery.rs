@@ -356,7 +356,7 @@ pub fn read(issuer: &str, body: &[u8]) -> Result<Discovered, NetError> {
     }
     let methods = list("code_challenge_methods_supported");
     if object.contains_key("code_challenge_methods_supported") && !methods.iter().any(|m| m == "S256") {
-        return Err(bad(said!("the identity provider's description says it doesn't take the protected sign-in (PKCE with S256) MailCraft uses")));
+        return Err(bad(said!("the identity provider's description says it doesn't take the protected sign-in (PKCE with S256) Koja Mail uses")));
     }
     let grants = list("grant_types_supported");
     if !grants.is_empty() && !grants.iter().any(|g| g == "authorization_code") {

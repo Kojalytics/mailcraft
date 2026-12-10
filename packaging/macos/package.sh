@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build, sign and (optionally) notarize the macOS release artifacts:
 #
-#   $DIST/mailcraft-<version>-macos-<arch>.dmg          MailCraft.app on a drag-to-Applications DMG
+#   $DIST/mailcraft-<version>-macos-<arch>.dmg          Koja Mail.app on a drag-to-Applications DMG
 #   $DIST/mailcraft-cli-<version>-macos-<arch>.zip      the headless CLI
 #
 # Usage: packaging/macos/package.sh [--arch universal|aarch64|x86_64] [--skip-build | --build-only] [--no-run]
@@ -14,6 +14,9 @@
 #   MACOS_KEYCHAIN        keychain holding the identity (optional)
 # Notarization (env; all three needed, and a real identity):
 #   APPLE_ID, APPLE_PASSWORD (app-specific password), APPLE_TEAM_ID
+
+# Retries a command (Apple's stapler drops connections now and then).
+koja_retry() { local i; for i in 1 2 3 4 5 6; do "$@" && return 0; echo "retry $i/6: $*" >&2; sleep $((i * 20)); done; return 1; }
 set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
@@ -49,7 +52,7 @@ export MACOSX_DEPLOYMENT_TARGET=11.0
 IDENTITY="${MACOS_SIGN_IDENTITY:--}"
 SHORT_VERSION="${VERSION%%-*}"
 WORK="$CARGO_TARGET_DIR/macos-package"
-APP="$WORK/MailCraft.app"
+APP="$WORK/Koja Mail.app"
 DMG="$DIST/mailcraft-$VERSION-macos-$ARCH.dmg"
 CLI_ZIP="$DIST/mailcraft-cli-$VERSION-macos-$ARCH.zip"
 
@@ -62,7 +65,7 @@ else
   warn "macOS: APPLE_ID / APPLE_PASSWORD / APPLE_TEAM_ID incomplete; signed but not notarized"
 fi
 
-echo "==> MailCraft $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
+echo "==> Koja Mail $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
 
 # ---- build -------------------------------------------------------------------------------------
 if [[ $SKIP_BUILD == 0 ]]; then
@@ -100,27 +103,39 @@ sign() {
 
 notarize() {
   local file="$1" out id status
+  # NOTARY_PROFILE: a Keychain profile from `xcrun notarytool store-credentials` (no password in env).
+  local auth=(--apple-id "${APPLE_ID:-}" --password "${APPLE_PASSWORD:-}" --team-id "${APPLE_TEAM_ID:-}")
+  [ -n "${NOTARY_PROFILE:-}" ] && auth=(--keychain-profile "$NOTARY_PROFILE")
   echo "==> notarizing $(basename "$file") (this can take a few minutes)"
-  out="$(xcrun notarytool submit "$file" --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" \
-    --team-id "$APPLE_TEAM_ID" --wait --timeout 1h --output-format json)" || true
+  out="$(xcrun notarytool submit "$file" "${auth[@]}" --output-format json)" || true
   echo "$out"
   id="$(printf '%s' "$out" | plutil -extract id raw -o - - 2>/dev/null || true)"
-  status="$(printf '%s' "$out" | plutil -extract status raw -o - - 2>/dev/null || true)"
+  status=""
+  # Apple can take long (a new account: an hour or more). A dropped connection only ends this
+  # wait, not the submission, so ask again.
+  for _ in 1 2 3 4 5 6; do
+    [ -n "$id" ] || break
+    out="$(xcrun notarytool wait "$id" "${auth[@]}" --timeout 1h --output-format json)" || true
+    echo "$out"
+    status="$(printf '%s' "$out" | plutil -extract status raw -o - - 2>/dev/null || true)"
+    case "$status" in Accepted | Invalid | Rejected) break ;; esac
+    sleep 30
+  done
   if [[ $status != "Accepted" ]]; then
     if [[ -n "$id" ]]; then
-      xcrun notarytool log "$id" --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" --team-id "$APPLE_TEAM_ID" || true
+      xcrun notarytool log "$id" "${auth[@]}" || true
     fi
     echo "error: notarization of $(basename "$file") failed (status: ${status:-unknown})" >&2
     exit 1
   fi
 }
 
-# ---- MailCraft.app ----------------------------------------------------------------------------
+# ---- Koja Mail.app ----------------------------------------------------------------------------
 echo "==> assembling $APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 # Executable and icon carry the display name (CFBundleExecutable / CFBundleIconFile).
-cp "$WORK/bin/mailcraft" "$APP/Contents/MacOS/MailCraft"
-cp "$ROOT/assets/app-icon/mailcraft.icns" "$APP/Contents/Resources/MailCraft.icns"
+cp "$WORK/bin/mailcraft" "$APP/Contents/MacOS/Koja Mail"
+cp "$ROOT/assets/app-icon/mailcraft.icns" "$APP/Contents/Resources/Koja Mail.icns"
 # Licences of the embedded craft-fonts fonts (only when built with CRAFT_FONTS_DIR), and the
 # spelling dictionary's copyright notice, in the same place.
 copy_font_licences "$APP/Contents/Resources"
@@ -134,15 +149,15 @@ printf 'APPL????' >"$APP/Contents/PkgInfo"
 
 # Sign inside-out: nested code first, then the bundle itself (no --deep on the final signature).
 # Today the only nested code is the main executable; frameworks/helpers would be signed here too.
-sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/MailCraft"
+sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/Koja Mail"
 sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"
 
 if [[ $NOTARIZE == 1 ]]; then
-  ditto -c -k --keepParent "$APP" "$WORK/MailCraft-notarize.zip"
-  notarize "$WORK/MailCraft-notarize.zip"
-  xcrun stapler staple "$APP"
-  xcrun stapler validate "$APP"
+  ditto -c -k --keepParent "$APP" "$WORK/Koja Mail-notarize.zip"
+  notarize "$WORK/Koja Mail-notarize.zip"
+  koja_retry xcrun stapler staple "$APP"
+  koja_retry xcrun stapler validate "$APP"
   spctl --assess --type execute -vvv "$APP"
 fi
 
@@ -150,10 +165,10 @@ fi
 echo "==> building $DMG"
 STAGE="$WORK/dmg"
 mkdir -p "$STAGE"
-ditto "$APP" "$STAGE/MailCraft.app"
+ditto "$APP" "$STAGE/Koja Mail.app"
 ln -s /Applications "$STAGE/Applications"
 # Finder window layout: background, icon size and positions (packaging/macos/dmg/README.md).
-# MailCraft has no DMG artwork yet (packaging/macos/dmg/README.md): without it the DMG opens as a
+# Koja Mail has no DMG artwork yet (packaging/macos/dmg/README.md): without it the DMG opens as a
 # plain Finder window.
 if [[ -f "$HERE/dmg/background.tiff" ]] && [[ -f "$HERE/dmg/dmg-layout.DS_Store" ]]; then
   mkdir -p "$STAGE/.background"
@@ -169,7 +184,7 @@ rm -f "$DMG"
 # The volume name has no version: .DS_Store finds the background through an alias that includes it.
 made=0
 for attempt in 1 2 3 4 5; do
-  if hdiutil create -volname "MailCraft" -srcfolder "$STAGE" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"; then
+  if hdiutil create -volname "Koja Mail" -srcfolder "$STAGE" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"; then
     made=1
     break
   fi
@@ -184,8 +199,8 @@ sign "$DMG"
 codesign --verify --strict --verbose=2 "$DMG"
 if [[ $NOTARIZE == 1 ]]; then
   notarize "$DMG"
-  xcrun stapler staple "$DMG"
-  xcrun stapler validate "$DMG"
+  koja_retry xcrun stapler staple "$DMG"
+  koja_retry xcrun stapler validate "$DMG"
   spctl --assess --type open --context context:primary-signature -vvv "$DMG"
 fi
 

@@ -77,7 +77,7 @@ impl Backend {
                     self.handle = Some(handle);
                     started = true;
                 }
-                Err(e) => log::warn!("system tray unavailable; closing will exit MailCraft: {e}"),
+                Err(e) => log::warn!("system tray unavailable; closing will exit Koja Mail: {e}"),
             }
         }
         if started || self.badged != badged || self.lang != i18n::current() {
@@ -127,7 +127,7 @@ pub(super) struct Item {
 }
 
 fn make_item(signals: Arc<Signals>) -> Result<Item, String> {
-    let [plain, badged] = super::icons().ok_or("MailCraft icon couldn't be read")?;
+    let [plain, badged] = super::icons().ok_or("Koja Mail icon couldn't be read")?;
     Ok(Item { signals, icons: [sni_icon(plain)?, sni_icon(badged)?], badged: false })
 }
 
@@ -149,7 +149,7 @@ impl ksni::Tray for Item {
         crate::APP_ID.into()
     }
     fn title(&self) -> String {
-        "MailCraft".into()
+        "Koja Mail".into()
     }
     fn icon_pixmap(&self) -> Vec<ksni::Icon> {
         let [plain, badged] = &self.icons;

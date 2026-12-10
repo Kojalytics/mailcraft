@@ -53,14 +53,11 @@ pub(crate) fn after(app: &mut MailApp, id: &str, r: &Result<Value, String>) {
 }
 
 /// After the owner ran `id` in the window: Help's pages open in the system's browser (through
-/// the host's one way of opening pages), and Feedback opens Report a Problem.
+/// the host's one way of opening pages), Feedback too.
 pub(crate) fn after_owner(app: &mut MailApp, id: &str, r: &Result<Value, String>) {
     let Ok(v) = r else { return };
     match id {
-        "help.feedback" => {
-            let _ = app.run("ui.reportProblem", json!({}));
-        }
-        "help.help" | "help.training" | "help.support" | "help.whatsNew" => {
+        "help.help" | "help.training" | "help.support" | "help.feedback" | "help.whatsNew" => {
             // Only the project's own pages, which the engine names.
             let Some(url) = v.get("url").and_then(Value::as_str).filter(|u| u.starts_with(mailcraft_engine::cmd::help::REPOSITORY)) else {
                 return;

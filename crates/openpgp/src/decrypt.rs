@@ -77,7 +77,7 @@ pub enum DecryptError {
     Failed,
     /// What was decrypted is compressed with bzip2 (RFC 9580 §9.4, algorithm 3), which isn't
     /// read here: its decoder would be a dependency of its own, under a licence not yet allowed.
-    #[error("the message is compressed with bzip2, which MailCraft can't open yet")]
+    #[error("the message is compressed with bzip2, which Koja Mail can't open yet")]
     Bzip2,
 }
 

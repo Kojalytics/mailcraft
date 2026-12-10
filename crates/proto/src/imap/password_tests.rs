@@ -169,7 +169,7 @@ fn an_empty_user_name_is_explained_before_any_commands() {
 /// signed in, as Coremail's servers need before they will open a mailbox.
 #[test]
 fn a_server_that_offers_id_is_told_which_client_this_is() {
-    let id = "(\"name\" \"MailCraft\")";
+    let id = "(\"name\" \"Koja Mail\")";
     let payload = mailcraft_charset::base64::STANDARD.encode(b"\0user@example.org\0invented");
     let mut stream =
         Script::new(greeting("AUTH=PLAIN SASL-IR ID", "A0001 OK [CAPABILITY IMAP4rev1 AUTH=PLAIN SASL-IR ID] welcome\r\nA0002 OK ID done\r\n"));
@@ -184,7 +184,7 @@ fn a_server_that_offers_id_is_told_which_client_this_is() {
 fn login_falls_back_then_tells_the_server_which_client_this_is() {
     let mut stream = Script::new(greeting("ID", "A0001 OK [CAPABILITY IMAP4rev1 ID] welcome\r\nA0002 OK ID done\r\n"));
     Imap::connect(&mut stream).unwrap().authenticate_password("user@example.org", "invented").unwrap();
-    assert_eq!(stream.sent(), "A0001 LOGIN \"user@example.org\" \"invented\"\r\nA0002 ID (\"name\" \"MailCraft\")\r\n");
+    assert_eq!(stream.sent(), "A0001 LOGIN \"user@example.org\" \"invented\"\r\nA0002 ID (\"name\" \"Koja Mail\")\r\n");
 }
 
 #[test]
@@ -213,7 +213,7 @@ fn an_id_exchange_that_fails_still_leaves_the_owner_signed_in() {
     let mut imap = Imap::connect(&mut stream).unwrap();
     imap.authenticate_password("user@example.org", "invented").unwrap();
     assert!(imap.is_authenticated());
-    assert_eq!(stream.sent(), format!("A0001 AUTHENTICATE PLAIN {payload}\r\nA0002 ID (\"name\" \"MailCraft\")\r\n"));
+    assert_eq!(stream.sent(), format!("A0001 AUTHENTICATE PLAIN {payload}\r\nA0002 ID (\"name\" \"Koja Mail\")\r\n"));
 }
 
 /// #1147: the capabilities asked for after a sign-in that didn't restate them are a step towards
@@ -240,7 +240,7 @@ fn a_server_that_offers_id_only_when_signed_in_is_asked_again_and_told_which_cli
     let mut imap = Imap::connect(&mut stream).unwrap();
     imap.authenticate_password("user@example.org", "invented").unwrap();
     assert!(imap.is_authenticated());
-    assert_eq!(stream.sent(), format!("A0001 AUTHENTICATE PLAIN {payload}\r\nA0002 CAPABILITY\r\nA0003 ID (\"name\" \"MailCraft\")\r\n"));
+    assert_eq!(stream.sent(), format!("A0001 AUTHENTICATE PLAIN {payload}\r\nA0002 CAPABILITY\r\nA0003 ID (\"name\" \"Koja Mail\")\r\n"));
 }
 
 #[test]

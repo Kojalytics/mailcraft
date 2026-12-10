@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Sign a release's SHA256SUMS.txt with MailCraft's own release key: writes SHA256SUMS.txt.sig
-# beside it (an ed25519 signature in base64, docs/releasing.md). A copy of MailCraft installs an
+# Sign a release's SHA256SUMS.txt with Koja Mail's own release key: writes SHA256SUMS.txt.sig
+# beside it (an ed25519 signature in base64, docs/releasing.md). A copy of Koja Mail installs an
 # update only when this signature verifies by one of the public keys it carries.
 #
 #   MAILCRAFT_RELEASE_KEY=… packaging/sign-sums.sh <folder with SHA256SUMS.txt>
@@ -124,7 +124,7 @@ if [[ ! -f "$SUMS" ]]; then
 fi
 rm -f "$SUMS.sig"
 if [[ -z "${MAILCRAFT_RELEASE_KEY:-}" ]]; then
-  echo "unsigned: MAILCRAFT_RELEASE_KEY isn't set, so there is no SHA256SUMS.txt.sig and no copy of MailCraft will install this release by itself"
+  echo "unsigned: MAILCRAFT_RELEASE_KEY isn't set, so there is no SHA256SUMS.txt.sig and no copy of Koja Mail will install this release by itself"
   exit 0
 fi
 if [[ -n "${GITHUB_ACTIONS:-}" ]] || openssl3; then

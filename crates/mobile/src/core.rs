@@ -638,7 +638,7 @@ impl Core {
 
 /// What the owner is told when the list of the sign-ins kept was damaged and set aside.
 pub(crate) fn may_remain(lang: Lang) -> String {
-    lang.t("The list of sign-ins kept on this phone was damaged, so some older sign-ins may still be kept on it. The phone's own settings for MailCraft let you clear what it keeps.").to_string()
+    lang.t("The list of sign-ins kept on this phone was damaged, so some older sign-ins may still be kept on it. The phone's own settings for Koja Mail let you clear what it keeps.").to_string()
 }
 
 impl Drop for Core {

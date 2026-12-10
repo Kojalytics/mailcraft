@@ -26,13 +26,13 @@ fn not_found() -> std::io::Error {
 
 #[test]
 fn the_desktop_openers_are_tried_in_turn_each_with_the_path_alone() {
-    let p = "/home/u/.config/MailCraft";
+    let p = "/home/u/.config/Koja Mail";
     let commands = commands_for(Opener::XdgOpen, Target::Folder, Path::new(p));
     assert_eq!(programs(&commands), ["xdg-open", "gio", "kde-open"]);
     let all: Vec<Vec<String>> = commands.iter().map(args).collect();
     assert_eq!(all, [vec![p], vec!["open", "--", p], vec!["--", p]]);
     // A file: never `xdg-open`, which types it by what is in it on a desktop it doesn't know.
-    let p = "/home/u/.cache/MailCraft/Attachments/1/a b.pdf";
+    let p = "/home/u/.cache/Koja Mail/Attachments/1/a b.pdf";
     let commands = commands_for(Opener::XdgOpen, Target::File, Path::new(p));
     assert_eq!(programs(&commands), ["gio", "kde-open", "kde-open5"]);
     let all: Vec<Vec<String>> = commands.iter().map(args).collect();

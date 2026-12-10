@@ -22,7 +22,7 @@ use std::path::Path;
 /// The drawing, under `assets/app-icon`.
 const SOURCE: &str = "source/mailcraft.svg";
 /// The reverse-DNS name the Linux icon files carry.
-const APP_ID: &str = "io.github.billsecond.mailcraft";
+const APP_ID: &str = "com.kojalytics.mailcraft";
 /// macOS icons sit on Apple's grid: an 824 px body on a 1024 px canvas.
 const MAC_SCALE: f32 = 824.0 / 1024.0;
 

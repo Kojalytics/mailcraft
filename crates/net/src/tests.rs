@@ -3514,6 +3514,6 @@ fn checking_an_account_uses_the_outgoing_servers_own_password() {
     a.outgoing_own_sign_in = true;
     a.outgoing_username = "relay".into();
     let said = crate::test_account_with(&a, PASSWORD, Some("relay-pass")).unwrap_err().to_string();
-    assert!(said.contains("This account signs in to its outgoing server, but the server offers no sign-in MailCraft supports."), "{said}");
+    assert!(said.contains("This account signs in to its outgoing server, but the server offers no sign-in Koja Mail supports."), "{said}");
     assert!(!said.contains("GNOME"), "{said}");
 }

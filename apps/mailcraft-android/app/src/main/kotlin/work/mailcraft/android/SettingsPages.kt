@@ -37,7 +37,7 @@ private val IconBox = 24.dp
 private const val DISABLED_ALPHA = 0.38f
 
 /** The app's privacy notice on the project's site, which About links to. */
-internal const val PRIVACY_URL = "https://mailcraft.work/privacy/app/"
+internal const val PRIVACY_URL = "https://www.kojalytics.com/koja-apps"
 
 @Composable
 internal fun Hint(text: String) {

@@ -162,7 +162,7 @@ pub(crate) fn open_smtp_configured<'a>(
         }
         if !offered.auth_plain && !offered.auth_login {
             return Err(NetError::Config(said!(
-                "This account signs in to its outgoing server, but the server offers no sign-in MailCraft supports."
+                "This account signs in to its outgoing server, but the server offers no sign-in Koja Mail supports."
             )));
         }
     }

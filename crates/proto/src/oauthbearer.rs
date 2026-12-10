@@ -125,7 +125,7 @@ pub(crate) fn refusal(failure: Option<&SaslFailure>, otherwise: ProtoError) -> P
 
 /// Why a sign-in failed when the mail server says the token doesn't cover mail.
 pub(crate) fn scope_missing_said() -> mailcraft_i18n::Text {
-    said!("the mail server says the sign-in doesn't allow MailCraft to use the mail: sign in again, and allow all it asks for")
+    said!("the mail server says the sign-in doesn't allow Koja Mail to use the mail: sign in again, and allow all it asks for")
 }
 
 #[cfg(test)]

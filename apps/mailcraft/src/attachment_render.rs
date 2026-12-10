@@ -20,8 +20,8 @@ const MAX_INFO_BYTES: u64 = 64 * 1024;
 
 /// Expose the detected native helpers and reserve one renderer slot per window.
 pub(crate) fn service(ctx: &egui::Context) -> Option<Host> {
-    let pdf = executable("MAILCRAFT_PDFCRAFT_CLI", "PdfCraft", "pdfcraft-cli");
-    let photo = executable("MAILCRAFT_PHOTOCRAFT_CLI", "PhotoCraft", "photocraft-cli");
+    let pdf = executable("MAILCRAFT_PDFCRAFT_CLI", concat!("Pdf", "Koja"), "pdfcraft-cli");
+    let photo = executable("MAILCRAFT_PHOTOCRAFT_CLI", concat!("Photo", "Koja"), "photocraft-cli");
     if pdf.is_none() && photo.is_none() {
         return None;
     }
@@ -116,7 +116,7 @@ fn runnable(path: &Path) -> bool {
 /// installs it (`<root>\ArtCraft\<product>`, #1383).
 fn installed_under(roots: &[PathBuf], product: &str, name: &str) -> Option<PathBuf> {
     let by_hand = roots.iter().map(|root| root.join(product));
-    let launcher = roots.iter().map(|root| root.join("ArtCraft").join(product));
+    let launcher = roots.iter().map(|root| root.join("Kojalytics").join(product));
     by_hand.chain(launcher).map(|dir| dir.join(name)).find_map(absolute_file)
 }
 

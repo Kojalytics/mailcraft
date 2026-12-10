@@ -1,0 +1,60 @@
+name: Kojalytics ask for the Windows release
+
+# Asks the account owner, in an issue GitHub emails to them, whether the Windows build of a release
+# should be signed and published. Called after the macOS build is already out (free) and the
+# unsigned Windows build passed its install test. Windows signatures are paid per signature, so
+# nothing is signed until the owner answers "Ja" (kojalytics-approve.yml). A newer release replaces
+# an older open question, so an update that was never approved is never paid for.
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+
+permissions:
+  issues: write
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          APP_NAME: ${{ vars.KOJA_APP_NAME }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          label=windows-freigabe
+          gh label create "$label" -R "$GITHUB_REPOSITORY" --color 0e8a16 \
+            --description "Waits for the owner's answer before the Windows build is signed (paid)" 2>/dev/null || true
+          version=${TAG#v}
+          for n in $(gh issue list -R "$GITHUB_REPOSITORY" --label "$label" --state open --json number,body \
+                       --jq ".[] | select(.body | contains(\"koja-tag: $TAG \") | not) | .number"); do
+            gh issue close "$n" -R "$GITHUB_REPOSITORY" --reason "not planned" \
+              --comment "Ersetzt durch $APP_NAME $version. Diese Anfrage ist erledigt, es wurde nichts signiert."
+          done
+          open_bodies=$(gh issue list -R "$GITHUB_REPOSITORY" --label "$label" --state open --json body --jq '.[].body')
+          if grep -qF "koja-tag: $TAG " <<<"$open_bodies"; then
+            echo "already asked about $TAG"; exit 0
+          fi
+          body=$(cat <<EOF
+          @$OWNER
+
+          **$APP_NAME $version** ist fertig. Die Mac-Version ist schon bei deinen Kunden, das war kostenlos.
+
+          **Windows:** Die Windows-Version ist gebaut und getestet, aber noch nicht signiert. Das Signieren kostet **2 Signaturen bei SSL.com** (Programm und Installer).
+
+          **Antworte auf diese Mail mit „Ja“**, dann wird sie signiert und veröffentlicht. Das dauert etwa eine Stunde, danach bekommst du eine Bestätigung.
+
+          Ohne Antwort passiert nichts, und es wird nichts abgebucht. Kommt vorher ein neueres Update, ersetzt es diese Anfrage.
+
+          Release: https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG
+
+          <!-- koja-tag: $TAG -->
+          EOF
+          )
+          gh issue create -R "$GITHUB_REPOSITORY" --label "$label" \
+            --title "$APP_NAME $version für Windows freigeben? (2 Signaturen)" --body "$body"

@@ -210,8 +210,8 @@ fn one_recipient_looked_at_is_said_in_the_singular() {
     assert_eq!(
         lines,
         [
-            "This message has more recipients than MailCraft checks: only the first one was looked at.",
-            "This message has more recipients than MailCraft checks: only the first 2 were looked at."
+            "This message has more recipients than Koja Mail checks: only the first one was looked at.",
+            "This message has more recipients than Koja Mail checks: only the first 2 were looked at."
         ]
     );
 }

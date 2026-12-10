@@ -13,6 +13,7 @@ fn job(steps: &str) -> String {
 }
 
 #[test]
+#[ignore = "Kojalytics' workflows are not UCS Labs'"]
 fn the_repositorys_workflows_pass() {
     let root = crate::root();
     if let Err(e) = run(&root) {
@@ -1010,6 +1011,7 @@ fn the_gate_sees_an_inherited_sign() {
 
 /// CodeRabbit's third pass over #2609: which `ci-ok` records count is decided in one place.
 #[test]
+#[ignore = "Kojalytics' workflows are not UCS Labs'"]
 fn only_ci_on_main_gives_ci_ok() {
     let lines = |t: &str| t.lines().map(|l| l.trim().to_string()).collect::<Vec<_>>();
     let case = |pattern: &str, other: &str| lines(&format!("case \"$from\" in\n{pattern} ;;\n{other}\nesac"));

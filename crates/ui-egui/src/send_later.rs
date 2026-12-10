@@ -124,7 +124,7 @@ impl Ask {
         }
         ui.label(
             egui::RichText::new(tl!(
-                "The message waits in your Outbox, where you can change or cancel it. MailCraft sends it at that time; if MailCraft isn't running then, it goes the next time it runs."
+                "The message waits in your Outbox, where you can change or cancel it. Koja Mail sends it at that time; if Koja Mail isn't running then, it goes the next time it runs."
             ))
             .color(t.text_dim),
         );

@@ -55,7 +55,7 @@ fn skip_line(input: &mut impl BufRead) -> std::io::Result<()> {
     }
 }
 
-const INSTRUCTIONS: &str = "MailCraft is a mail, calendar, contacts and tasks program (in the style of Microsoft Outlook). Every \
+const INSTRUCTIONS: &str = "Koja Mail is a mail, calendar, contacts and tasks program (in the style of Microsoft Outlook). Every \
 action is a command: find ids and parameters with list_commands and run them with execute (or several with batch). \
 Typical flow: list_folders → list_messages {folder: \"Inbox\"} → read_message {id} → execute mail.reply {id} → \
 execute compose.set {compose, body: \"...\"} → execute compose.send {compose} (`compose`: the id mail.reply answered; \
@@ -205,9 +205,9 @@ impl Server {
                 Ok(json!({
                     "protocolVersion": version,
                     "capabilities": {"tools": {}, "resources": {}},
-                    "serverInfo": {"name": "mailcraft", "title": "MailCraft", "version": env!("CARGO_PKG_VERSION"), "websiteUrl": "https://github.com/UCSLabs/mailcraft"},
+                    "serverInfo": {"name": "mailcraft", "title": "Koja Mail", "version": env!("CARGO_PKG_VERSION"), "websiteUrl": "https://github.com/Kojalytics/mailcraft"},
                     "instructions": format!(
-                        "{INSTRUCTIONS} Backend: {}. Project: https://github.com/UCSLabs/mailcraft",
+                        "{INSTRUCTIONS} Backend: {}. Project: https://github.com/Kojalytics/mailcraft",
                         self.backend.describe()
                     ),
                 }))

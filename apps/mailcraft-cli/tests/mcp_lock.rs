@@ -30,7 +30,7 @@ fn a_second_mcp_on_a_held_file_is_refused_and_the_lock_goes_with_the_first() {
     let second = cli().args(["mcp", "--file", file_arg]).stdin(Stdio::null()).output().unwrap();
     assert!(!second.status.success());
     let why = String::from_utf8_lossy(&second.stderr);
-    assert!(why.contains("open in MailCraft or in another MCP server") && why.contains("--connect"), "{why}");
+    assert!(why.contains("open in Koja Mail or in another MCP server") && why.contains("--connect"), "{why}");
     let saved = cli().args(["run", "--file", file_arg, "--save", file_arg]).output().unwrap();
     assert!(!saved.status.success(), "run over the held file is refused too");
     let dotted = dir.join("sub/../m.mailcraft");

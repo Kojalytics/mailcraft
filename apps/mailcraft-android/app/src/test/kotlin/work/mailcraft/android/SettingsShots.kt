@@ -64,7 +64,7 @@ internal object SettingsShots {
     @Composable
     fun RemovalNotice() = Themed {
         Box(modifier = Modifier.fillMaxSize().padding(24.dp)) {
-            RemovalNoticeCard(EnglishTexts, "The list of sign-ins kept on this phone was damaged, so some older sign-ins may still be kept on it. The phone's own settings for MailCraft let you clear what it keeps.", SettingsActions())
+            RemovalNoticeCard(EnglishTexts, "The list of sign-ins kept on this phone was damaged, so some older sign-ins may still be kept on it. The phone's own settings for Koja Mail let you clear what it keeps.", SettingsActions())
         }
     }
 

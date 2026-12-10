@@ -36,14 +36,14 @@ use super::{bad, fail};
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};
 
 /// Why an account of a kind that has no automatic replies here (IMAP, JMAP, local) has none.
-pub const NOT_SUPPORTED: &str = "Automatic replies are kept on the mail server, and MailCraft can set them only for accounts that sign in with Microsoft and for Exchange server accounts so far: IMAP has no standard way to set them (Sieve vacation replies may come later)";
+pub const NOT_SUPPORTED: &str = "Automatic replies are kept on the mail server, and Koja Mail can set them only for accounts that sign in with Microsoft and for Exchange server accounts so far: IMAP has no standard way to set them (Sieve vacation replies may come later)";
 /// Why an Exchange server account's online archive has none.
 pub const ARCHIVE: &str = "An online archive has no automatic replies of its own: they are set for the mailbox it belongs to";
 /// Why a reply is refused: written as HTML it is longer than a server takes ([`MAX_REPLY_HTML`]).
 /// It is never cut, which could split a tag; the owner shortens it.
 pub const REPLY_TOO_LONG: &str = "This reply is too long for the mail server: shorten it and try again";
 /// Why a shared mailbox has none.
-pub const SHARED: &str = "A shared mailbox's automatic replies are set by whoever manages it; MailCraft sets only your own account's";
+pub const SHARED: &str = "A shared mailbox's automatic replies are set by whoever manages it; Koja Mail sets only your own account's";
 /// Why a change is refused before the server's setting has been read.
 pub const NOT_READ: &str =
     "the automatic replies haven't been read from the server yet: read them first, so that nothing of them is written over unseen";

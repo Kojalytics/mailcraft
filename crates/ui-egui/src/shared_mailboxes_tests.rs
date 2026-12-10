@@ -150,7 +150,7 @@ fn a_page_that_came_back_without_the_shared_permissions_opens_no_second_page() {
     app.poll_graph();
     assert_eq!(jobs.lock().unwrap().len(), 1, "not allowed: nothing is run again by itself");
     assert_eq!(sign_ins.lock().unwrap().len(), 1, "and no second page");
-    assert!(app.status_msg.as_ref().is_some_and(|(said, _)| said.contains("doesn't let MailCraft read shared mailboxes")), "{:?}", app.status_msg);
+    assert!(app.status_msg.as_ref().is_some_and(|(said, _)| said.contains("doesn't let Koja Mail read shared mailboxes")), "{:?}", app.status_msg);
     assert!(!app.shared_checking.contains(&shared) && owner != shared);
     no_imap();
 }

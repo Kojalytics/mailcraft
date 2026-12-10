@@ -82,7 +82,7 @@ impl fmt::Display for Error {
             Error::Endpoint(e) => e.fmt(f),
             Error::Transport(e) => e.fmt(f),
             Error::AuthRefused => f.write_str("the Zimbra server turned the sign-in down: check the user name and the password"),
-            Error::TwoFactor => f.write_str("this Zimbra account signs in with a second step, which MailCraft can't take yet"),
+            Error::TwoFactor => f.write_str("this Zimbra account signs in with a second step, which Koja Mail can't take yet"),
             Error::MustResync => f.write_str("the Zimbra server can no longer say what changed since the last Send/Receive"),
             Error::NoSuchItem => f.write_str("the Zimbra server no longer has it"),
             Error::Busy(_) => f.write_str("the Zimbra server is busy and asked to be left alone for a while"),

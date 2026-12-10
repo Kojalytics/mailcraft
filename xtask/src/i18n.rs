@@ -929,7 +929,7 @@ fn dates(toks: &[Tok], file: &str, texts: &mut Texts) {
 
 // ---- The template and the catalogues. ----
 
-const HEADER: &str = "Project-Id-Version: MailCraft\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n";
+const HEADER: &str = "Project-Id-Version: Koja Mail\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n";
 
 /// The entry of a text found under `key` ([`Texts`]).
 fn entry_of(key: &str, f: &Found, forms: usize) -> Entry {

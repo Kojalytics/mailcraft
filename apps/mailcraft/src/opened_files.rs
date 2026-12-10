@@ -56,7 +56,7 @@ pub fn base() -> Option<PathBuf> {
             .filter(|p| p.is_absolute())
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")))
     }?;
-    cache.is_absolute().then(|| cache.join("MailCraft").join("Attachments"))
+    cache.is_absolute().then(|| cache.join("Koja Mail").join("Attachments"))
 }
 
 /// What the owner is told when the attachment `name` couldn't be opened, by why
@@ -260,7 +260,7 @@ mod tests {
     fn scratch(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!("mailcraft-opened-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
-        dir.join("MailCraft").join("Attachments")
+        dir.join("Koja Mail").join("Attachments")
     }
 
     #[test]

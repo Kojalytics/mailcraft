@@ -42,7 +42,7 @@ impl std::error::Error for DamagedStream {}
 fn io_error(e: &std::io::Error) -> ProtoError {
     if e.get_ref().is_some_and(|inner| inner.is::<DamagedStream>()) {
         return ProtoError::Io(said!(
-            "the encrypted connection was damaged on the way (this is usually antivirus or firewall software that scans mail connections: turn off its mail or SSL scanning for MailCraft, or ask the mail provider)"
+            "the encrypted connection was damaged on the way (this is usually antivirus or firewall software that scans mail connections: turn off its mail or SSL scanning for Koja Mail, or ask the mail provider)"
         ));
     }
     match e.kind() {
@@ -185,7 +185,7 @@ impl<S: Read + Write> Wire<S> {
     /// Exactly `n` bytes (at most [`MAX_LITERAL`]).
     pub(crate) fn read_block(&mut self, n: usize) -> Result<Vec<u8>, ProtoError> {
         if n > MAX_LITERAL {
-            return Err(ProtoError::Protocol(said!("the server sent {n} bytes in one piece, more than MailCraft accepts", n)));
+            return Err(ProtoError::Protocol(said!("the server sent {n} bytes in one piece, more than Koja Mail accepts", n)));
         }
         // The size is the server's word: memory is taken as the bytes arrive.
         let mut out = Vec::with_capacity(n.min(CHUNK));

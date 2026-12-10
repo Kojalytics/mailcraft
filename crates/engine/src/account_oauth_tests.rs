@@ -461,7 +461,7 @@ fn an_agent_is_shown_a_built_in_providers_sign_in_moved_to_another_client() {
         let said = crate::agent::describe(&s, "account.edit", &json!({"id": id, "clientId": "another-client"}));
         assert!(said.contains("as the client \u{201c}another-client\u{201d}"), "{provider}: {said}");
         let said = crate::agent::describe(&s, "account.edit", &json!({"id": id, "clientId": ""}));
-        assert!(said.contains("as MailCraft's own client"), "{provider}: {said}");
+        assert!(said.contains("as Koja Mail's own client"), "{provider}: {said}");
         let said = crate::agent::describe(&s, "account.edit", &json!({"id": id, "displayName": "Noor"}));
         assert!(!said.contains("client"), "{provider}: {said}");
     }

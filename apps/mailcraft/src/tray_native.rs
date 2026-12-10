@@ -31,14 +31,14 @@ impl Backend {
         let sync = MenuItem::with_id("mailcraft.tray.sync", sync, true, None);
         let quit = MenuItem::with_id("mailcraft.tray.quit", quit, true, None);
         let build = || -> Result<_, Box<dyn std::error::Error>> {
-            let [plain, badged] = super::icons().ok_or("MailCraft icon couldn't be read")?;
+            let [plain, badged] = super::icons().ok_or("Koja Mail icon couldn't be read")?;
             let plain = tray_icon::Icon::from_rgba(plain.rgba, plain.width, plain.height)?;
             let badged = tray_icon::Icon::from_rgba(badged.rgba, badged.width, badged.height)?;
             let menu = Menu::new();
             menu.append_items(&[&show, &sync, &PredefinedMenuItem::separator(), &quit])?;
             let icon = TrayIconBuilder::new()
                 .with_icon(plain.clone())
-                .with_tooltip("MailCraft")
+                .with_tooltip("Koja Mail")
                 .with_menu(Box::new(menu))
                 .with_menu_on_left_click(cfg!(target_os = "macos"))
                 .build()?;
@@ -47,7 +47,7 @@ impl Backend {
         let (icon, icons) = match build() {
             Ok((icon, icons)) => (Some(icon), Some(icons)),
             Err(e) => {
-                log::warn!("system tray unavailable; closing will exit MailCraft: {e}");
+                log::warn!("system tray unavailable; closing will exit Koja Mail: {e}");
                 (None, None)
             }
         };
