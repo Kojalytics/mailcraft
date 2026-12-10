@@ -3,8 +3,8 @@
 
 use crate::profile::Profile;
 use crate::symmetric::{Argon2Params, MAX_ADDRESS, SymmetricKind, VERSION, associated_data, inspect, open, open_bytes, seal, seal_with};
-use crate::tests::{CREATED, rng};
-use crate::{Error, Fingerprint, KeyRefusal, MAX_KEY_BYTES, SecretKey, make_key};
+use crate::tests::rng;
+use crate::{Error, Fingerprint, KeyRefusal, SecretKey};
 
 /// The cheapest parameters allowed, so the tests run quickly.
 const CHEAP: Argon2Params = Argon2Params { memory_kib: 19 * 1024, passes: 2, lanes: 1 };
@@ -16,8 +16,9 @@ fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
-fn key(seed: u64) -> SecretKey {
-    make_key(&mut rng(seed), CREATED).unwrap()
+/// One of the test keys (made once: see `tests::key`); `_seed` only names the test.
+fn key(_seed: u64) -> SecretKey {
+    crate::tests::key(3)
 }
 
 #[test]
@@ -136,13 +137,22 @@ fn the_longest_fields_fit_and_more_is_refused() {
     let k = key(206);
     let address = "a".repeat(MAX_ADDRESS);
     let lock = seal(&mut rng(207), SymmetricKind::Invite, &address, b"x", CHEAP, &k).unwrap();
-    assert!(lock.len() < MAX_KEY_BYTES, "{}", lock.len());
-    assert!(lock.len() < 11_000, "{}", lock.len());
+    // The secret key, the header and the tag: 61,755 + 45 + 16.
+    assert_eq!(lock.len(), 61_816);
+    let max = Profile::P1.limits().lock_bytes;
+    assert!(lock.len() <= max);
     assert_eq!(seal(&mut rng(208), SymmetricKind::Invite, &format!("{address}a"), b"x", CHEAP, &k).unwrap_err(), Error::Address);
     assert_eq!(seal(&mut rng(208), SymmetricKind::Invite, "", b"x", CHEAP, &k).unwrap_err(), Error::Address);
-    let too_long = vec![0; MAX_KEY_BYTES];
-    assert_eq!(seal_with(SymmetricKind::Invite, ADDRESS, b"x", CHEAP, Profile::P1, &[0; 28], &too_long).unwrap_err(), Error::TooLarge);
-    assert_eq!(inspect(&vec![1; MAX_KEY_BYTES + 1]).unwrap_err(), Error::TooLarge);
+    // At the limit, a lock is made and read; one byte more is refused, sealing or reading.
+    let at_max = vec![0; max - HEADER - 16];
+    let lock = seal_with(SymmetricKind::Invite, ADDRESS, b"x", CHEAP, Profile::P1, &[0; 28], &at_max).unwrap();
+    assert_eq!(lock.len(), max);
+    inspect(&lock).unwrap();
+    let over = vec![0; max - HEADER - 15];
+    assert_eq!(seal_with(SymmetricKind::Invite, ADDRESS, b"x", CHEAP, Profile::P1, &[0; 28], &over).unwrap_err(), Error::TooLarge);
+    let mut longer = lock.clone();
+    longer.push(0);
+    assert_eq!(inspect(&longer).unwrap_err(), Error::TooLarge);
 }
 
 #[test]

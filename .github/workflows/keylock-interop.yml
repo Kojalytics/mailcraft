@@ -1,14 +1,17 @@
 # Post-quantum mailbox keys against another RFC 9980 implementation (#2336): keylock makes a `p1`
-# key, a message and a public-key Key Lock; Sequoia (pure-Rust backend) reads the key, decrypts the
-# message, verifies the lock's signature and reads the key in it, and writes a message back, which
-# keylock checks by its headers and decrypts. Sequoia is never a dependency of anything shipped:
+# key (SLH-DSA-SHAKE-256s, algorithm 34, with an ML-KEM-1024+X448 subkey, algorithm 36), a message
+# and a public-key Key Lock; Sequoia (pure-Rust backend) reads the key and checks its algorithms,
+# verifies its self-signatures, decrypts the message, verifies the lock's signature and reads the
+# key in it, and writes a message back, which keylock checks by its headers and decrypts. Sequoia is never a dependency of anything shipped:
 # `interop/sequoia` is a workspace of its own. Two programs, because rPGP 0.21 and Sequoia 2 need
 # different generations of the ML-KEM crate. Runs when either side changes, and weekly.
 name: Keylock interop
 
 on:
   pull_request:
-    paths: [crates/keylock/**, interop/sequoia/**, .github/workflows/keylock-interop.yml]
+    # The root manifest and lockfile too: a bump of rPGP or of a crate under it (ml-kem, slh-dsa)
+    # changes only those.
+    paths: [crates/keylock/**, interop/sequoia/**, Cargo.toml, Cargo.lock, .github/workflows/keylock-interop.yml]
   schedule:
     - cron: '41 4 * * 2'
   workflow_dispatch:

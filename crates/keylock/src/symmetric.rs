@@ -21,7 +21,8 @@
 //!
 //! Associated data: `"MailCraft key lock v1\0"`, the header bytes (everything before the
 //! ciphertext: 45 for `p1`), the address's length as two bytes big-endian, the address. A server
-//! that stores locks reads the header with [`inspect`] and never the secret.
+//! that stores locks reads the header with [`inspect`] and never the secret. The whole lock is at
+//! most its profile's [`Limits::lock_bytes`](crate::Limits) (128 KiB for `p1`).
 
 use aes_gcm::aead::{Aead, KeyInit, Payload};
 use aes_gcm::{Aes256Gcm, Nonce};
@@ -31,7 +32,7 @@ use zeroize::Zeroizing;
 use crate::error::{Error, KeyRefusal};
 use crate::key::{SecretKey, check_secret_key};
 use crate::profile::Profile;
-use crate::{Fingerprint, MAX_KEY_BYTES};
+use crate::{Fingerprint, Limits};
 
 /// The only format version written and read.
 pub const VERSION: u8 = 1;
@@ -145,7 +146,7 @@ pub(crate) fn seal_with(
     let id = profile.id().as_bytes();
     let header = 2 + id.len() + FIXED;
     let total = header.saturating_add(plaintext.len()).saturating_add(TAG);
-    if total > MAX_KEY_BYTES {
+    if total > profile.limits().lock_bytes {
         return Err(Error::TooLarge);
     }
     let mut lock = Vec::with_capacity(total);
@@ -242,7 +243,7 @@ struct Parsed<'a> {
 
 /// Reads the header, whatever follows it.
 fn parse(lock: &[u8]) -> Result<Parsed<'_>, Error> {
-    if lock.len() > MAX_KEY_BYTES {
+    if lock.len() > Limits::largest().lock_bytes {
         return Err(Error::TooLarge);
     }
     let version = *lock.first().ok_or(Error::LockFormat("empty"))?;
@@ -252,6 +253,9 @@ fn parse(lock: &[u8]) -> Result<Parsed<'_>, Error> {
     let id_len = usize::from(*lock.get(1).ok_or(Error::LockFormat("short"))?);
     let id = lock.get(2..2 + id_len).ok_or(Error::LockFormat("short"))?;
     let profile = std::str::from_utf8(id).ok().and_then(Profile::from_id).ok_or(Error::LockProfile)?;
+    if lock.len() > profile.limits().lock_bytes {
+        return Err(Error::TooLarge);
+    }
     let at = 2 + id_len;
     let fixed = lock.get(at..at + FIXED).ok_or(Error::LockFormat("shorter than its header"))?;
     let (kind, rest) = fixed.split_first().ok_or(Error::LockFormat("short"))?;

@@ -3,42 +3,42 @@
 //! `p1` keys: making one, and the strict check of a public or secret key against the profile.
 //!
 //! The check runs in this order, and stops at the first refusal:
-//! 1. the framing and every packet's header, read here (`packets`): version 6, the primary
-//!    ML-DSA-65+Ed25519, exactly one ML-KEM-768+X25519 subkey, every signature v6 by algorithm 30
-//!    with a hash of 384 bits or more, no packet a `p1` key doesn't have. Nothing is verified
-//!    before this passes (the `ml-dsa` gate, see the crate's documentation);
+//! 1. the size and the framing, and every packet's header, read here (`packets`): version 6, the
+//!    primary SLH-DSA-SHAKE-256s (34), exactly one ML-KEM-1024+X448 subkey (36), every signature
+//!    v6 by algorithm 34 over SHA3-512, no packet a `p1` key doesn't have. Any other algorithm
+//!    (ML-DSA's 30 and 31, ML-KEM-768+X25519's 35, anything classical) is refused here, so nothing
+//!    is verified before this passes;
 //! 2. rPGP parses it, and writing it back must give the same bytes, so that nothing it skipped
 //!    or mended goes unnoticed;
 //! 3. no revocation, no expiry, the key flags, then the self-signatures and the subkey binding
 //!    verify;
 //! 4. the fingerprint the caller expects, and a trial encryption to the subkey. For a secret key,
-//!    the trial message is decrypted again with it, and the primary key's public halves are
-//!    derived again from its secret seeds and compared: rPGP doesn't check that a composite key's
-//!    secret halves belong to its public ones, so these two prove it. No signature is made.
+//!    the trial message is decrypted again with it, and the primary key's SLH-DSA public key is
+//!    derived again from its secret seeds (FIPS 205 `slh_keygen_internal`) and compared: rPGP
+//!    doesn't check that a key's secret half belongs to its public one, so these two prove it. No
+//!    signature is made.
 //!
 //! Everything after step 1 runs inside one `guard`, so a panic in rPGP on any of it is a refusal.
 
-use pgp::composed::{
-    Deserializable, EncryptionCaps, KeyType, SecretKeyParamsBuilder, SignedKeyDetails, SignedPublicKey, SignedSecretKey, SignedSecretSubKey,
-    SubkeyParamsBuilder,
-};
+use pgp::composed::{Deserializable, KeyType, SignedKeyDetails, SignedPublicKey, SignedSecretKey, SignedSecretSubKey};
 use pgp::crypto::aead::AeadAlgorithm;
 use pgp::crypto::hash::HashAlgorithm;
 use pgp::crypto::sym::SymmetricKeyAlgorithm;
 use pgp::packet::PacketTrait;
-use pgp::packet::{KeyFlags, Signature, SignatureConfig, SignatureType, Subpacket, SubpacketData};
+use pgp::packet::{KeyFlags, PubKeyInner, Signature, SignatureConfig, SignatureType, Subpacket, SubpacketData};
 use pgp::ser::Serialize;
 use pgp::types::{KeyDetails, KeyVersion, Password, PlainSecretParams, PublicParams, SecretParams, Timestamp};
 use rand_core::{CryptoRng, RngCore};
+use slh_dsa::{Shake256s, SigningKey as SlhSigningKey};
 use zeroize::Zeroizing;
 
 use crate::error::{Error, KeyRefusal};
 use crate::packets::{self, Reader, tag};
 use crate::profile::{Profile, ids};
-use crate::{Fingerprint, MAX_KEY_BYTES, guard};
+use crate::{Fingerprint, guard};
 
-/// The hash every signature this crate makes uses: SHA-512.
-pub(crate) const SIGNATURE_HASH: HashAlgorithm = HashAlgorithm::Sha512;
+/// The hash every `p1` signature uses: SHA3-512.
+pub(crate) const SIGNATURE_HASH: HashAlgorithm = HashAlgorithm::Sha3_512;
 
 /// A public `p1` key that passed [`check_public_key`] (or was made here).
 #[derive(Clone, Debug)]
@@ -105,10 +105,11 @@ impl SecretKey {
     }
 }
 
-/// Makes a `p1` key: an OpenPGP v6 key, ML-DSA-65+Ed25519 primary that certifies and signs, one
-/// ML-KEM-768+X25519 subkey for encryption, no expiry and no User ID, created at `created`
-/// (seconds since 1970). Its self-signatures use SHA-512 and say it takes SEIPD v2 with
-/// AES-256-OCB only.
+/// Makes a `p1` key: an OpenPGP v6 key, SLH-DSA-SHAKE-256s primary that certifies and signs, one
+/// ML-KEM-1024+X448 subkey for encryption, no expiry and no User ID, created at `created`
+/// (seconds since 1970). Its two self-signatures use SHA3-512 and say it takes SEIPD v2 with
+/// AES-256-OCB only. Each SLH-DSA-SHAKE-256s signature takes a while (about a second natively,
+/// longer in the browser).
 pub fn make_key<R: RngCore + CryptoRng>(rng: &mut R, created: u32) -> Result<SecretKey, Error> {
     let key = build(rng, created, &Shape::p1())?;
     let public = PublicKey::from_signed(key.to_public_key())?;
@@ -130,8 +131,8 @@ pub(crate) struct Shape {
 impl Shape {
     pub(crate) fn p1() -> Shape {
         Shape {
-            primary: KeyType::MlDsa65Ed25519,
-            subkeys: vec![KeyType::MlKem768X25519],
+            primary: KeyType::SlhDsaShake256s,
+            subkeys: vec![KeyType::MlKem1024X448],
             hash: SIGNATURE_HASH,
             direct_extra: vec![],
             binding_extra: vec![],
@@ -142,28 +143,21 @@ impl Shape {
     }
 }
 
-/// Makes a v6 key of `shape`. rPGP's builder makes the key packets; their self-signatures are
-/// made again here, so that they use the shape's hash (SHA-512) and the caller's time (rPGP's use
-/// SHA3-256 and the clock).
+/// Makes a v6 key of `shape`: rPGP makes the key material, and the packets and signatures are
+/// put together here, with the shape's hash and the caller's time (rPGP's own builder signs with
+/// SHA3-256 and reads the clock).
 pub(crate) fn build<R: RngCore + CryptoRng>(rng: &mut R, created: u32, shape: &Shape) -> Result<SignedSecretKey, Error> {
     let w = |e: pgp::errors::Error| Error::Write(e.to_string());
-    let b = |e: String| Error::Write(e);
     let at = Timestamp::from_secs(created);
-    let mut params = SecretKeyParamsBuilder::default();
-    params.version(KeyVersion::V6).key_type(shape.primary.clone()).can_certify(true).can_sign(true).created_at(at);
+    let (public, secret) = shape.primary.generate(&mut *rng).map_err(w)?;
+    let inner = PubKeyInner::new(KeyVersion::V6, shape.primary.to_alg(), at, None, public).map_err(w)?;
+    let primary = pgp::packet::SecretKey::new(pgp::packet::PublicKey::from_inner(inner).map_err(w)?, secret).map_err(w)?;
+    let mut made_subkeys = vec![];
     for sub in &shape.subkeys {
-        params.subkey(
-            SubkeyParamsBuilder::default()
-                .version(KeyVersion::V6)
-                .key_type(sub.clone())
-                .can_encrypt(EncryptionCaps::All)
-                .created_at(at)
-                .build()
-                .map_err(|e| b(e.to_string()))?,
-        );
+        let (public, secret) = sub.generate(&mut *rng).map_err(w)?;
+        let inner = PubKeyInner::new(KeyVersion::V6, sub.to_alg(), at, None, public).map_err(w)?;
+        made_subkeys.push(pgp::packet::SecretSubkey::new(pgp::packet::PublicSubkey::from_inner(inner).map_err(w)?, secret).map_err(w)?);
     }
-    let made = params.build().map_err(|e| b(e.to_string()))?.generate(&mut *rng).map_err(w)?;
-    let primary = made.primary_key;
     let regular = |d: SubpacketData| Subpacket::regular(d).map_err(w);
     let config = |rng: &mut R, typ: SignatureType, hashed: Vec<SubpacketData>| -> Result<SignatureConfig, Error> {
         let mut c = SignatureConfig::v6(&mut *rng, typ, primary.algorithm(), shape.hash).map_err(w)?;
@@ -184,7 +178,7 @@ pub(crate) fn build<R: RngCore + CryptoRng>(rng: &mut R, created: u32, shape: &S
         SubpacketData::KeyFlags(flags),
         SubpacketData::Features(features),
         SubpacketData::PreferredSymmetricAlgorithms(vec![SymmetricKeyAlgorithm::AES256].into()),
-        SubpacketData::PreferredHashAlgorithms(vec![HashAlgorithm::Sha512, HashAlgorithm::Sha3_512].into()),
+        SubpacketData::PreferredHashAlgorithms(vec![HashAlgorithm::Sha3_512].into()),
         SubpacketData::PreferredAeadAlgorithms(vec![(SymmetricKeyAlgorithm::AES256, AeadAlgorithm::Ocb)].into()),
     ];
     hashed.extend(shape.direct_extra.iter().cloned());
@@ -203,7 +197,7 @@ pub(crate) fn build<R: RngCore + CryptoRng>(rng: &mut R, created: u32, shape: &S
     }
 
     let mut subkeys = vec![];
-    for sub in made.secret_subkeys {
+    for sub in made_subkeys {
         let mut sub_flags = KeyFlags::default();
         sub_flags.set_encrypt_comms(true);
         sub_flags.set_encrypt_storage(true);
@@ -211,17 +205,17 @@ pub(crate) fn build<R: RngCore + CryptoRng>(rng: &mut R, created: u32, shape: &S
         hashed.extend(shape.binding_extra.iter().cloned());
         let mut sigs = vec![
             config(rng, SignatureType::SubkeyBinding, hashed)?
-                .sign_subkey_binding(&primary, primary.public_key(), &Password::empty(), sub.key.public_key())
+                .sign_subkey_binding(&primary, primary.public_key(), &Password::empty(), sub.public_key())
                 .map_err(w)?,
         ];
         if shape.revoke_subkey {
             sigs.push(
                 config(rng, SignatureType::SubkeyRevocation, vec![])?
-                    .sign_subkey_binding(&primary, primary.public_key(), &Password::empty(), sub.key.public_key())
+                    .sign_subkey_binding(&primary, primary.public_key(), &Password::empty(), sub.public_key())
                     .map_err(w)?,
             );
         }
-        subkeys.push(SignedSecretSubKey::new(sub.key, sigs));
+        subkeys.push(SignedSecretSubKey::new(sub, sigs));
     }
     let details = SignedKeyDetails::new(revocations, vec![direct], users, vec![]);
     Ok(SignedSecretKey::new(primary, details, vec![], subkeys))
@@ -280,20 +274,31 @@ pub fn check_secret_key<R: RngCore + CryptoRng>(bytes: &[u8], expected: Option<&
 
 const TRIAL: &[u8] = b"p1 trial";
 
-/// Whether the primary key's secret seeds give its public key: the Ed25519 public key from its
-/// secret key (RFC 8032) and the ML-DSA-65 public key from its seed ξ (FIPS 204
-/// ML-DSA.KeyGen_internal) by the `ml-dsa` 0.1 crate. No signature is made, so nothing runs on the
-/// secret through rPGP's `ml-dsa` 0.0.4, whose signing leaks timing.
-fn primary_secret_matches(key: &SignedSecretKey) -> bool {
-    let (SecretParams::Plain(PlainSecretParams::MlDsa65Ed25519(secret)), PublicParams::MlDsa65Ed25519(public)) =
+/// Whether the primary key's secret seeds give its public key: the SLH-DSA-SHAKE-256s secret key
+/// is `SK.seed || SK.prf || PK.seed || PK.root` (FIPS 205 §9.1), and FIPS 205's
+/// `slh_keygen_internal` on the three seeds must give back both the `PK.root` the secret key holds
+/// and the public key the key packet carries. No signature is made.
+pub(crate) fn primary_secret_matches(key: &SignedSecretKey) -> bool {
+    let (SecretParams::Plain(PlainSecretParams::SlhDsaShake256s(secret)), PublicParams::SlhDsaShake256s(public)) =
         (key.primary_key.secret_params(), key.primary_key.public_params())
     else {
         return false;
     };
-    let (ed, ml) = secret.as_bytes();
-    let ed_public = ed25519_dalek::SigningKey::from_bytes(ed).verifying_key();
-    let ml_public = ml_dsa::SigningKey::<ml_dsa::MlDsa65>::from_seed(&(*ml).into()).expanded_key().verifying_key().encode();
-    ed_public.as_bytes() == public.ed25519.as_bytes() && ml_public.as_slice() == public.ml_dsa.encode().as_slice()
+    let bytes = Zeroizing::new(secret.to_bytes());
+    slh_public_from_secret(&bytes).is_some_and(|derived| {
+        let public = public.key.to_bytes();
+        derived.as_slice() == public.as_slice() && bytes.get(64..) == Some(public.as_slice())
+    })
+}
+
+/// The SLH-DSA-SHAKE-256s public key (`PK.seed || PK.root`, 64 bytes) that FIPS 205's
+/// `slh_keygen_internal` makes from the seeds at the front of a 128-byte secret key.
+pub(crate) fn slh_public_from_secret(secret: &[u8; 128]) -> Option<[u8; 64]> {
+    let (sk_seed, rest) = secret.split_first_chunk::<32>()?;
+    let (sk_prf, rest) = rest.split_first_chunk::<32>()?;
+    let (pk_seed, _) = rest.split_first_chunk::<32>()?;
+    let key = SlhSigningKey::<Shake256s>::slh_keygen_internal(sk_seed, sk_prf, pk_seed);
+    <[u8; 64]>::try_from(key.as_ref().to_bytes().as_slice()).ok()
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -304,7 +309,7 @@ enum Kind {
 
 /// Step 1: framing and packet headers, before rPGP reads anything.
 fn prescan(bytes: &[u8], kind: Kind) -> Result<(), KeyRefusal> {
-    if bytes.len() > MAX_KEY_BYTES {
+    if bytes.len() > Profile::P1.limits().key_bytes {
         return Err(KeyRefusal::TooLarge);
     }
     let (primary_tag, subkey_tag, other_primary, other_subkey) = match kind {
@@ -329,7 +334,7 @@ fn prescan(bytes: &[u8], kind: Kind) -> Result<(), KeyRefusal> {
             if packet.tag != primary_tag {
                 return Err(KeyRefusal::Framing("the first packet is not a primary key"));
             }
-            key_packet(packet.content, kind, ids::ML_DSA65_ED25519, KeyRefusal::PrimaryAlgorithm)?;
+            key_packet(packet.content, kind, ids::SLH_DSA_SHAKE256S, KeyRefusal::PrimaryAlgorithm)?;
             continue;
         }
         match packet.tag {
@@ -338,11 +343,11 @@ fn prescan(bytes: &[u8], kind: Kind) -> Result<(), KeyRefusal> {
                 if subkeys > 1 {
                     return Err(KeyRefusal::SubkeyCount);
                 }
-                key_packet(packet.content, kind, ids::ML_KEM768_X25519, KeyRefusal::SubkeyAlgorithm)?;
+                key_packet(packet.content, kind, ids::ML_KEM1024_X448, KeyRefusal::SubkeyAlgorithm)?;
             }
             tag::SIGNATURE => {
                 let (version, _, alg, hash) = packets::signature_header(packet.content).ok_or(KeyRefusal::Framing("a short signature"))?;
-                if version != 6 || alg != ids::ML_DSA65_ED25519 || !ids::HASHES.contains(&hash) {
+                if version != 6 || alg != ids::SLH_DSA_SHAKE256S || hash != ids::SHA3_512 {
                     return Err(KeyRefusal::SignatureAlgorithm);
                 }
             }
@@ -385,10 +390,12 @@ fn key_packet(body: &[u8], kind: Kind, algorithm: u8, wrong: KeyRefusal) -> Resu
     Ok(())
 }
 
-/// Step 2: rPGP must have read exactly what was sent.
+/// Step 2: rPGP must have read exactly what was sent. The copy written back is wiped, as it holds
+/// a secret key's secret halves when it is one.
 fn same_bytes(key: &impl Serialize, bytes: &[u8]) -> Result<(), KeyRefusal> {
-    match key.to_bytes() {
-        Ok(again) if again == bytes => Ok(()),
+    let mut again = Zeroizing::new(Vec::with_capacity(bytes.len()));
+    match key.to_writer(&mut *again) {
+        Ok(()) if again.as_slice() == bytes => Ok(()),
         _ => Err(KeyRefusal::Unreadable),
     }
 }
@@ -443,11 +450,16 @@ fn check_details(details: &SignedKeyDetails, subkey_signatures: &[Signature]) ->
     Ok(())
 }
 
-/// No key expiration and no signature expiration (a zero duration means none, RFC 9580 §5.2.3.13).
+/// No key expiration and no signature expiration (a zero duration means none, RFC 9580 §5.2.3.13):
+/// every such hashed subpacket is looked at, not only the first.
 fn no_expiry(sig: &Signature) -> Result<(), KeyRefusal> {
-    let set = |d: Option<pgp::types::Duration>| d.is_some_and(|d| d.as_secs() != 0);
-    if set(sig.key_expiration_time()) || set(sig.signature_expiration_time()) {
-        return Err(KeyRefusal::Expires);
+    let config = sig.config().ok_or(KeyRefusal::Unreadable)?;
+    for p in &config.hashed_subpackets {
+        if let SubpacketData::KeyExpirationTime(d) | SubpacketData::SignatureExpirationTime(d) = &p.data
+            && d.as_secs() != 0
+        {
+            return Err(KeyRefusal::Expires);
+        }
     }
     Ok(())
 }

@@ -14,31 +14,39 @@
 //!   32       recipient: the fingerprint of the recipient's primary key
 //!    4 + n   message: its length, then an OpenPGP message (v6 PKESK to the recipient's
 //!            subkey, SEIPD v2) holding the locked transferable secret key
-//!    2 + n   signature: its length, then one v6 OpenPGP signature packet (type 0x00, SHA-512)
+//!    2 + n   signature: its length, then one v6 OpenPGP signature packet: type 0x00 (binary),
+//!            SLH-DSA-SHAKE-256s (34) over SHA3-512 (14), the signer's fingerprint as a hashed
+//!            Issuer Fingerprint subpacket, and no unhashed subpackets
 //! ```
 //!
 //! The signature is over the bound fields: `"MailCraft public-key lock v1\0"`, then everything
-//! above from the version to the recipient, then the SHA-512 hash of the message. Opening verifies
-//! it, against a signer the caller accepts (its roster), before the message is read at all.
+//! above from the version to the recipient, then the SHA3-512 hash of the message (the same Keccak
+//! family as the signature). Writer and reader use the one hash; a reader refuses any other.
+//! Opening verifies the signature, against a signer the caller accepts (its roster), before the
+//! message is read at all. The issuer is taken from the hashed subpackets only, and a signature
+//! with any unhashed subpacket is refused, so the form is canonical: nothing appended to the
+//! signature changes which key is asked for or whether the lock opens.
+//!
+//! The whole lock is at most its profile's [`Limits::lock_bytes`](crate::Limits) (128 KiB for
+//! `p1`), and its signature packet at most [`Limits::signature_bytes`](crate::Limits) (32 KiB).
 
 use pgp::composed::{Deserializable, DetachedSignature, SubpacketConfig};
 use pgp::packet::{SignatureType, Subpacket, SubpacketData};
+use pgp::types::Fingerprint as PgpFingerprint;
 use pgp::types::{KeyDetails, Password, Timestamp};
 use rand_core::{CryptoRng, RngCore};
-use sha2::{Digest, Sha512};
+use sha3::{Digest, Sha3_512};
 
 use crate::error::{Error, KeyRefusal};
 use crate::key::{PublicKey, SIGNATURE_HASH, SecretKey, check_secret_key};
 use crate::packets::{self, Reader, tag};
 use crate::profile::{Profile, ids};
 use crate::symmetric::check_address;
-use crate::{Fingerprint, MAX_KEY_BYTES, guard};
+use crate::{Fingerprint, Limits, guard};
 
 /// The only format version written and read.
 pub const VERSION: u8 = 1;
 const LABEL: &[u8] = b"MailCraft public-key lock v1\0";
-/// The longest signature packet read, in bytes (a `p1` one is about 3.5 KB).
-const MAX_SIGNATURE: usize = 8 * 1024;
 
 /// Whom a public-key lock is to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -146,7 +154,7 @@ pub fn seal<R: RngCore + CryptoRng>(
     lock.extend_from_slice(&message);
     lock.extend_from_slice(&u16::try_from(packet.len()).map_err(|_| Error::TooLarge)?.to_be_bytes());
     lock.extend_from_slice(&packet);
-    if lock.len() > MAX_KEY_BYTES {
+    if lock.len() > Profile::CURRENT.limits().lock_bytes {
         return Err(Error::TooLarge);
     }
     Ok(lock)
@@ -187,16 +195,17 @@ pub fn open<R: RngCore + CryptoRng>(
         return Err(Error::LockSignature);
     }
     match packets::signature_header(packet.content) {
-        Some((6, 0x00, ids::ML_DSA65_ED25519, hash)) if ids::HASHES.contains(&hash) => {}
+        Some((6, 0x00, ids::SLH_DSA_SHAKE256S, ids::SHA3_512)) => {}
         _ => return Err(Error::LockSignature),
+    }
+    if packets::v6_unhashed_len(packet.content) != Some(0) {
+        return Err(Error::LockSignature);
     }
     let signature = guard(|| DetachedSignature::from_bytes(parts.signature)).ok_or(Error::LockSignature)?.map_err(|_| Error::LockSignature)?;
     if signature.signature.typ() != Some(SignatureType::Binary) {
         return Err(Error::LockSignature);
     }
-    let issuers = signature.signature.issuer_fingerprint();
-    let [issuer] = issuers.as_slice() else { return Err(Error::LockSignature) };
-    let issuer = Fingerprint::from_pgp(issuer).ok_or(Error::LockSignature)?;
+    let issuer = hashed_issuer(&signature.signature).ok_or(Error::LockSignature)?;
     let signer_key = signer(&issuer).ok_or(Error::LockSigner)?;
     if signer_key.fingerprint() != issuer {
         return Err(Error::LockSigner);
@@ -209,12 +218,31 @@ pub fn open<R: RngCore + CryptoRng>(
     if named.len() != 1 {
         return Err(Error::LockFormat("a message to more than the recipient"));
     }
-    let plain = crate::message::decrypt(recipient, parts.message, MAX_KEY_BYTES)?;
+    let plain = crate::message::decrypt(recipient, parts.message, f.profile.limits().key_bytes)?;
     let key = check_secret_key(&plain, Some(&expected.locked), rng).map_err(|e| match e {
         KeyRefusal::WrongFingerprint => Error::LockMismatch,
         e => Error::Key(e),
     })?;
     Ok(Opened { key, generation: f.generation, signer: issuer })
+}
+
+/// The one issuer of a lock signature, from its hashed subpackets: exactly one Issuer Fingerprint
+/// there, and no unhashed subpacket at all (an unhashed area isn't signed, so anyone could add to
+/// it).
+fn hashed_issuer(signature: &pgp::packet::Signature) -> Option<Fingerprint> {
+    let config = signature.config()?;
+    if !config.unhashed_subpackets.is_empty() {
+        return None;
+    }
+    let mut issuers = config.hashed_subpackets.iter().filter_map(|p| match &p.data {
+        SubpacketData::IssuerFingerprint(fp) => Some(fp),
+        _ => None,
+    });
+    let issuer: &PgpFingerprint = issuers.next()?;
+    if issuers.next().is_some() {
+        return None;
+    }
+    Fingerprint::from_pgp(issuer)
 }
 
 struct Parts<'a> {
@@ -225,7 +253,7 @@ struct Parts<'a> {
 }
 
 fn split(lock: &[u8]) -> Result<Parts<'_>, Error> {
-    if lock.len() > MAX_KEY_BYTES {
+    if lock.len() > Limits::largest().lock_bytes {
         return Err(Error::TooLarge);
     }
     let mut at = Cursor { buf: lock, pos: 0 };
@@ -236,6 +264,10 @@ fn split(lock: &[u8]) -> Result<Parts<'_>, Error> {
     let profile_len = usize::from(at.byte()?);
     let profile = std::str::from_utf8(at.take(profile_len)?).map_err(|_| Error::LockProfile)?;
     let profile = Profile::from_id(profile).ok_or(Error::LockProfile)?;
+    let limits = profile.limits();
+    if lock.len() > limits.lock_bytes {
+        return Err(Error::TooLarge);
+    }
     let kind = PublicKind::from_code(at.byte()?).ok_or(Error::LockFormat("an unknown kind"))?;
     let mailbox_len = usize::from(at.u16()?);
     let mailbox = std::str::from_utf8(at.take(mailbox_len)?).map_err(|_| Error::LockFormat("a mailbox that isn't UTF-8"))?;
@@ -246,10 +278,13 @@ fn split(lock: &[u8]) -> Result<Parts<'_>, Error> {
     let message_len = usize::try_from(at.u32()?).map_err(|_| Error::TooLarge)?;
     let message = at.take(message_len)?;
     let signature_len = usize::from(at.u16()?);
-    if signature_len > MAX_SIGNATURE {
+    if signature_len > limits.signature_bytes {
         return Err(Error::LockFormat("a signature that is too long"));
     }
     let signature = at.take(signature_len)?;
+    if message.is_empty() || signature.is_empty() {
+        return Err(Error::LockFormat("an empty message or signature"));
+    }
     if at.pos != lock.len() {
         return Err(Error::LockFormat("trailing bytes"));
     }
@@ -272,12 +307,12 @@ fn fields_bytes(f: &Fields) -> Vec<u8> {
 }
 
 /// What the signature covers: the label, the fields from the version to the recipient, and the
-/// SHA-512 hash of the message.
+/// SHA3-512 hash of the message.
 pub(crate) fn bound_bytes(head: &[u8], message: &[u8]) -> Vec<u8> {
     let mut out = Vec::with_capacity(LABEL.len() + head.len() + 64);
     out.extend_from_slice(LABEL);
     out.extend_from_slice(head);
-    out.extend_from_slice(&Sha512::digest(message));
+    out.extend_from_slice(&Sha3_512::digest(message));
     out
 }
 

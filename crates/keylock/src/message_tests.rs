@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 use crate::packets::tag;
-use crate::tests::{CREATED, packet, rng, split};
-use crate::{Error, Fingerprint, MessageRefusal, check_message_headers, decrypt, encrypt, make_key};
+use crate::tests::{key, packet, rng, split};
+use crate::{Error, Fingerprint, MessageRefusal, check_message_headers, decrypt, encrypt};
 
 /// A message to one fresh key: (key, message bytes, the PKESK's range, the PKESK body).
 fn one() -> (crate::SecretKey, Vec<u8>, std::ops::Range<usize>, Vec<u8>) {
     let mut r = rng(100);
-    let key = make_key(&mut r, CREATED).unwrap();
+    let key = key(0);
     let message = encrypt(&mut r, &[key.public()], &b"Hello, p1"[..]).unwrap();
     let (t, body, range) = split(&message)[0].clone();
     assert_eq!(t, tag::PKESK);
@@ -36,8 +36,7 @@ fn round_trip_and_header_check() {
 #[test]
 fn to_two_generations() {
     let mut r = rng(101);
-    let a = make_key(&mut r, CREATED).unwrap();
-    let b = make_key(&mut r, CREATED).unwrap();
+    let (a, b) = (key(0), key(1));
     let message = encrypt(&mut r, &[a.public(), b.public()], &b"both"[..]).unwrap();
     let subs = [a.public().encryption_fingerprint(), b.public().encryption_fingerprint()];
     assert_eq!(check_message_headers(&message, &subs), Ok(()));
@@ -45,11 +44,22 @@ fn to_two_generations() {
     assert_eq!(decrypt(&b, &message, 64).unwrap().as_slice(), b"both");
 }
 
+/// No more recipients are written than are read.
+#[test]
+fn at_most_64_recipients() {
+    let k = crate::tests::key(0);
+    let mut r = rng(104);
+    let many = vec![k.public(); crate::MAX_RECIPIENTS + 1];
+    assert!(matches!(encrypt(&mut r, &many, &b"x"[..]), Err(Error::Write(_))));
+    let message = encrypt(&mut r, &many[1..], &b"x"[..]).unwrap();
+    assert_eq!(check_message_headers(&message, &[k.public().encryption_fingerprint()]), Ok(()));
+}
+
 #[test]
 fn another_key_is_refused() {
     let (key, message, _, _) = one();
     assert_eq!(check_message_headers(&message, &[Fingerprint([1; 32])]), Err(MessageRefusal::UnknownRecipient));
-    let other = make_key(&mut rng(102), CREATED).unwrap();
+    let other = crate::tests::key(1);
     assert_eq!(decrypt(&other, &message, 64), Err(Error::Message(MessageRefusal::UnknownRecipient)));
     assert_eq!(decrypt(&key, &message, 3), Err(Error::TooLarge));
 }
@@ -75,9 +85,13 @@ fn every_refusal_in_the_header_check() {
     v4.extend_from_slice(&body[35..]);
     assert_eq!(check(&with_pkesk(&message, &range, &v4)), Err(MessageRefusal::UnknownRecipient));
 
-    let mut x25519 = body.clone();
-    x25519[35] = 25;
-    assert_eq!(check(&with_pkesk(&message, &range, &x25519)), Err(MessageRefusal::PkeskAlgorithm));
+    // Any algorithm but ML-KEM-1024+X448 (36): X25519, X448, ML-KEM-768+X25519.
+    assert_eq!(body[35], 36);
+    for alg in [25, 26, 35] {
+        let mut other = body.clone();
+        other[35] = alg;
+        assert_eq!(check(&with_pkesk(&message, &range, &other)), Err(MessageRefusal::PkeskAlgorithm), "{alg}");
+    }
 
     let mut skesk = packet(tag::SKESK, &[6, 0, 9, 2]);
     skesk.extend_from_slice(&message);

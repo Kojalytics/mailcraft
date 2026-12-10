@@ -4,11 +4,14 @@
 //! other, run by `.github/workflows/keylock-interop.yml`). They can't be one program: rPGP 0.21 and
 //! Sequoia 2 need different generations of the ML-KEM crate. So they meet in a directory:
 //!
-//! - `interop make <dir>` writes a `p1` key (`key.pub`, `key.sec`), a message to it
-//!   (`to-sequoia.msg`), a public-key lock to it (`lock.bin`) of the key in `locked.pub`, signed by
-//!   the key in `signer.pub`;
-//! - Sequoia reads them all and writes `from-sequoia.msg`, a message to `key.pub`;
-//! - `interop check <dir>` checks that message by its headers and decrypts it.
+//! - `interop make <dir>` writes a `p1` key (`key.pub`, `key.sec`: SLH-DSA-SHAKE-256s, algorithm 34,
+//!   with an ML-KEM-1024+X448 subkey, algorithm 36), a message to it (`to-sequoia.msg`: a v6 PKESK
+//!   by algorithm 36 and SEIPD v2), a public-key lock to it (`lock.bin`) of the key in
+//!   `locked.pub`, signed by the key in `signer.pub` (SLH-DSA-SHAKE-256s over SHA3-512);
+//! - Sequoia reads them all, checks their algorithms, verifies every signature, decrypts the
+//!   message and the lock, and writes `from-sequoia.msg`, a message to `key.pub`;
+//! - `interop check <dir>` checks that message by its headers (a v6 PKESK by algorithm 36 to the
+//!   subkey, then SEIPD v2) and decrypts it.
 
 use std::path::Path;
 
@@ -47,7 +50,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             if decrypt(&key, &message, 1024)?.as_slice() != b"from Sequoia" {
                 return Err("keylock decrypted something else".into());
             }
-            println!("keylock checks Sequoia's message by its headers and decrypts it");
+            println!("keylock checks Sequoia's message by its headers (v6 PKESK, ML-KEM-1024+X448, SEIPD v2) and decrypts it");
         }
         _ => return Err("usage: interop make|check <dir>".into()),
     }

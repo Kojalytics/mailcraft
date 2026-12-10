@@ -1,45 +1,46 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! The recovery verifier: how a Recovery phrase or file proves itself without the server ever
-//! holding it. From the seed the phrase or file gives (the output of its Argon2id), HKDF-SHA-512
-//! (RFC 5869) derives two 32-byte seeds, each with its own label:
+//! holding it. It is one SLH-DSA-SHAKE-256s key pair (FIPS 205). From the seed the phrase or file
+//! gives (the output of its Argon2id), HKDF-SHA-512 (RFC 5869, empty salt, the whole seed as its
+//! input) derives FIPS 205's three 32-byte seeds, each with its own label:
 //!
-//! - `"MailCraft recovery verifier v1 Ed25519"`: an Ed25519 key (RFC 8032), the seed as its
-//!   secret key;
-//! - `"MailCraft recovery verifier v1 ML-DSA-65"`: an ML-DSA-65 key (FIPS 204), the seed as ξ of
-//!   ML-DSA.KeyGen_internal.
+//! - `SK.seed`: `"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s SK.seed"`;
+//! - `SK.prf`: `"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s SK.prf"`;
+//! - `PK.seed`: `"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s PK.seed"`.
 //!
-//! HKDF's salt is empty and its input is the whole seed. The verifier ([`Verifier`]) is the two
-//! public keys, Ed25519's 32 bytes then ML-DSA-65's 1,952; a signature is Ed25519's 64 bytes then
-//! ML-DSA-65's 3,309, made deterministically with the context string
-//! `"MailCraft recovery verifier v1"`. Both halves must verify. ML-DSA is the `ml-dsa` crate at 0.1,
-//! which refuses the malleable signatures 0.0.4 accepted.
+//! The key pair is made from them with FIPS 205's `slh_keygen_internal`. The verifier
+//! ([`Verifier`]) is the 64-byte public key, `PK.seed || PK.root`; a signature is one
+//! SLH-DSA-SHAKE-256s signature, 29,792 bytes, made with FIPS 205's deterministic `slh_sign` and
+//! the context string `"MailCraft recovery verifier v1"`. Making one takes about a second
+//! natively, longer in the browser; checking one is quick.
 
-use ed25519_dalek::Signer;
 use hkdf::Hkdf;
 use hmac::{Hmac, Mac};
-use ml_dsa::{EncodedSignature, EncodedVerifyingKey, MlDsa65, Signature, SigningKey, VerifyingKey};
 use sha2::Sha512;
+use slh_dsa::{Shake256s, Signature, SigningKey, VerifyingKey};
 use zeroize::Zeroizing;
 
 use crate::error::Error;
 
-const LABEL_ED25519: &[u8] = b"MailCraft recovery verifier v1 Ed25519";
-const LABEL_ML_DSA: &[u8] = b"MailCraft recovery verifier v1 ML-DSA-65";
+const LABEL_SK_SEED: &[u8] = b"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s SK.seed";
+const LABEL_SK_PRF: &[u8] = b"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s SK.prf";
+const LABEL_PK_SEED: &[u8] = b"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s PK.seed";
 const LABEL_DUMMY: &[u8] = b"MailCraft recovery verifier v1 dummy";
 const CONTEXT: &[u8] = b"MailCraft recovery verifier v1";
 
 /// The shortest seed taken, in bytes.
 pub const MIN_SEED: usize = 32;
-/// A verifier's length: Ed25519's public key, then ML-DSA-65's.
-pub const VERIFIER_LEN: usize = 32 + 1952;
-/// A signature's length: Ed25519's, then ML-DSA-65's.
-pub const SIGNATURE_LEN: usize = 64 + 3309;
+/// A verifier's length: an SLH-DSA-SHAKE-256s public key.
+pub const VERIFIER_LEN: usize = 64;
+/// A signature's length: an SLH-DSA-SHAKE-256s signature.
+pub const SIGNATURE_LEN: usize = 29_792;
 
-/// The two secret keys, derived from a seed; they never leave the device that has the phrase.
+/// The secret key, derived from a seed; it never leaves the device that has the phrase.
+// lean: `slh-dsa` 0.0.3's key isn't wiped when dropped (its seeds stay in freed memory); wipe it
+// when the crate offers `zeroize`.
 pub struct VerifierKey {
-    ed25519: ed25519_dalek::SigningKey,
-    ml_dsa: SigningKey<MlDsa65>,
+    key: SigningKey<Shake256s>,
 }
 
 impl std::fmt::Debug for VerifierKey {
@@ -48,11 +49,10 @@ impl std::fmt::Debug for VerifierKey {
     }
 }
 
-/// The two public keys, which the server stores.
+/// The public key, which the server stores.
 #[derive(Clone, PartialEq)]
 pub struct Verifier {
-    ed25519: ed25519_dalek::VerifyingKey,
-    ml_dsa: VerifyingKey<MlDsa65>,
+    key: VerifyingKey<Shake256s>,
 }
 
 impl std::fmt::Debug for Verifier {
@@ -61,30 +61,38 @@ impl std::fmt::Debug for Verifier {
     }
 }
 
-/// Derives the verifier's key pairs from `seed` (at least 32 bytes).
-pub fn derive(seed: &[u8]) -> Result<VerifierKey, Error> {
+/// FIPS 205's three seeds, `SK.seed`, `SK.prf` and `PK.seed`, from `seed` (at least 32 bytes).
+pub(crate) fn seeds(seed: &[u8]) -> Result<[Zeroizing<[u8; 32]>; 3], Error> {
     if seed.len() < MIN_SEED {
         return Err(Error::VerifierFormat);
     }
     let hk = Hkdf::<Sha512>::new(None, seed);
-    let mut ed = Zeroizing::new([0u8; 32]);
-    let mut ml = Zeroizing::new([0u8; 32]);
-    hk.expand(LABEL_ED25519, ed.as_mut_slice()).map_err(|_| Error::VerifierFormat)?;
-    hk.expand(LABEL_ML_DSA, ml.as_mut_slice()).map_err(|_| Error::VerifierFormat)?;
-    Ok(VerifierKey { ed25519: ed25519_dalek::SigningKey::from_bytes(&ed), ml_dsa: SigningKey::<MlDsa65>::from_seed(&(*ml).into()) })
+    let mut out = [Zeroizing::new([0u8; 32]), Zeroizing::new([0u8; 32]), Zeroizing::new([0u8; 32])];
+    for (label, part) in [LABEL_SK_SEED, LABEL_SK_PRF, LABEL_PK_SEED].into_iter().zip(out.iter_mut()) {
+        hk.expand(label, part.as_mut_slice()).map_err(|_| Error::VerifierFormat)?;
+    }
+    Ok(out)
+}
+
+/// Derives the verifier's key pair from `seed` (at least 32 bytes).
+pub fn derive(seed: &[u8]) -> Result<VerifierKey, Error> {
+    let [sk_seed, sk_prf, pk_seed] = seeds(seed)?;
+    Ok(VerifierKey { key: SigningKey::<Shake256s>::slh_keygen_internal(sk_seed.as_slice(), sk_prf.as_slice(), pk_seed.as_slice()) })
 }
 
 /// Stand-in verifiers for addresses that have no Recovery phrase, so that an answer doesn't tell
-/// whether an address exists. The set is made once, when the server starts ([`DummyVerifiers::new`]);
-/// [`DummyVerifiers::pick`] gives an address the same one every time, by HMAC-SHA-512, and makes
-/// no key. The caller must make the unknown address's path otherwise the same as a known one's:
-/// the address normalised the same way (case and the rest) before both the lookup and `pick`, the
-/// same lookups, then [`Verifier::from_bytes`] and [`Verifier::verify`] on the bytes picked, as on
-/// the bytes stored. It may call `pick` on every request, known address or not, so that the HMAC
-/// costs the same either way.
+/// whether an address exists. Any 64 bytes are a well-formed SLH-DSA-SHAKE-256s public key, so a
+/// stand-in is 64 bytes from HKDF-SHA-512 and no key is made. The set is made once, when the server
+/// starts ([`DummyVerifiers::new`]); [`DummyVerifiers::pick`] gives an address the same one every
+/// time, by HMAC-SHA-512. The caller must make the unknown address's path otherwise the same as a
+/// known one's: the address normalised the same way (case and the rest) before both the lookup and
+/// `pick`, the same lookups, then [`Verifier::from_bytes`] and [`Verifier::verify`] on the bytes
+/// picked, as on the bytes stored (checking a signature takes the same work whichever key it is).
+/// It may call `pick` on every request, known address or not, so that the HMAC costs the same
+/// either way.
 pub struct DummyVerifiers {
     pick_key: Zeroizing<[u8; 64]>,
-    set: Vec<Vec<u8>>,
+    set: Vec<[u8; VERIFIER_LEN]>,
 }
 
 impl std::fmt::Debug for DummyVerifiers {
@@ -93,7 +101,7 @@ impl std::fmt::Debug for DummyVerifiers {
     }
 }
 
-/// The most stand-in verifiers a set holds (each takes one key generation to make).
+/// The most stand-in verifiers a set holds.
 pub const MAX_DUMMIES: usize = 1024;
 
 impl DummyVerifiers {
@@ -108,10 +116,10 @@ impl DummyVerifiers {
         hk.expand(b"pick", pick_key.as_mut_slice()).map_err(|_| Error::VerifierFormat)?;
         let mut set = Vec::with_capacity(count);
         for i in 0..count {
-            let mut seed = Zeroizing::new([0u8; 64]);
+            let mut verifier = [0u8; VERIFIER_LEN];
             let index = u32::try_from(i).map_err(|_| Error::VerifierFormat)?.to_be_bytes();
-            hk.expand_multi_info(&[b"verifier ", &index], seed.as_mut_slice()).map_err(|_| Error::VerifierFormat)?;
-            set.push(derive(seed.as_slice())?.verifier().to_bytes());
+            hk.expand_multi_info(&[b"verifier ", &index], &mut verifier).map_err(|_| Error::VerifierFormat)?;
+            set.push(verifier);
         }
         Ok(DummyVerifiers { pick_key, set })
     }
@@ -126,58 +134,44 @@ impl DummyVerifiers {
         // lean: a 64-bit value modulo at most 1024 is biased by under 2^-53; unseen.
         let len = u64::try_from(self.set.len()).unwrap_or(1).max(1);
         let index = usize::try_from(u64::from_be_bytes(first) % len).unwrap_or(0);
-        self.set.get(index).map_or(&[], Vec::as_slice)
+        self.set.get(index).map_or(&[], |v| v.as_slice())
     }
 }
 
 impl VerifierKey {
     /// The public half, for the server.
     pub fn verifier(&self) -> Verifier {
-        Verifier { ed25519: self.ed25519.verifying_key(), ml_dsa: self.ml_dsa.expanded_key().verifying_key() }
+        Verifier { key: self.key.as_ref().clone() }
     }
 
-    /// Signs `challenge` with both keys: [`SIGNATURE_LEN`] bytes.
+    /// Signs `challenge`: [`SIGNATURE_LEN`] bytes, the same each time for the same key and
+    /// challenge.
     pub fn sign(&self, challenge: &[u8]) -> Result<Vec<u8>, Error> {
-        let ed = self.ed25519.sign(challenge);
-        let ml = self.ml_dsa.expanded_key().sign_deterministic(challenge, CONTEXT).map_err(|_| Error::VerifierFormat)?;
-        let mut out = Vec::with_capacity(SIGNATURE_LEN);
-        out.extend_from_slice(&ed.to_bytes());
-        out.extend_from_slice(ml.encode().as_slice());
-        Ok(out)
+        let signature = self.key.try_sign_with_context(challenge, CONTEXT, None).map_err(|_| Error::VerifierFormat)?;
+        Ok(signature.to_vec())
     }
 }
 
 impl Verifier {
     /// The stored form: [`VERIFIER_LEN`] bytes.
     pub fn to_bytes(&self) -> Vec<u8> {
-        let mut out = Vec::with_capacity(VERIFIER_LEN);
-        out.extend_from_slice(self.ed25519.as_bytes());
-        out.extend_from_slice(self.ml_dsa.encode().as_slice());
-        out
+        self.key.to_vec()
     }
 
-    /// Reads the stored form.
+    /// Reads the stored form: any [`VERIFIER_LEN`] bytes.
     pub fn from_bytes(bytes: &[u8]) -> Result<Verifier, Error> {
         if bytes.len() != VERIFIER_LEN {
             return Err(Error::VerifierFormat);
         }
-        let (ed, ml) = bytes.split_at(32);
-        let ed = <[u8; 32]>::try_from(ed).map_err(|_| Error::VerifierFormat)?;
-        let ed25519 = ed25519_dalek::VerifyingKey::from_bytes(&ed).map_err(|_| Error::VerifierFormat)?;
-        let ml = EncodedVerifyingKey::<MlDsa65>::try_from(ml).map_err(|_| Error::VerifierFormat)?;
-        Ok(Verifier { ed25519, ml_dsa: VerifyingKey::<MlDsa65>::decode(&ml) })
+        VerifyingKey::<Shake256s>::try_from(bytes).map(|key| Verifier { key }).map_err(|_| Error::VerifierFormat)
     }
 
-    /// Checks a signature over `challenge`: both halves must verify.
+    /// Checks a signature over `challenge`.
     pub fn verify(&self, challenge: &[u8], signature: &[u8]) -> Result<(), Error> {
         if signature.len() != SIGNATURE_LEN {
             return Err(Error::VerifierFormat);
         }
-        let (ed, ml) = signature.split_at(64);
-        let ed = ed25519_dalek::Signature::from_slice(ed).map_err(|_| Error::VerifierFormat)?;
-        let ml = EncodedSignature::<MlDsa65>::try_from(ml).map_err(|_| Error::VerifierFormat)?;
-        let ed_ok = self.ed25519.verify_strict(challenge, &ed).is_ok();
-        let ml_ok = Signature::<MlDsa65>::decode(&ml).is_some_and(|s| self.ml_dsa.verify_with_context(challenge, CONTEXT, &s));
-        if ed_ok && ml_ok { Ok(()) } else { Err(Error::VerifierSignature) }
+        let signature = Signature::<Shake256s>::try_from(signature).map_err(|_| Error::VerifierFormat)?;
+        self.key.try_verify_with_context(challenge, CONTEXT, &signature).map_err(|_| Error::VerifierSignature)
     }
 }

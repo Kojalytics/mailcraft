@@ -7,19 +7,19 @@
 #[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
 #[non_exhaustive]
 pub enum KeyRefusal {
-    #[error("the key is larger than 32 KiB")]
+    #[error("the key is larger than its profile allows (128 KiB for p1)")]
     TooLarge,
     #[error("the key is not OpenPGP binary packets: {0}")]
     Framing(&'static str),
     #[error("the key is not a version 6 OpenPGP key (RFC 9580)")]
     NotV6,
-    #[error("the primary key is not ML-DSA-65+Ed25519 (RFC 9980)")]
+    #[error("the primary key is not SLH-DSA-SHAKE-256s (RFC 9980, algorithm 34)")]
     PrimaryAlgorithm,
-    #[error("the encryption subkey is not ML-KEM-768+X25519 (RFC 9980)")]
+    #[error("the encryption subkey is not ML-KEM-1024+X448 (RFC 9980, algorithm 36)")]
     SubkeyAlgorithm,
     #[error("the key must have exactly one encryption subkey")]
     SubkeyCount,
-    #[error("a signature on the key is not a version 6 ML-DSA-65+Ed25519 signature with SHA-384 or stronger")]
+    #[error("a signature on the key is not a version 6 SLH-DSA-SHAKE-256s signature over SHA3-512")]
     SignatureAlgorithm,
     #[error("the key holds a packet a p1 key doesn't have")]
     UnexpectedPacket,
@@ -47,7 +47,7 @@ pub enum KeyRefusal {
     WrongFingerprint,
     #[error("a trial encryption to the subkey failed")]
     TrialEncryption,
-    #[error("the primary key's secret halves don't give its public key")]
+    #[error("the primary key's secret seeds don't give its public key")]
     PrimaryMismatch,
 }
 
@@ -65,7 +65,7 @@ pub enum MessageRefusal {
     AnonymousRecipient,
     #[error("a session key packet is not to one of the mailbox's own subkeys")]
     UnknownRecipient,
-    #[error("a session key packet is not ML-KEM-768+X25519")]
+    #[error("a session key packet is not ML-KEM-1024+X448 (RFC 9980, algorithm 36)")]
     PkeskAlgorithm,
     #[error("the message has a password-encrypted session key packet")]
     Skesk,

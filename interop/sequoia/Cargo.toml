@@ -12,7 +12,7 @@ edition = "2024"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-# Sequoia's pure-Rust backend, which does ML-KEM and ML-DSA through RustCrypto.
+# Sequoia's pure-Rust backend, which does ML-KEM and SLH-DSA through RustCrypto.
 sequoia-openpgp = { version = "2.4", default-features = false, features = ["crypto-rust", "allow-experimental-crypto", "allow-variable-time-crypto"] }
 anyhow = "1"
 

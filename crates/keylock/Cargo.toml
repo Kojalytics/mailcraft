@@ -3,30 +3,30 @@ name = "mailcraft-keylock"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "MailCraft post-quantum mailbox keys: the p1 OpenPGP key profile, messages to it, key lock formats and the hybrid recovery verifier; no I/O and no clock of its own"
+description = "MailCraft post-quantum mailbox keys: the p1 OpenPGP key profile (SLH-DSA-SHAKE-256s, ML-KEM-1024), messages to it, key lock formats and the recovery verifier; no I/O and no clock of its own"
 
 [lints]
 workspace = true
 
 [dependencies]
-# RFC 9580 and RFC 9980 (ML-KEM-768+X25519, ML-DSA-65+Ed25519) through rPGP's `pqc` feature.
+# RFC 9580 and RFC 9980 (SLH-DSA-SHAKE-256s, ML-KEM-1024+X448) through rPGP's `pqc` feature.
 pgp = { workspace = true, features = ["pqc"] }
 thiserror = { workspace = true }
 # The plaintext `encrypt` hands rPGP without a copy (rPGP's own type for it).
 bytes = "1"
 # The random numbers rPGP takes (its generation of `rand_core`).
 rand_core = { version = "0.6", default-features = false, features = ["std"] }
-# rPGP's generation of RustCrypto: SHA-512, HKDF-SHA-512, Argon2id and AES-256-GCM.
+# rPGP's generation of RustCrypto: SHA-512, SHA3-512, HKDF-SHA-512, Argon2id and AES-256-GCM.
 sha2 = { version = "0.10", default-features = false }
+sha3 = { workspace = true }
 hkdf = "0.12"
 argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
 aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc"] }
-# The recovery verifier's two halves, called directly (not through rPGP): FIPS 204 ML-DSA-65 at
-# 0.1 or later, and Ed25519.
-ml-dsa = { version = "0.1.2", default-features = false, features = ["zeroize"] }
+# FIPS 205 SLH-DSA, the version rPGP uses (one copy in the tree): the recovery verifier, and the
+# primary key's public key derived again from its secret seeds.
+slh-dsa = "0.0.3"
 # The fixed set of dummy recovery verifiers is picked by HMAC-SHA-512 (already under `hkdf`).
 hmac = "0.12"
-ed25519-dalek = { workspace = true }
 zeroize = { version = "1", default-features = false, features = ["alloc"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
@@ -34,3 +34,5 @@ pgp = { workspace = true, features = ["pqc", "wasm"] }
 
 [dev-dependencies]
 rand = { version = "0.8", default-features = false, features = ["std", "std_rng"] }
+# The NIST ACVP vectors (`testdata/acvp/`).
+serde_json = { workspace = true }

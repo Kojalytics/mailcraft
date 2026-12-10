@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use pgp::composed::{DetachedSignature, SubpacketConfig};
+use pgp::composed::{Deserializable, DetachedSignature, SubpacketConfig};
 use pgp::packet::{Subpacket, SubpacketData};
 use pgp::types::{KeyDetails, Password, Timestamp};
 
 use crate::public_lock::{Expected, PublicKind, VERSION, bound_bytes, inspect, open, seal};
-use crate::tests::{CREATED, rng};
-use crate::{Error, Fingerprint, MAX_KEY_BYTES, MessageRefusal, PublicKey, SecretKey, check_public_key, check_secret_key, make_key};
+use crate::tests::{CREATED, key, rng};
+use crate::{Error, Fingerprint, Limits, MessageRefusal, Profile, PublicKey, SecretKey, check_public_key, check_secret_key};
 
 const MAILBOX: &str = "kit@example.org";
 
@@ -17,9 +17,9 @@ struct Three {
     signer: SecretKey,
 }
 
-fn three(seed: u64) -> Three {
-    let mut r = rng(seed);
-    Three { locked: make_key(&mut r, CREATED).unwrap(), recipient: make_key(&mut r, CREATED).unwrap(), signer: make_key(&mut r, CREATED).unwrap() }
+/// The three test keys (made once: see `tests::key`); `_seed` only names the test.
+fn three(_seed: u64) -> Three {
+    Three { locked: key(0), recipient: key(1), signer: key(2) }
 }
 
 fn expected(t: &Three, generation: u32) -> Expected<'static> {
@@ -28,18 +28,22 @@ fn expected(t: &Three, generation: u32) -> Expected<'static> {
 
 /// A lock of `head` and `message` with a good signature by `t.signer` over them.
 fn signed(t: &Three, head: &[u8], message: &[u8]) -> Vec<u8> {
+    signed_with(t, head, message, vec![SubpacketData::IssuerFingerprint(t.signer.key.primary_key.fingerprint())], vec![])
+}
+
+/// The same, with these hashed subpackets after the creation time, and these unhashed ones.
+fn signed_with(t: &Three, head: &[u8], message: &[u8], hashed: Vec<SubpacketData>, unhashed: Vec<SubpacketData>) -> Vec<u8> {
     let bound = bound_bytes(head, message);
-    let hashed = vec![
-        Subpacket::regular(SubpacketData::SignatureCreationTime(Timestamp::from_secs(CREATED))).unwrap(),
-        Subpacket::regular(SubpacketData::IssuerFingerprint(t.signer.key.primary_key.fingerprint())).unwrap(),
-    ];
+    let mut all = vec![Subpacket::regular(SubpacketData::SignatureCreationTime(Timestamp::from_secs(CREATED))).unwrap()];
+    all.extend(hashed.into_iter().map(|d| Subpacket::regular(d).unwrap()));
+    let unhashed = unhashed.into_iter().map(|d| Subpacket::regular(d).unwrap()).collect();
     let sig = DetachedSignature::sign_binary_data_with_subpackets(
         rng(314),
         &t.signer.key.primary_key,
         &Password::empty(),
-        pgp::crypto::hash::HashAlgorithm::Sha512,
+        pgp::crypto::hash::HashAlgorithm::Sha3_512,
         bound.as_slice(),
-        SubpacketConfig::UserDefined { hashed, unhashed: vec![] },
+        SubpacketConfig::UserDefined { hashed: all, unhashed },
     )
     .unwrap();
     let sig = pgp::ser::Serialize::to_bytes(&sig).unwrap();
@@ -201,6 +205,44 @@ fn the_signature_is_verified_before_the_message_is_read() {
     assert_eq!(open(&forged, expected(&t, 3), &t.recipient, roster(&t.signer), &mut rng(315)).unwrap_err(), Error::LockSignature);
 }
 
+/// The issuer comes from the hashed subpackets only, and a signature with anything unhashed is
+/// refused: an issuer (another's, or the signer's own again), or any other subpacket. So is a
+/// signature with no hashed issuer, or two.
+#[test]
+fn only_a_canonical_signature_opens() {
+    let t = three(335);
+    let lock = sealed(&t, 336);
+    let head = &lock[..head_len(MAILBOX)];
+    let message_len = u32::from_be_bytes(lock[head.len()..head.len() + 4].try_into().unwrap()) as usize;
+    let message = &lock[head.len() + 4..head.len() + 4 + message_len];
+    let r = &mut rng(337);
+    let ours = SubpacketData::IssuerFingerprint(t.signer.key.primary_key.fingerprint());
+    let theirs = SubpacketData::IssuerFingerprint(t.recipient.key.primary_key.fingerprint());
+    // The control: the same signature, built here, opens.
+    let good = signed(&t, head, message);
+    open(&good, expected(&t, 3), &t.recipient, roster(&t.signer), r).unwrap();
+    for (hashed, unhashed) in [
+        (vec![ours.clone()], vec![theirs.clone()]),
+        (vec![ours.clone()], vec![ours.clone()]),
+        (vec![ours.clone()], vec![SubpacketData::SignatureCreationTime(Timestamp::from_secs(CREATED))]),
+        (vec![], vec![ours.clone()]),
+        (vec![ours.clone(), ours.clone()], vec![]),
+        (vec![ours.clone(), theirs.clone()], vec![]),
+    ] {
+        let lock = signed_with(&t, head, message, hashed.clone(), unhashed.clone());
+        assert_eq!(open(&lock, expected(&t, 3), &t.recipient, roster(&t.signer), r).unwrap_err(), Error::LockSignature, "{hashed:?} {unhashed:?}");
+    }
+    // An unhashed issuer appended to the stored lock's own signature, by hand: refused by header.
+    let at = head.len() + 4 + message_len;
+    let mut sig = pgp::composed::DetachedSignature::from_bytes(&lock[at + 2..]).unwrap();
+    sig.signature.unhashed_subpacket_push(Subpacket::regular(theirs).unwrap()).unwrap();
+    let sig = pgp::ser::Serialize::to_bytes(&sig).unwrap();
+    let mut appended = lock[..at].to_vec();
+    appended.extend_from_slice(&(sig.len() as u16).to_be_bytes());
+    appended.extend_from_slice(&sig);
+    assert_eq!(open(&appended, expected(&t, 3), &t.recipient, roster(&t.signer), r).unwrap_err(), Error::LockSignature);
+}
+
 #[test]
 fn unknown_and_older_versions_and_profiles_are_refused() {
     let t = three(316);
@@ -225,21 +267,60 @@ fn the_longest_fields_fit_under_the_cap() {
     let t = three(319);
     let mailbox = "m".repeat(crate::symmetric::MAX_ADDRESS);
     let lock = seal(&mut rng(320), PublicKind::OlderGeneration, &mailbox, u32::MAX, &t.locked, t.recipient.public(), &t.signer, u32::MAX).unwrap();
-    // About 15.3 KB measured for `p1` with 264 bytes of fields; this has the longest mailbox.
-    assert!(lock.len() < MAX_KEY_BYTES, "{}", lock.len());
-    assert!((14_000..17_000).contains(&lock.len()), "{}", lock.len());
+    // The size measured for `p1` with the longest mailbox.
+    assert_eq!(lock.len(), LONGEST_LOCK);
+    assert!(lock.len() <= Profile::P1.limits().lock_bytes);
     let as_older =
         Expected { kind: PublicKind::OlderGeneration, mailbox: &mailbox, generation: Some(u32::MAX), locked: t.locked.public().fingerprint() };
     open(&lock, as_older, &t.recipient, roster(&t.signer), &mut rng(321)).unwrap();
-    assert_eq!(inspect(&vec![1u8; MAX_KEY_BYTES + 1]).unwrap_err(), Error::TooLarge);
 }
 
-/// A lock made once and kept (`testdata/`): it must keep opening, to the same key.
+/// A `p1` public-key lock's size, measured, with the longest mailbox (320 bytes).
+const LONGEST_LOCK: usize = 94_040;
+
+/// A lock of exactly the profile's limit is read; one byte more is refused by its size. The same
+/// for the signature field.
+#[test]
+fn the_size_limits_hold_at_the_boundary() {
+    let limits = Profile::P1.limits();
+    assert_eq!(Limits::largest(), limits);
+    assert_eq!((limits.key_bytes, limits.lock_bytes, limits.signature_bytes), (128 * 1024, 128 * 1024, 32 * 1024));
+    // version, profile, kind, mailbox, generation, recipient; then a message of any bytes and a
+    // signature field: the shape alone, nothing verified.
+    let lock = |message: usize, signature: usize| {
+        let mut out = vec![VERSION, 2, b'p', b'1', PublicKind::Device.code()];
+        out.extend_from_slice(&(MAILBOX.len() as u16).to_be_bytes());
+        out.extend_from_slice(MAILBOX.as_bytes());
+        out.extend_from_slice(&[0; 4 + 32]);
+        out.extend_from_slice(&(message as u32).to_be_bytes());
+        out.extend(std::iter::repeat_n(0x55, message));
+        out.extend_from_slice(&(signature as u16).to_be_bytes());
+        out.extend(std::iter::repeat_n(0x55, signature));
+        out
+    };
+    let fixed = lock(0, 0).len();
+    let at_max = lock(limits.lock_bytes - fixed - 100, 100);
+    assert_eq!(at_max.len(), limits.lock_bytes);
+    inspect(&at_max).unwrap();
+    assert_eq!(inspect(&lock(limits.lock_bytes - fixed - 99, 100)).unwrap_err(), Error::TooLarge);
+    inspect(&lock(10, limits.signature_bytes)).unwrap();
+    // Neither payload may be empty.
+    assert_eq!(inspect(&lock(0, 10)).unwrap_err(), Error::LockFormat("an empty message or signature"));
+    assert_eq!(inspect(&lock(10, 0)).unwrap_err(), Error::LockFormat("an empty message or signature"));
+    assert_eq!(inspect(&lock(10, limits.signature_bytes + 1)).unwrap_err(), Error::LockFormat("a signature that is too long"));
+}
+
+fn testdata(name: &str) -> Vec<u8> {
+    std::fs::read(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata").join(name)).unwrap()
+}
+
+/// A lock made once and kept (`testdata/`): it must keep opening, to the same key. The files are
+/// read when the test runs, so `write_fixtures` builds without them.
 #[test]
 fn known_answer() {
-    let lock = include_bytes!("../testdata/lock-v1.bin");
-    let recipient = check_secret_key(include_bytes!("../testdata/lock-v1-recipient.key"), None, &mut rng(322)).unwrap();
-    let signer = check_public_key(include_bytes!("../testdata/lock-v1-signer.pub"), None, &mut rng(322)).unwrap();
+    let lock = &testdata("lock-v1.bin");
+    let recipient = check_secret_key(&testdata("lock-v1-recipient.key"), None, &mut rng(322)).unwrap();
+    let signer = check_public_key(&testdata("lock-v1-signer.pub"), None, &mut rng(322)).unwrap();
     let roster = |fp: &Fingerprint| (*fp == signer.fingerprint()).then(|| signer.clone());
     let as_device =
         Expected { kind: PublicKind::Device, mailbox: MAILBOX, generation: Some(3), locked: Fingerprint::from_hex(LOCKED_FINGERPRINT).unwrap() };
@@ -247,7 +328,7 @@ fn known_answer() {
     assert_eq!(opened.key.public().fingerprint().to_hex(), LOCKED_FINGERPRINT);
 }
 
-const LOCKED_FINGERPRINT: &str = "8a7ab1bab19419b49cd2503423e16ea16deb512d12a6bb4a14b7169571df8c6d";
+const LOCKED_FINGERPRINT: &str = "ff3b2b45ede891cbce09e43999da43a5ba6d9131c98554566f375c3b0ae28b0c";
 
 /// Writes the fixtures `known_answer` reads, once: `cargo test -p mailcraft-keylock -- --ignored
 /// write_fixtures` with MAILCRAFT_KEYLOCK_WRITE_FIXTURES set.
@@ -273,10 +354,10 @@ fn write_fixtures() {
 fn write_fuzz_seeds() {
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fuzz/seeds/keylock");
     std::fs::create_dir_all(&dir).unwrap();
-    let recipient = include_bytes!("../testdata/lock-v1-recipient.key");
-    std::fs::write(dir.join("lock-v1.bin"), include_bytes!("../testdata/lock-v1.bin")).unwrap();
+    let recipient = &testdata("lock-v1-recipient.key");
+    std::fs::write(dir.join("lock-v1.bin"), testdata("lock-v1.bin")).unwrap();
     std::fs::write(dir.join("recipient.key"), recipient).unwrap();
-    std::fs::write(dir.join("signer.pub"), include_bytes!("../testdata/lock-v1-signer.pub")).unwrap();
+    std::fs::write(dir.join("signer.pub"), testdata("lock-v1-signer.pub")).unwrap();
     let recipient = check_secret_key(recipient, None, &mut rng(340)).unwrap();
     std::fs::write(dir.join("message.bin"), crate::encrypt(&mut rng(341), &[recipient.public()], &b"seed"[..]).unwrap()).unwrap();
     let symmetric = crate::symmetric::seal(
@@ -302,11 +383,11 @@ fn write_fuzz_seeds() {
 fn hostile_locks_never_panic() {
     let t = three(324);
     let lock = sealed(&t, 325);
-    for cut in (0..lock.len()).step_by(101) {
+    for cut in (0..lock.len()).step_by(997) {
         let _ = inspect(&lock[..cut]);
         let _ = open(&lock[..cut], expected(&t, 3), &t.recipient, roster(&t.signer), &mut rng(326));
     }
-    for at in (0..lock.len()).step_by(257) {
+    for at in (0..lock.len()).step_by(1499) {
         let mut changed = lock.clone();
         changed[at] ^= 0x81;
         assert!(open(&changed, expected(&t, 3), &t.recipient, roster(&t.signer), &mut rng(326)).is_err(), "byte {at}");

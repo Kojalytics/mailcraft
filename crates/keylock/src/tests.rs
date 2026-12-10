@@ -2,10 +2,13 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Helpers shared by the tests.
 
+use std::sync::OnceLock;
+
 use rand::SeedableRng;
 use rand::rngs::StdRng;
 
 use crate::packets::Reader;
+use crate::{SecretKey, make_key};
 
 /// A seeded source of random numbers, so that a failure repeats.
 pub(crate) fn rng(seed: u64) -> StdRng {
@@ -14,6 +17,13 @@ pub(crate) fn rng(seed: u64) -> StdRng {
 
 /// 2026-12-01T00:00:00Z.
 pub(crate) const CREATED: u32 = 1_796_083_200;
+
+/// One of four `p1` keys, made once for all the tests: making one takes two SLH-DSA-SHAKE-256s
+/// signatures, which are slow.
+pub(crate) fn key(i: usize) -> SecretKey {
+    static KEYS: [OnceLock<SecretKey>; 4] = [const { OnceLock::new() }; 4];
+    KEYS[i].get_or_init(|| make_key(&mut rng(1000 + i as u64), CREATED).unwrap()).clone()
+}
 
 /// One packet, OpenPGP format, with a five-octet length.
 pub(crate) fn packet(tag: u8, body: &[u8]) -> Vec<u8> {

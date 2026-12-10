@@ -1,17 +1,20 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! MailCraft's post-quantum mailbox keys (#2336): one OpenPGP key profile, messages to it, the
-//! two Key Lock formats and the hybrid recovery verifier. No I/O and no clock of its own (the
-//! caller hands in the time and the random numbers), so it builds for the browser too.
+//! two Key Lock formats and the recovery verifier. No I/O and no clock of its own (the caller hands
+//! in the time and the random numbers), so it builds for the browser too.
 //!
 //! - **Profile `p1`** ([`Profile`], [`PROFILES`]): an OpenPGP v6 key (RFC 9580) whose primary
-//!   key is ML-DSA-65+Ed25519 (RFC 9980, algorithm 30) and whose one encryption subkey is
-//!   ML-KEM-768+X25519 (algorithm 35), with no expiry. [`make_key`] makes one; [`check_public_key`]
-//!   refuses anything else, reading the version and algorithm of every packet from its header
-//!   before any signature is verified.
+//!   key is SLH-DSA-SHAKE-256s (RFC 9980, algorithm 34) and whose one encryption subkey is
+//!   ML-KEM-1024+X448 (algorithm 36), every signature over SHA3-512, with no expiry. [`make_key`]
+//!   makes one; [`check_public_key`] refuses anything else, reading the version, algorithm and hash
+//!   of every packet from its header before any signature is verified. Each profile carries its
+//!   size limits ([`Limits`]).
 //! - **Messages** ([`encrypt`], [`decrypt`], [`check_message_headers`]): v6 PKESK to the subkey and
 //!   SEIPD v2 with AES-256-OCB. The header check says whether a message is exactly that, to given
-//!   subkeys, without decrypting it.
+//!   subkeys, without decrypting it. Their confidentiality rests on ML-KEM-1024 alone: the
+//!   subkey's X448 half is there only because OpenPGP has no ML-KEM-only algorithm, and nothing
+//!   here counts on it.
 //! - **Symmetric Key Lock, format v1** ([`symmetric`]): Argon2id and AES-256-GCM, with the
 //!   format version, the key's profile, the lock kind and the address in the associated data;
 //!   opening checks the key it holds is the one expected.
@@ -19,17 +22,16 @@
 //!   subkey and a detached signature by the locking key over the bound fields; opening verifies
 //!   the signature, against a signer the caller accepts, before anything is decrypted, and checks
 //!   the key it holds is the one expected.
-//! - **Recovery verifier** ([`recovery`]): ML-DSA-65 (FIPS 204) and Ed25519 key pairs derived by
-//!   HKDF-SHA-512 from a seed; both signatures must verify. A fixed set of stand-ins answers for
-//!   addresses without one.
+//! - **Recovery verifier** ([`recovery`]): an SLH-DSA-SHAKE-256s key pair (FIPS 205) derived by
+//!   HKDF-SHA-512 from a seed. Stand-ins answer for addresses without one.
 //!
-//! The OpenPGP cryptography is rPGP's (`pgp`, MIT OR Apache-2.0, with its `pqc` feature). rPGP
-//! 0.21.1 verifies the ML-DSA half of a composite signature with `ml-dsa` 0.0.4, which accepts some
-//! malleable signatures (GHSA-5x2r-hc65-25f9). The Ed25519 half must verify too, so that gives no
-//! forgery, but until rPGP moves to `ml-dsa` 0.1 the post-quantum half of an OpenPGP signature is
-//! not relied on: the key check refuses by version and algorithm before it verifies anything, and
-//! the recovery verifier calls `ml-dsa` 0.1 directly. Take rPGP's release that moves to `ml-dsa`
-//! 0.1 as soon as it is out.
+//! The OpenPGP cryptography is rPGP's (`pgp`, MIT OR Apache-2.0, with its `pqc` feature); SLH-DSA
+//! is the `slh-dsa` crate rPGP uses, called directly for the recovery verifier and to derive a
+//! primary key's public key from its secret seeds again. SLH-DSA is the only protection of every
+//! signature here, so the crate's tests run NIST's ACVP SLH-DSA-SHAKE-256s vectors against the
+//! version in the lockfile. rPGP's `pqc` feature also brings `ml-dsa` 0.0.4, which accepts some
+//! malleable signatures (GHSA-5x2r-hc65-25f9); no path here reaches it, because every key and
+//! signature is refused by its algorithm id (ML-DSA is 30 and 31) before anything is verified.
 //!
 //! Everything from outside is hostile: nothing here panics on any bytes, sizes are capped and work
 //! is linear in the input. A panic inside rPGP is caught and becomes a refusal where panics
@@ -46,6 +48,8 @@ pub mod public_lock;
 pub mod recovery;
 pub mod symmetric;
 
+#[cfg(test)]
+mod acvp_tests;
 #[cfg(test)]
 mod key_tests;
 #[cfg(test)]
@@ -66,12 +70,8 @@ mod vector_tests;
 pub use bytes::Bytes;
 pub use error::{Error, KeyRefusal, MessageRefusal};
 pub use key::{PublicKey, SecretKey, check_public_key, check_secret_key, make_key};
-pub use message::{check_message_headers, decrypt, encrypt};
-pub use profile::{PROFILES, Profile};
-
-/// The largest Mailbox Key upload, public or secret, and the largest stored Key Lock, in decoded
-/// bytes. A `p1` public-key lock is about 15 KB and a `p2` one about 21 KB, so 16 KiB is too close.
-pub const MAX_KEY_BYTES: usize = 32 * 1024;
+pub use message::{MAX_RECIPIENTS, check_message_headers, decrypt, encrypt};
+pub use profile::{Limits, PROFILES, Profile};
 
 /// A v6 OpenPGP fingerprint (RFC 9580 §5.5.4.3): SHA-256 over the key's packet, 32 bytes.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]

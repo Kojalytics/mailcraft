@@ -15,11 +15,11 @@ reason = "Unmaintained notice, not a vulnerability: zvariant_derive was merged i
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2023-0071"
-reason = "rsa Marvin attack: a timing leak of a private key while it decrypts or signs. rsa is reached only through rPGP 0.21, whose RSA code never runs on a key MailCraft holds: mailcraft-keylock's SecretKey is made only by make_key or check_secret_key, both of which hold it to ML-DSA-65+Ed25519 and ML-KEM-768+X25519, and mailcraft-openpgp only verifies. This ignore must be justified again before MailCraft signs or decrypts with any other kind of key it holds (#30, #2336; kept in step with deny.toml)"
+reason = "rsa Marvin attack: a timing leak of a private key while it decrypts or signs. rsa is reached only through rPGP 0.21, whose RSA code never runs on a key MailCraft holds: mailcraft-keylock's SecretKey is made only by make_key or check_secret_key, both of which hold it to SLH-DSA-SHAKE-256s and ML-KEM-1024+X448, and mailcraft-openpgp only verifies. This ignore must be justified again before MailCraft signs or decrypts with any other kind of key it holds (#30, #2336; kept in step with deny.toml)"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0387"
-reason = "crypto-bigint 0.5 timing on secret integers. crypto-bigint 0.5 is reached only through cx448 and elliptic-curve, which never run on a key MailCraft holds: mailcraft-keylock's SecretKey is made only by make_key or check_secret_key, both of which hold it to ML-DSA-65+Ed25519 and ML-KEM-768+X25519, and mailcraft-openpgp only verifies. This ignore must be justified again before MailCraft signs or decrypts with any other kind of key it holds (#30, #2336; kept in step with deny.toml)"
+reason = "crypto-bigint 0.5 timing on secret integers. crypto-bigint 0.5 is reached through cx448, which runs on the X448 half of a p1 subkey when mailcraft-keylock decrypts a message. That half is counted as worth nothing: the message rests on ML-KEM-1024 alone (the ml-kem crate, which doesn't use crypto-bigint), so a timing leak of it takes no protection away. Its other path, elliptic-curve, never runs on a key MailCraft holds, and mailcraft-openpgp only verifies. This ignore must be justified again before MailCraft signs or decrypts with any other kind of key it holds, or counts X448 for anything (#30, #2336; kept in step with deny.toml)"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2024-0370"
@@ -35,7 +35,7 @@ reason = "curve25519-dalek 4.1.3 is pinned by rPGP 0.21, the newest release; its
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2025-0144"
-reason = "ml-dsa 0.0.4 timing side-channel while signing, through rPGP 0.21.1's pqc feature in mailcraft-keylock (#2336). The composite signature is no defence (a leaked ML-DSA key plus a later break of Ed25519 is the post-quantum threat itself); what bounds it is that signing is local and rare (only when a device makes a key or a Key Lock, never on request from outside) and that no public-key Key Lock kind goes live until rPGP is on ml-dsa 0.1 or later. The recovery verifier uses ml-dsa 0.1 directly. Drop when rPGP moves to ml-dsa 0.1 (kept in step with deny.toml)"
+reason = "ml-dsa 0.0.4 timing side-channel while signing, through rPGP 0.21.1's pqc feature in mailcraft-keylock (#2336). No keylock path signs with ML-DSA: profile p1's keys and locks are SLH-DSA-SHAKE-256s, make_key makes nothing else, and the key checks refuse ML-DSA (algorithms 30 and 31) by their packet headers. Drop when rPGP moves to ml-dsa 0.1 (kept in step with deny.toml)"
 
 [[IgnoredVulns]]
 id = "GHSA-hcp2-x6j4-29j7"
@@ -43,4 +43,4 @@ reason = "The same advisory as RUSTSEC-2025-0144 (ml-dsa 0.0.4 signing timing), 
 
 [[IgnoredVulns]]
 id = "GHSA-5x2r-hc65-25f9"
-reason = "ml-dsa 0.0.4 accepts some malleable signatures, through rPGP 0.21.1's pqc feature in mailcraft-keylock (#2336): every signature it verifies is composite ML-DSA-65+Ed25519 (RFC 9980) and the Ed25519 half must verify too, so no forgery follows; the key check refuses other algorithms by their packet headers before verifying anything, and the recovery verifier uses ml-dsa 0.1 directly. Drop when rPGP moves to ml-dsa 0.1 (#2336)"
+reason = "ml-dsa 0.0.4 accepts some malleable signatures, through rPGP 0.21.1's pqc feature in mailcraft-keylock (#2336). No keylock path verifies an ML-DSA signature: every key and lock signature must be SLH-DSA-SHAKE-256s (algorithm 34), and anything else, ML-DSA's 30 and 31 included, is refused by its packet header before any signature is verified. The recovery verifier is SLH-DSA too. Drop when rPGP moves to ml-dsa 0.1 (kept in step with deny.toml)"

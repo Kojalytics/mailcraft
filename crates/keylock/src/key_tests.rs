@@ -9,8 +9,8 @@ use pgp::types::{Duration, KeyVersion};
 
 use crate::key::{Shape, build};
 use crate::packets::tag;
-use crate::tests::{CREATED, rng, split};
-use crate::{Fingerprint, KeyRefusal, MAX_KEY_BYTES, check_public_key, check_secret_key, make_key};
+use crate::tests::{CREATED, key, rng, split};
+use crate::{Fingerprint, KeyRefusal, Profile, check_public_key, check_secret_key, make_key};
 
 fn public_bytes(key: &SignedSecretKey) -> Vec<u8> {
     key.to_public_key().to_bytes().unwrap()
@@ -35,18 +35,25 @@ fn a_made_key_passes_both_checks() {
     assert_eq!(checked.profile(), crate::Profile::P1);
     let again = check_secret_key(&secret, Some(&fp), &mut r).unwrap();
     assert_eq!(again.public().fingerprint(), fp);
-    // The sizes measured for the profile: about 10.1 KB public and 10.3 KB secret.
-    assert!((9_000..11_000).contains(&public.len()), "{}", public.len());
-    assert!((9_000..11_000).contains(&secret.len()), "{}", secret.len());
-    // v6, SHA-512 self-signatures, no User ID.
+    // The sizes measured for the profile.
+    assert_eq!(public.len(), PUBLIC_LEN);
+    assert_eq!(secret.len(), SECRET_LEN);
+    assert!(secret.len() <= Profile::P1.limits().key_bytes);
+    // v6, two SLH-DSA-SHAKE-256s self-signatures over SHA3-512, no User ID.
     let packets = split(&public);
     assert_eq!(packets.iter().filter(|p| p.0 == tag::USER_ID).count(), 0);
-    for (t, body, _) in &packets {
-        if *t == tag::SIGNATURE {
-            assert_eq!((body[0], body[2], body[3]), (6, 30, 10));
-        }
+    let sigs: Vec<_> = packets.iter().filter(|p| p.0 == tag::SIGNATURE).collect();
+    assert_eq!(sigs.len(), 2);
+    for (_, body, _) in sigs {
+        assert_eq!((body[0], body[2], body[3]), (6, 34, 14));
     }
+    let algorithms: Vec<_> = packets.iter().filter(|p| p.0 != tag::SIGNATURE).map(|p| (p.0, p.1[0], p.1[5])).collect();
+    assert_eq!(algorithms, [(tag::PUBLIC_KEY, 6, 34), (tag::PUBLIC_SUBKEY, 6, 36)]);
 }
+
+/// A `p1` key's size in bytes, public and secret, as measured.
+const PUBLIC_LEN: usize = 61_504;
+const SECRET_LEN: usize = 61_755;
 
 #[test]
 fn a_user_id_is_allowed_in_a_public_key_but_not_a_locked_one() {
@@ -79,8 +86,7 @@ fn a_v4_key_is_refused() {
 
 #[test]
 fn a_librepgp_v5_key_is_refused_by_its_version() {
-    let key = make_key(&mut rng(6), CREATED).unwrap();
-    let mut bytes = key.public().to_bytes().unwrap();
+    let mut bytes = key(0).public().to_bytes().unwrap();
     let first = split(&bytes)[0].2.clone();
     // The version octet is the first byte of the first packet's body (after a 3-byte header here).
     let header = first.end - first.start - split(&bytes)[0].1.len();
@@ -97,6 +103,43 @@ fn a_classical_v6_key_is_refused() {
     assert_eq!(check_public_key(&public_bytes(&key), None, &mut rng(9)).unwrap_err(), KeyRefusal::PrimaryAlgorithm);
 }
 
+/// The algorithms RFC 9980 has besides `p1`'s are refused by the key packet's header: ML-DSA-65+Ed25519
+/// (30) and ML-DSA-87+Ed448 (31) as the primary, ML-KEM-768+X25519 (35) as the subkey.
+#[test]
+fn other_post_quantum_algorithms_are_refused_by_header() {
+    let key = shaped(46, |s| {
+        s.primary = KeyType::MlDsa65Ed25519;
+        s.subkeys = vec![KeyType::MlKem768X25519];
+    });
+    assert_eq!(check_public_key(&public_bytes(&key), None, &mut rng(47)).unwrap_err(), KeyRefusal::PrimaryAlgorithm);
+    let key = shaped(48, |s| s.primary = KeyType::MlDsa87Ed448);
+    assert_eq!(check_public_key(&public_bytes(&key), None, &mut rng(49)).unwrap_err(), KeyRefusal::PrimaryAlgorithm);
+    // A `p1` key whose subkey packet says ML-KEM-768+X25519 (35), or X448 alone (26), is refused
+    // by that octet.
+    let bytes = crate::tests::key(0).public().to_bytes().unwrap();
+    let (_, body, range) = split(&bytes).into_iter().find(|p| p.0 == tag::PUBLIC_SUBKEY).unwrap();
+    for alg in [35, 26] {
+        let mut changed = bytes.clone();
+        changed[range.end - body.len() + 5] = alg;
+        assert_eq!(check_public_key(&changed, None, &mut rng(51)).unwrap_err(), KeyRefusal::SubkeyAlgorithm, "{alg}");
+    }
+}
+
+/// A signature whose header names another algorithm (30, 31, 35 or a classical one) is refused
+/// before any signature is verified.
+#[test]
+fn a_signature_by_another_algorithm_is_refused_by_header() {
+    let bytes = key(0).public().to_bytes().unwrap();
+    for sig in split(&bytes).into_iter().filter(|p| p.0 == tag::SIGNATURE) {
+        let at = sig.2.end - sig.1.len() + 2;
+        for alg in [30, 31, 35, 27, 22] {
+            let mut changed = bytes.clone();
+            changed[at] = alg;
+            assert_eq!(check_public_key(&changed, None, &mut rng(52)).unwrap_err(), KeyRefusal::SignatureAlgorithm, "{alg}");
+        }
+    }
+}
+
 #[test]
 fn a_classical_subkey_is_refused() {
     let key = shaped(10, |s| s.subkeys = vec![KeyType::X25519]);
@@ -105,21 +148,36 @@ fn a_classical_subkey_is_refused() {
 
 #[test]
 fn a_second_subkey_or_none_is_refused() {
-    let key = shaped(12, |s| s.subkeys = vec![KeyType::MlKem768X25519, KeyType::MlKem768X25519]);
+    let key = shaped(12, |s| s.subkeys = vec![KeyType::MlKem1024X448, KeyType::MlKem1024X448]);
     assert_eq!(check_public_key(&public_bytes(&key), None, &mut rng(13)).unwrap_err(), KeyRefusal::SubkeyCount);
     let key = shaped(14, |s| s.subkeys = vec![]);
     assert_eq!(check_public_key(&public_bytes(&key), None, &mut rng(15)).unwrap_err(), KeyRefusal::SubkeyCount);
 }
 
+/// SHA3-512 is the one hash: a key signed over SHA-512 is refused, and so is any other hash octet,
+/// before anything is verified.
 #[test]
-fn a_weak_hash_is_refused_before_anything_is_verified() {
-    let key = shaped(16, |s| s.hash = HashAlgorithm::Sha256);
+fn any_hash_but_sha3_512_is_refused_before_anything_is_verified() {
+    let key = shaped(16, |s| s.hash = HashAlgorithm::Sha512);
     assert_eq!(check_public_key(&public_bytes(&key), None, &mut rng(17)).unwrap_err(), KeyRefusal::SignatureAlgorithm);
+    let bytes = crate::tests::key(0).public().to_bytes().unwrap();
+    for sig in split(&bytes).into_iter().filter(|p| p.0 == tag::SIGNATURE) {
+        let at = sig.2.end - sig.1.len() + 3;
+        // SHA-256, SHA-384, SHA-512, SHA-224, SHA3-256.
+        for hash in [8, 9, 10, 11, 12] {
+            let mut changed = bytes.clone();
+            changed[at] = hash;
+            assert_eq!(check_public_key(&changed, None, &mut rng(17)).unwrap_err(), KeyRefusal::SignatureAlgorithm, "{hash}");
+        }
+    }
 }
 
 #[test]
 fn an_expiring_key_or_subkey_is_refused() {
-    let key = shaped(18, |s| s.direct_extra = vec![SubpacketData::KeyExpirationTime(Duration::from_secs(86_400))]);
+    // A zero expiry (none) first does not hide a real one after it.
+    let key = shaped(18, |s| {
+        s.direct_extra = vec![SubpacketData::KeyExpirationTime(Duration::from_secs(0)), SubpacketData::KeyExpirationTime(Duration::from_secs(86_400))]
+    });
     assert_eq!(check_public_key(&public_bytes(&key), None, &mut rng(19)).unwrap_err(), KeyRefusal::Expires);
     let key = shaped(20, |s| s.binding_extra = vec![SubpacketData::KeyExpirationTime(Duration::from_secs(86_400))]);
     assert_eq!(check_public_key(&public_bytes(&key), None, &mut rng(21)).unwrap_err(), KeyRefusal::Expires);
@@ -137,15 +195,14 @@ fn a_revoked_key_or_subkey_is_refused() {
 
 #[test]
 fn a_bad_binding_or_self_signature_is_refused() {
-    let key = make_key(&mut rng(28), CREATED).unwrap();
-    let bytes = key.public().to_bytes().unwrap();
+    let bytes = key(0).public().to_bytes().unwrap();
     let packets = split(&bytes);
     let sigs: Vec<_> = packets.iter().filter(|p| p.0 == tag::SIGNATURE).map(|p| p.2.clone()).collect();
     assert_eq!(sigs.len(), 2);
     for range in sigs {
-        // A byte of the signature's Ed25519 half (64 bytes before ML-DSA's 3,309), then one of its
-        // ML-DSA half (in z, clear of the hints at its end).
-        for back in [3309 + 10, 1000] {
+        // A byte of the SLH-DSA signature (29,792 bytes at the packet's end): its randomizer, its
+        // FORS part and its hypertree part.
+        for back in [29_792 - 3, 20_000, 1] {
             let mut changed = bytes.clone();
             changed[range.end - back] ^= 0x01;
             assert_eq!(check_public_key(&changed, None, &mut rng(29)).unwrap_err(), KeyRefusal::BadSignature, "{back}");
@@ -155,15 +212,14 @@ fn a_bad_binding_or_self_signature_is_refused() {
 
 #[test]
 fn the_expected_fingerprint_must_match() {
-    let key = make_key(&mut rng(30), CREATED).unwrap();
     let other = Fingerprint([7; 32]);
-    let bytes = key.public().to_bytes().unwrap();
+    let bytes = key(0).public().to_bytes().unwrap();
     assert_eq!(check_public_key(&bytes, Some(&other), &mut rng(31)).unwrap_err(), KeyRefusal::WrongFingerprint);
 }
 
 #[test]
 fn a_secret_key_is_not_a_public_one_and_the_other_way() {
-    let key = make_key(&mut rng(32), CREATED).unwrap();
+    let key = key(0);
     let secret = key.to_bytes().unwrap();
     let public = key.public().to_bytes().unwrap();
     assert_eq!(check_public_key(&secret, None, &mut rng(33)).unwrap_err(), KeyRefusal::WrongKind);
@@ -172,8 +228,7 @@ fn a_secret_key_is_not_a_public_one_and_the_other_way() {
 
 #[test]
 fn a_protected_secret_key_is_refused() {
-    let key = make_key(&mut rng(34), CREATED).unwrap();
-    let mut bytes = key.to_bytes().unwrap().to_vec();
+    let mut bytes = key(0).to_bytes().unwrap().to_vec();
     let (_, body, range) = split(&bytes)[0].clone();
     let header = range.len() - body.len();
     let len = u32::from_be_bytes([body[6], body[7], body[8], body[9]]) as usize;
@@ -184,32 +239,34 @@ fn a_protected_secret_key_is_refused() {
 #[test]
 fn another_key_s_secret_subkey_is_found_out() {
     // A secret key whose subkey's secret half is another key's: the trial decryption fails.
-    let a = make_key(&mut rng(36), CREATED).unwrap();
-    let b = make_key(&mut rng(37), CREATED).unwrap();
+    let (a, b) = (key(0), key(1));
     let a_bytes = a.to_bytes().unwrap();
     let b_bytes = b.to_bytes().unwrap();
     let (a_sub, b_sub) = (
         split(&a_bytes).into_iter().find(|p| p.0 == tag::SECRET_SUBKEY).unwrap(),
         split(&b_bytes).into_iter().find(|p| p.0 == tag::SECRET_SUBKEY).unwrap(),
     );
-    // Same public half (a's), b's secret seeds: the last 96 bytes are the X25519 and ML-KEM seeds.
-    let mut mixed = a_bytes.to_vec();
-    let n = 96;
-    mixed[a_sub.2.end - n..a_sub.2.end].copy_from_slice(&b_bytes[b_sub.2.end - n..b_sub.2.end]);
-    assert_eq!(check_secret_key(&mixed, None, &mut rng(38)).unwrap_err(), KeyRefusal::TrialEncryption);
+    // Same public half (a's), b's secret: the last 120 bytes are X448's 56 and ML-KEM's 64-byte
+    // seed; then ML-KEM's seed alone.
+    for n in [120, 64] {
+        let mut mixed = a_bytes.to_vec();
+        mixed[a_sub.2.end - n..a_sub.2.end].copy_from_slice(&b_bytes[b_sub.2.end - n..b_sub.2.end]);
+        assert_eq!(check_secret_key(&mixed, None, &mut rng(38)).unwrap_err(), KeyRefusal::TrialEncryption, "{n}");
+    }
 }
 
 #[test]
 fn another_key_s_secret_primary_is_found_out() {
-    // The same with the primary key: its secret half (Ed25519's 32 bytes and ML-DSA's 32-byte
-    // seed, at the packet's end) is another key's. Deriving the public key again finds it.
-    let a = make_key(&mut rng(43), CREATED).unwrap();
-    let b = make_key(&mut rng(44), CREATED).unwrap();
+    // The same with the primary key: its secret key (SK.seed, SK.prf, PK.seed and PK.root, 32
+    // bytes each, at the packet's end) is partly another key's. Deriving the public key again from
+    // the seeds finds it.
+    let (a, b) = (key(0), key(1));
     let a_bytes = a.to_bytes().unwrap();
     let b_bytes = b.to_bytes().unwrap();
     let (a_primary, b_primary) = (split(&a_bytes)[0].2.clone(), split(&b_bytes)[0].2.clone());
-    // Both halves, then each alone: Ed25519's (64..32 bytes from the end), ML-DSA's (the last 32).
-    for (from, to) in [(64, 0), (64, 32), (32, 0)] {
+    // All of it, then SK.seed, PK.seed and PK.root alone. (SK.prf only makes a signature's
+    // randomness: any value gives valid signatures, so it can't be found out and needn't be.)
+    for (from, to) in [(128, 0), (128, 96), (64, 32), (32, 0)] {
         let mut mixed = a_bytes.to_vec();
         mixed[a_primary.end - from..a_primary.end - to].copy_from_slice(&b_bytes[b_primary.end - from..b_primary.end - to]);
         assert_eq!(check_secret_key(&mixed, None, &mut rng(45)).unwrap_err(), KeyRefusal::PrimaryMismatch, "{from}..{to}");
@@ -218,15 +275,20 @@ fn another_key_s_secret_primary_is_found_out() {
 
 #[test]
 fn framing_and_size_are_checked() {
-    let key = make_key(&mut rng(39), CREATED).unwrap();
-    let bytes = key.public().to_bytes().unwrap();
+    let bytes = key(0).public().to_bytes().unwrap();
     let mut trailing = bytes.clone();
     trailing.push(0);
     assert!(matches!(check_public_key(&trailing, None, &mut rng(40)).unwrap_err(), KeyRefusal::Framing(_)));
     let mut legacy = bytes.clone();
     legacy[0] = 0x99;
     assert!(matches!(check_public_key(&legacy, None, &mut rng(40)).unwrap_err(), KeyRefusal::Framing(_)));
-    assert_eq!(check_public_key(&vec![0xc6; MAX_KEY_BYTES + 1], None, &mut rng(40)).unwrap_err(), KeyRefusal::TooLarge);
+    // The size limit: the profile's largest key is read (and refused for what it is), one byte
+    // more is refused by its size.
+    let max = Profile::P1.limits().key_bytes;
+    assert_ne!(check_public_key(&vec![0xc6; max], None, &mut rng(40)).unwrap_err(), KeyRefusal::TooLarge);
+    assert_eq!(check_public_key(&vec![0xc6; max + 1], None, &mut rng(40)).unwrap_err(), KeyRefusal::TooLarge);
+    assert_ne!(check_secret_key(&vec![0xc5; max], None, &mut rng(40)).unwrap_err(), KeyRefusal::TooLarge);
+    assert_eq!(check_secret_key(&vec![0xc5; max + 1], None, &mut rng(40)).unwrap_err(), KeyRefusal::TooLarge);
     assert!(check_public_key(&[], None, &mut rng(40)).is_err());
     // A packet a p1 key doesn't have (a padding packet) is refused.
     let mut padded = bytes.clone();
@@ -236,15 +298,15 @@ fn framing_and_size_are_checked() {
 
 #[test]
 fn hostile_bytes_never_panic() {
-    let key = make_key(&mut rng(41), CREATED).unwrap();
+    let key = key(0);
     let public = key.public().to_bytes().unwrap();
     let secret = key.to_bytes().unwrap().to_vec();
     for bytes in [&public, &secret] {
-        for cut in (0..bytes.len()).step_by(211) {
+        for cut in (0..bytes.len()).step_by(1013) {
             let _ = check_public_key(&bytes[..cut], None, &mut rng(42));
             let _ = check_secret_key(&bytes[..cut], None, &mut rng(42));
         }
-        for at in (0..bytes.len()).step_by(389) {
+        for at in (0..bytes.len()).step_by(1499) {
             let mut changed = bytes.to_vec();
             changed[at] ^= 0xa5;
             let _ = check_public_key(&changed, None, &mut rng(42));
