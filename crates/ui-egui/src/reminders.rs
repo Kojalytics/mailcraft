@@ -345,6 +345,33 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
         (s.title.clone(), s.rows.len() + s.mail.len())
     };
     let height = (rows.clamp(1, 6) as f32) * 46.0 + 96.0;
+    // In a browser, where it is a window inside the main one: in the lower right corner, just above
+    // the status bar, over the reading pane, not on the ribbon and the folders where egui would put
+    // it. Placed once, when its size is known (after its first, invisible, pass); moved by the
+    // owner afterwards, it stays where it was put.
+    if ctx.embed_viewports() {
+        let layer = embedded_layer();
+        let placed = egui::Id::new("mailcraft_reminders_placed");
+        let corner = |size: egui::Vec2| {
+            let screen = ctx.content_rect();
+            (screen.max - size - vec2(12.0, 36.0)).max(screen.min)
+        };
+        match egui::AreaState::load(ctx, layer.id) {
+            None => {
+                let guess = vec2(420.0, (rows.clamp(1, 6) as f32 * 46.0).min(300.0) + 64.0);
+                let state = egui::AreaState { pivot_pos: Some(corner(guess)), pivot: Align2::LEFT_TOP, size: None, interactable: true, last_became_visible_at: None };
+                ctx.memory_mut(|m| m.areas_mut().set_state(layer, state));
+            }
+            Some(mut state) if !ctx.data(|d| d.get_temp::<bool>(placed).unwrap_or(false)) => {
+                if let Some(size) = state.size {
+                    state.pivot_pos = Some(corner(size));
+                    ctx.memory_mut(|m| m.areas_mut().set_state(layer, state));
+                    ctx.data_mut(|d| d.insert_temp(placed, true));
+                }
+            }
+            Some(_) => {}
+        }
+    }
     let builder = crate::windows::like_main(
         ctx,
         egui::ViewportBuilder::default().with_title(title).with_inner_size([420.0, height]).with_min_inner_size([340.0, 150.0]),

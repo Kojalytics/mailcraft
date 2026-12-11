@@ -32,6 +32,8 @@ mod fetch;
 #[cfg(target_arch = "wasm32")]
 mod jmap;
 #[cfg(target_arch = "wasm32")]
+mod phone;
+#[cfg(target_arch = "wasm32")]
 mod push;
 #[cfg(target_arch = "wasm32")]
 mod web;

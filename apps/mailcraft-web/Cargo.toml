@@ -39,6 +39,8 @@ js-sys = "0.3"
 web-sys = { version = "0.3", features = [
     "Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Location",
     "CssStyleDeclaration", "Storage", "Navigator",
+    # Phones (src/phone.rs): a stylus's touches, and whether the pointer is a finger.
+    "EventTarget", "MediaQueryList",
     # The question before leaving the page with changes not kept (src/web.rs).
     "Event", "BeforeUnloadEvent", "StorageEvent",
     # `fetch`, for JMAP (src/fetch.rs).

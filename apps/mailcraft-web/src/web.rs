@@ -99,7 +99,27 @@ pub fn start() {
                         app.autosave = !page::is_ephemeral(&query());
                         match prefs {
                             Some(ui) => app.apply_prefs(ui),
-                            None => app.fresh_prefs(),
+                            None => {
+                                app.fresh_prefs();
+                                // A phone's first visit (Kojalytics): the interface a little smaller, no
+                                // folder pane and the reading pane under the list, so the list has the
+                                // width. Kept with the other settings, which change them back.
+                                if crate::phone::is_phone() {
+                                    if let Some(size) = mailcraft_ui_egui::theme::InterfaceSize::from_percent(f64::from(crate::phone::zoom()) * 100.0) {
+                                        app.ui.interface_size = size;
+                                    }
+                                    app.session.view.folder_pane = false;
+                                    app.session.view.reading_pane = mailcraft_engine::Pane::Bottom;
+                                    // The list gets a little more than half of the height (four messages on an iPhone;
+                                    // the app's own default, 42 %, shows two and a half): the window's height in points,
+                                    // less the 44-pixel bar of the website and about 160 for the title bar, ribbon and
+                                    // status bar.
+                                    if let Some(h) = web_sys::window().and_then(|w| w.inner_height().ok()).and_then(|v| v.as_f64()) {
+                                        let points = (h as f32 - 44.0) / crate::phone::zoom();
+                                        app.ui.list_height = ((points - 160.0) * 0.55).clamp(200.0, 1000.0);
+                                    }
+                                }
+                            }
                         }
                         if let Some(hook) = &hook {
                             hook.add_accounts(&mut app);
@@ -282,7 +302,11 @@ impl eframe::App for WebShell {
         }
     }
 
-    fn raw_input_hook(&mut self, _ctx: &egui::Context, raw: &mut egui::RawInput) {
+    fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
+        // Phones: a finger's swipe scrolls the lists (a message row takes a drag, to move it to a
+        // folder: a long press, then a drag, still does that), and the keyboard comes for typing.
+        crate::phone::announce_touch(ctx, raw);
+        crate::phone::swipe_scroll(ctx, raw);
         self.app.raw_input_hook(raw);
     }
 
