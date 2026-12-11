@@ -11,7 +11,7 @@ description = "MailCraft desktop app"
 workspace = true
 
 [dependencies]
-base64 = "0.22"
+base64 = { workspace = true }
 ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
 sha2 = "0.11"
 mailcraft-time = { workspace = true }
