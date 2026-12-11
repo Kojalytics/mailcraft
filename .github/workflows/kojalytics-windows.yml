@@ -6,8 +6,10 @@ name: Kojalytics release (Windows)
 # Kojalytics, exe), then removes it again.
 # With `release` (by hand, or called after the macOS build) it attaches the MSI to the release
 # v<version> of this repo, draft or published, and rewrites SHA256SUMS.txt over all its files.
-# Pull requests only build and test. Uses code in this repository, actions pinned to commits and
-# WiX from NuGet.
+# Pull requests only build and test. When ArtCraft (github.com/storytold) or UCS Labs
+# (github.com/UCSLabs) do not answer, it builds from Kojalytics' copies of their code on its own
+# (koja-brand/secure-upstream.sh keeps them); `force_kojalytics_copies` tests that by hand.
+# Uses code in this repository, actions pinned to commits and WiX from NuGet.
 
 on:
   pull_request:
@@ -19,6 +21,10 @@ on:
         default: false
       sign:
         description: "Sign exe and MSI (costs one paid signature each)"
+        type: boolean
+        default: false
+      force_kojalytics_copies:
+        description: "Test: build only from Kojalytics' copies of the ArtCraft and UCS Labs code, as if those were gone"
         type: boolean
         default: false
   workflow_call:
@@ -59,6 +65,42 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: kojalytics-windows-x64
+
+      # The same step is in kojalytics-release.yml and koja-sync.yml.
+      - name: Code from ArtCraft and UCS Labs, or from Kojalytics' copies
+        shell: bash
+        env:
+          FORCE: ${{ inputs.force_kojalytics_copies && '1' || '' }}
+        run: |
+          # The upstream repositories this build fetches: the git dependencies in Cargo.lock, and what
+          # the packaging scripts clone (LightKoja's fonts).
+          repos=$( { git ls-files -z Cargo.lock 'packaging/*.sh' 'packaging/*.ps1' | xargs -0 grep -ohE 'https://github\.com/(storytold|UCSLabs)/[A-Za-z0-9_.-]+' || true; } \
+            | sed -E 's|^https://github\.com/||; s|\.git$||' | sort -u)
+          down=""
+          for r in $repos; do
+            if [ -z "${FORCE:-}" ] && GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "https://github.com/$r" HEAD >/dev/null 2>&1; then continue; fi
+            down="$down $r"
+          done
+          if [ -z "$down" ]; then echo "ArtCraft and UCS Labs answer, building from: $(tr '\n' ' ' <<<"$repos")"; exit 0; fi
+          # Kojalytics/<repo> keeps every commit the apps pin (secure-upstream.sh), so git, and cargo
+          # through git, fetch from there instead.
+          for r in $down; do
+            git config --global --add "url.https://github.com/Kojalytics/${r#*/}.insteadOf" "https://github.com/$r"
+            GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "https://github.com/$r" HEAD >/dev/null 2>&1 \
+              || { echo "::error::github.com/$r does not answer, and neither does Kojalytics' copy github.com/Kojalytics/${r#*/}. Nothing was built."; exit 1; }
+            echo "github.com/$r -> github.com/Kojalytics/${r#*/}"
+          done
+          echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"
+          if [ -n "${FORCE:-}" ]; then
+            # As if they were gone: nothing from an earlier build's cache, and anything else from them
+            # fails instead of quietly coming from there (the longest matching rule wins).
+            rm -rf "${CARGO_HOME:-$HOME/.cargo}/git"
+            git config --global --add url.https://127.0.0.1:9/gone/.insteadOf https://github.com/storytold/
+            git config --global --add url.https://127.0.0.1:9/gone/.insteadOf https://github.com/UCSLabs/
+            echo "::warning::Test started by hand: this build takes all ArtCraft and UCS Labs code from Kojalytics' copies:$down"
+          else
+            echo "::warning::ArtCraft or UCS Labs did not answer, so this build takes their code from Kojalytics' copies:$down"
+          fi
 
       - name: WiX
         shell: pwsh
