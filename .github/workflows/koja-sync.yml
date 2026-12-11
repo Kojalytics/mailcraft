@@ -8,6 +8,8 @@ name: Kojalytics update from ArtCraft
 # owner by email; only their "Ja" signs it (paid per signature) and publishes it
 # (kojalytics-approve.yml). ArtCraft releases every few days, so monthly keeps the questions down.
 # A blocked run (guard, merge or tests) fails, and GitHub emails about the failed run.
+# When ArtCraft (github.com/storytold) or UCS Labs (github.com/UCSLabs) do not answer, it builds from
+# Kojalytics' copies of their code on its own (brand/secure-upstream.sh keeps them).
 
 on:
   schedule:
@@ -72,13 +74,53 @@ jobs:
           git config --global user.name "Kojalytics"
           git config --global user.email "noreply@kojalytics.com"
 
+      # The same step is in kojalytics-release.yml and kojalytics-windows.yml; here it also asks for
+      # this app's own ArtCraft or UCS Labs repository: when that is gone there is nothing to merge.
+      - name: Code from ArtCraft and UCS Labs, or from Kojalytics' copies
+        id: upstream
+        working-directory: ${{ vars.KOJA_APP_ID }}
+        run: |
+          source ../brand/apps.sh
+          # The upstream repositories this build fetches: the git dependencies in Cargo.lock, and what
+          # the packaging scripts clone (LightKoja's fonts).
+          repos=$( { upstream_repo "$APP_ID"; git ls-files -z Cargo.lock 'packaging/*.sh' 'packaging/*.ps1' | xargs -0 grep -ohE 'https://github\.com/(storytold|UCSLabs)/[A-Za-z0-9_.-]+' || true; } \
+            | sed -E 's|^https://github\.com/||; s|\.git$||' | sort -u)
+          down=""
+          for r in $repos; do
+            if [ -z "${FORCE:-}" ] && GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "https://github.com/$r" HEAD >/dev/null 2>&1; then continue; fi
+            down="$down $r"
+          done
+          if [ -z "$down" ]; then echo "ArtCraft and UCS Labs answer, building from: $(tr '\n' ' ' <<<"$repos")"; exit 0; fi
+          # Kojalytics/<repo> keeps every commit the apps pin (secure-upstream.sh), so git, and cargo
+          # through git, fetch from there instead.
+          for r in $down; do
+            git config --global --add "url.https://github.com/Kojalytics/${r#*/}.insteadOf" "https://github.com/$r"
+            GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "https://github.com/$r" HEAD >/dev/null 2>&1 \
+              || { echo "::error::github.com/$r does not answer, and neither does Kojalytics' copy github.com/Kojalytics/${r#*/}. Nothing was built."; exit 1; }
+            echo "github.com/$r -> github.com/Kojalytics/${r#*/}"
+          done
+          case " $down " in *" $(upstream_repo "$APP_ID") "*) echo "gone=1" >> "$GITHUB_OUTPUT" ;; esac
+          echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"
+          if [ -n "${FORCE:-}" ]; then
+            # As if they were gone: nothing from an earlier build's cache, and anything else from them
+            # fails instead of quietly coming from there (the longest matching rule wins).
+            rm -rf "${CARGO_HOME:-$HOME/.cargo}/git"
+            git config --global --add url.https://127.0.0.1:9/gone/.insteadOf https://github.com/storytold/
+            git config --global --add url.https://127.0.0.1:9/gone/.insteadOf https://github.com/UCSLabs/
+            echo "::warning::Test started by hand: this build takes all ArtCraft and UCS Labs code from Kojalytics' copies:$down"
+          else
+            echo "::warning::ArtCraft or UCS Labs did not answer, so this build takes their code from Kojalytics' copies:$down"
+          fi
+
       - name: Merge ArtCraft's newest release and rebrand
         id: sync
         env:
           BUILD_ONLY: ${{ inputs.build_only }}
+          UPSTREAM_GONE: ${{ steps.upstream.outputs.gone }}
         run: |
           set -o pipefail
           if [ "$BUILD_ONLY" = "true" ]; then echo "build only: no merge" > sync.log
+          elif [ -n "$UPSTREAM_GONE" ]; then echo "this app's ArtCraft or UCS Labs repository does not answer: nothing to merge, build only" | tee sync.log
           else bash brand/sync-upstream.sh "$APP_ID" "$APP_NAME" | tee sync.log; fi
           if grep -q '^READY:' sync.log; then echo "ready=1" >> "$GITHUB_OUTPUT"; fi
           # Build when this version has no release yet (also after a run that stopped before it).
