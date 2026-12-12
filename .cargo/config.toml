@@ -11,7 +11,9 @@ xtask = "run --package xtask --"
 MAILCRAFT_MS_CLIENT_ID = "6c008a1a-4be1-4996-9383-e39209b83e13"
 
 # Issue #232: the project's Google Desktop OAuth client is injected into release builds from the
-# repository secrets of the same names (package.yml); a build from source alone has none.
+# repository secrets of the same names; a build from source alone has none. Kojalytics' builds
+# (kojalytics-release.yml, koja-sync.yml, kojalytics-windows.yml) take the client "Koja Mail
+# Desktop" of the Google Cloud project koja-mail (owner kojalytics@gmail.com).
 # Set both yourself to build with a registration of your own; never use another application's client.
 # Google's desktop client "secret" is not confidential, but never place user tokens here.
 MAILCRAFT_GOOGLE_CLIENT_ID = ""

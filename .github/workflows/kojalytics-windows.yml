@@ -126,6 +126,10 @@ jobs:
           ES_PASSWORD: ${{ inputs.sign && secrets.ES_PASSWORD || '' }}
           CREDENTIAL_ID: ${{ inputs.sign && secrets.CREDENTIAL_ID || '' }}
           ES_TOTP_SECRET: ${{ inputs.sign && secrets.ES_TOTP_SECRET || '' }}
+          # Kojalytics' Google desktop client (project koja-mail), signed build or not: Gmail signs
+          # in on Google's page. Not signing material.
+          MAILCRAFT_GOOGLE_CLIENT_ID: ${{ secrets.MAILCRAFT_GOOGLE_CLIENT_ID }}
+          MAILCRAFT_GOOGLE_CLIENT_SECRET: ${{ secrets.MAILCRAFT_GOOGLE_CLIENT_SECRET }}
         run: ./packaging/windows/package.ps1 -Arch x64
 
       # What the Kojalytics Launcher relies on: an uninstall entry with the Koja name and publisher
