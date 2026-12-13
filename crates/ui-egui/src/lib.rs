@@ -630,9 +630,9 @@ pub struct Services {
     /// Desktop registration supplied by the host's build or process environment. Kept in
     /// memory, never in UI preferences; not an owner access or refresh token.
     pub google_client_secret: String,
-    /// While Google reviews the project's registration (Testing mode), only the testers added to
-    /// it by hand can sign in with Google, and anyone else gets Google's "Access blocked" page: so
-    /// a new Gmail account starts on an app password, Google sign-in second with how to join.
+    /// Until Google has verified the project's registration, its sign-in page blocks or warns off
+    /// everyone but the testers added to it by hand: so a new Gmail account is set up with an app
+    /// password, and the window offers no Google sign-in.
     pub google_testers_only: bool,
     /// Desktop: whether the system plays animations (Windows' Animation effects), for
     /// File › Options › Animations › Use system setting (#1183). `None` where the system says
