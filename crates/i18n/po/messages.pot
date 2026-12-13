@@ -822,6 +822,11 @@ msgstr ""
 msgid "AM"
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "AOL wants an app password, not your everyday password: make one at login.aol.com under Account Security › Generate app password."
+msgstr ""
+
 #. android, interface, ribbon location
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs
 msgid "About"
@@ -1407,6 +1412,16 @@ msgstr ""
 #. command label
 #: crates/ui-egui/src/lib.rs
 msgid "Allow Changing Automatic Replies"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "Allow IMAP access first: in GMX's web mail, open Settings › POP3/IMAP and allow POP3 and IMAP access. Then type your GMX password here."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "Allow IMAP access first: in WEB.DE's web mail, open Settings › POP3/IMAP and allow POP3 and IMAP access. Then type your WEB.DE password here."
 msgstr ""
 
 #. command label
@@ -6643,6 +6658,11 @@ msgid "Google sign-in needs Google's IMAP server"
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "Google sign-in opens the provider's page; Koja Mail does not ask for your Google password."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "Google sign-in was declined"
 msgstr ""
@@ -9249,6 +9269,11 @@ msgstr ""
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 msgid "Microsoft account"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "Microsoft accounts sign in on Microsoft's own page; no password is typed here."
 msgstr ""
 
 #. interface
@@ -16093,6 +16118,11 @@ msgstr ""
 msgid "System default"
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "T-Online wants your e-mail password, not your login password: set it in the T-Online E-Mail Center under Settings › Passwords."
+msgstr ""
+
 #. interface, ribbon
 #: crates/ui-egui/src/credits.rs crates/ui-egui/src/ribbon.rs
 msgid "Table"
@@ -19352,6 +19382,11 @@ msgid "This picture was downloaded, but can't be shown."
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "This provider wants an app password (made in the account's security settings), not the everyday one."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "This removes everything Koja Mail keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
 msgstr ""
@@ -20752,6 +20787,11 @@ msgid "Yahoo Mail"
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "Yahoo wants an app password, not your everyday password: make one in your Yahoo account under Account security › Generate app password."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/ribbon.rs
 msgid "Yellow"
 msgstr ""
@@ -22004,6 +22044,11 @@ msgstr ""
 #. name
 #: crates/ui-egui/src/account_setup.rs
 msgid "iCloud"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "iCloud wants an app-specific password, not your Apple Account password: make one at account.apple.com under Sign-In and Security › App-Specific Passwords."
 msgstr ""
 
 #. name

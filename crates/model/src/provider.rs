@@ -26,6 +26,18 @@ pub struct Preset {
 
 const APP_PASSWORD: &str = "This provider wants an app password (made in the account's security settings), not the everyday one.";
 const MICROSOFT: &str = "Microsoft accounts sign in on Microsoft's own page; no password is typed here.";
+// What each of these providers asks for before a mail program may sign in, as its own help pages
+// say. The window shows them in the owner's language (`account_setup`'s `PROVIDER_NOTES`).
+const AOL: &str = "AOL wants an app password, not your everyday password: make one at login.aol.com under Account Security › Generate app password.";
+const YAHOO: &str =
+    "Yahoo wants an app password, not your everyday password: make one in your Yahoo account under Account security › Generate app password.";
+const ICLOUD: &str = "iCloud wants an app-specific password, not your Apple Account password: make one at account.apple.com under Sign-In and Security › App-Specific Passwords.";
+const GMX: &str =
+    "Allow IMAP access first: in GMX's web mail, open Settings › POP3/IMAP and allow POP3 and IMAP access. Then type your GMX password here.";
+const WEB_DE: &str =
+    "Allow IMAP access first: in WEB.DE's web mail, open Settings › POP3/IMAP and allow POP3 and IMAP access. Then type your WEB.DE password here.";
+const T_ONLINE: &str =
+    "T-Online wants your e-mail password, not your login password: set it in the T-Online E-Mail Center under Settings › Passwords.";
 
 fn server(host: &str, port: u16, security: Security) -> Server {
     Server { host: host.to_string(), port, security }
@@ -226,15 +238,18 @@ pub fn by_domain(domain: &str) -> Option<Preset> {
     let (tls, starttls) = (Security::Tls, Security::StartTls);
     Some(match domain.as_str() {
         "gmail.com" | "googlemail.com" => with_password("Gmail", "imap.gmail.com", ("smtp.gmail.com", 465, tls), APP_PASSWORD),
-        "icloud.com" | "me.com" | "mac.com" => with_password("iCloud", "imap.mail.me.com", ("smtp.mail.me.com", 587, starttls), APP_PASSWORD),
+        "icloud.com" | "me.com" | "mac.com" => with_password("iCloud", "imap.mail.me.com", ("smtp.mail.me.com", 587, starttls), ICLOUD),
         "fastmail.com" | "fastmail.fm" => with_password("Fastmail", "imap.fastmail.com", ("smtp.fastmail.com", 465, tls), APP_PASSWORD),
-        "aol.com" => with_password("AOL", "imap.aol.com", ("smtp.aol.com", 465, tls), APP_PASSWORD),
+        "aol.com" => with_password("AOL", "imap.aol.com", ("smtp.aol.com", 465, tls), AOL),
         "zoho.com" | "zohomail.com" => with_password("Zoho", "imap.zoho.com", ("smtp.zoho.com", 465, tls), ""),
-        "gmx.com" | "gmx.us" => with_password("GMX", "imap.gmx.com", ("mail.gmx.com", 587, starttls), ""),
-        "gmx.net" | "gmx.de" | "gmx.at" | "gmx.ch" => with_password("GMX", "imap.gmx.net", ("mail.gmx.net", 587, starttls), ""),
+        "gmx.com" | "gmx.us" => with_password("GMX", "imap.gmx.com", ("mail.gmx.com", 587, starttls), GMX),
+        "gmx.net" | "gmx.de" | "gmx.at" | "gmx.ch" => with_password("GMX", "imap.gmx.net", ("mail.gmx.net", 587, starttls), GMX),
+        // WEB.DE's and Telekom's help pages for mail programs name these servers.
+        "web.de" => with_password("WEB.DE", "imap.web.de", ("smtp.web.de", 587, starttls), WEB_DE),
+        "t-online.de" => with_password("T-Online", "secureimap.t-online.de", ("securesmtp.t-online.de", 465, tls), T_ONLINE),
         "mail.com" => with_password("mail.com", "imap.mail.com", ("smtp.mail.com", 587, starttls), ""),
         d if d == "ymail.com" || d == "rocketmail.com" || d.starts_with("yahoo.") => {
-            with_password("Yahoo", "imap.mail.yahoo.com", ("smtp.mail.yahoo.com", 465, tls), APP_PASSWORD)
+            with_password("Yahoo", "imap.mail.yahoo.com", ("smtp.mail.yahoo.com", 465, tls), YAHOO)
         }
         _ => return None,
     })
@@ -262,10 +277,10 @@ pub fn by_mx(host: &str) -> Option<Preset> {
         return Some(with_password("Google Workspace", "imap.gmail.com", ("smtp.gmail.com", 465, tls), APP_PASSWORD));
     }
     if under("yahoodns.net") {
-        return Some(with_password("Yahoo", "imap.mail.yahoo.com", ("smtp.mail.yahoo.com", 465, tls), APP_PASSWORD));
+        return Some(with_password("Yahoo", "imap.mail.yahoo.com", ("smtp.mail.yahoo.com", 465, tls), YAHOO));
     }
     if under("mail.icloud.com") {
-        return Some(with_password("iCloud", "imap.mail.me.com", ("smtp.mail.me.com", 587, starttls), APP_PASSWORD));
+        return Some(with_password("iCloud", "imap.mail.me.com", ("smtp.mail.me.com", 587, starttls), ICLOUD));
     }
     if under("messagingengine.com") {
         return Some(with_password("Fastmail", "imap.fastmail.com", ("smtp.fastmail.com", 465, tls), APP_PASSWORD));

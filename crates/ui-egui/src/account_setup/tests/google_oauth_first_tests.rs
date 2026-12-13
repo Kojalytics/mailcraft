@@ -268,7 +268,7 @@ fn google_desktop_requires_registration_and_keeps_password_as_default() {
 }
 
 #[test]
-fn while_google_sign_in_is_for_testers_only_gmail_starts_on_an_app_password() {
+fn until_google_has_verified_the_app_gmail_is_set_up_with_an_app_password_only() {
     let mut app = registered();
     app.services.google_testers_only = true;
     let signed_in = sign_ins(&mut app, None);
@@ -280,14 +280,10 @@ fn while_google_sign_in_is_for_testers_only_gmail_starts_on_an_app_password() {
     assert_eq!(page(&h), Some(Page::Password));
     assert!(wizard(&h).unwrap().google_app_password_selected);
     assert!(says(&h, "Use a Google app password"));
-    assert!(says(&h, "open only to invited testers"));
+    assert!(says(&h, "How do I make an app password?"));
+    // Google's page would warn the owner off an app it hasn't verified: no way there is offered.
+    assert!(!says(&h, "Use Google sign-in instead"));
+    assert!(!says(&h, "open only to invited testers"));
     assert!(h.query_by_role_and_label(Role::Button, "Sign in with Google").is_none());
-
-    // A tester still gets there, told again who it is for.
-    click(&mut h, "Use Google sign-in instead");
-    assert!(says(&h, "Sign in with Google"));
-    assert!(says(&h, "open only to invited testers"));
-    assert!(!says(&h, "Recommended"));
-    click(&mut h, "Sign in with Google");
-    assert_eq!(signed_in.lock().unwrap().len(), 1);
+    assert!(signed_in.lock().unwrap().is_empty());
 }
