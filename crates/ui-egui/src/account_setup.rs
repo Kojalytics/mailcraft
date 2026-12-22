@@ -2462,12 +2462,11 @@ impl AccountSetup {
                 if google {
                     if !configured {
                         note(ui, tl!("Google sign-in is not configured for this build. Use an app password instead."), t.orange);
-                    } else {
+                    } else if !self.google_testers_only {
+                        // Until Google has verified the app, its sign-in page warns everyone but the
+                        // project's testers off it: a Gmail account is set up with an app password.
                         if button(ui, tl!("Use Google sign-in instead"), false, true).clicked() {
                             change_method = Some(Action::GooglePreferSignIn);
-                        }
-                        if self.google_testers_only {
-                            note(ui, google_testers_note(), t.text_dim);
                         }
                     }
                 }
@@ -3160,6 +3159,30 @@ fn google_testers_note() -> &'static str {
     tl!("Google sign-in is open only to invited testers while Google reviews Koja Mail.")
 }
 
+/// Every note a provider's preset carries (`mailcraft_model::provider`), marked here so the
+/// window's `tl!(&self.note)` finds each in the owner's language. Read by `cargo xtask i18n` and by
+/// a test that keeps it whole, not by the window itself.
+#[allow(dead_code)]
+const PROVIDER_NOTES: &[&str] = &[
+    tl_later!("This provider wants an app password (made in the account's security settings), not the everyday one."),
+    tl_later!("Microsoft accounts sign in on Microsoft's own page; no password is typed here."),
+    tl_later!("Google sign-in opens the provider's page; Koja Mail does not ask for your Google password."),
+    tl_later!("AOL wants an app password, not your everyday password: make one at login.aol.com under Account Security › Generate app password."),
+    tl_later!(
+        "Yahoo wants an app password, not your everyday password: make one in your Yahoo account under Account security › Generate app password."
+    ),
+    tl_later!(
+        "iCloud wants an app-specific password, not your Apple Account password: make one at account.apple.com under Sign-In and Security › App-Specific Passwords."
+    ),
+    tl_later!(
+        "Allow IMAP access first: in GMX's web mail, open Settings › POP3/IMAP and allow POP3 and IMAP access. Then type your GMX password here."
+    ),
+    tl_later!(
+        "Allow IMAP access first: in WEB.DE's web mail, open Settings › POP3/IMAP and allow POP3 and IMAP access. Then type your WEB.DE password here."
+    ),
+    tl_later!("T-Online wants your e-mail password, not your login password: set it in the T-Online E-Mail Center under Settings › Passwords."),
+];
+
 /// Whether `host` is Google's mail server (Gmail, Google Workspace).
 fn is_google(host: &str) -> bool {
     let host = host.trim().trim_end_matches('.').to_ascii_lowercase();
@@ -3298,6 +3321,8 @@ mod tests {
     /// An account with its own identity provider: the OAuth settings, Discover, the client
     /// secret, and a Microsoft or Google account set up for an own provider.
     mod own_provider;
+    /// What a provider asks for before a mail program may sign in, in the owner's language.
+    mod provider_notes_tests;
     /// An outgoing server that needs no sign-in (#836).
     mod relay_without_sign_in;
     /// The password's eye (#438).
